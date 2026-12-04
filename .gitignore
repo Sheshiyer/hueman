@@ -1,0 +1,10 @@
+.build/
+.build-app/
+.build-check/
+.build-tests/
+.research/
+dist/
+.local/
+*.store
+*.store-shm
+*.store-wal
