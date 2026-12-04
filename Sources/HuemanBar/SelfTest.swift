@@ -70,6 +70,8 @@ enum SelfTest {
             model.useSolarSchedule = false
             model.saveAndApply()
             check("Onboarding day cycle hours persist", model.dayStartHour == 8 && model.nightStartHour == 18 && model.sleepStartHour == 22)
+            model.selectPreset(.health)
+            model.selectTier(.pro)
             model.selectMode(.automatic)
             let schedule = CircadianScheduleConfig(
                 dayStartHour: model.dayStartHour,
@@ -78,10 +80,13 @@ enum SelfTest {
                 transitionDurationMinutes: model.transitionMinutes,
                 useSleepPhase: model.useSleepPhase
             )
-            let spec = model.activeSpecification
+            let spec = FilterPresetType.health.specification(for: .pro)
             let noon = CircadianScheduler.evaluate(hourOfDay: 12, spec: spec, schedule: schedule)
             let evening = CircadianScheduler.evaluate(hourOfDay: 20, spec: spec, schedule: schedule)
-            check("Automatic Kelvin differs noon vs evening", noon.kelvin != evening.kelvin)
+            check(
+                "Automatic Kelvin differs noon vs evening",
+                noon.phase == .day && evening.phase == .night && noon.kelvin != evening.kelvin
+            )
             model.completeOnboarding()
             check("Onboarding completion persists", model.hasCompletedOnboarding && !model.isShowingOnboarding)
 
@@ -131,6 +136,6 @@ enum SelfTest {
     static func finish(code: Int32) {
         exitCode = code
         for window in NSApp.windows { if let sheet = window.attachedSheet { window.endSheet(sheet) } }
-        NSApp.terminate(nil)
+        Darwin.exit(code)
     }
 }
