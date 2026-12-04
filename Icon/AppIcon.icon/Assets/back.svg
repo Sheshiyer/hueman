@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Soft phase strip behind glass -->
+  <rect x="160" y="720" width="704" height="64" rx="32" fill="#0D1E35"/>
+  <rect x="160" y="720" width="240" height="64" rx="32" fill="#2A3F55"/>
+  <rect x="380" y="720" width="260" height="64" rx="32" fill="#F87060"/>
+  <rect x="620" y="720" width="244" height="64" rx="32" fill="#1A3348"/>
+</svg>

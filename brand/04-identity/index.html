@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Hueman Bar — identity</title>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; background: var(--hueman-paper-2); color: var(--hueman-text-on-paper); }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-weight: 600; letter-spacing: -0.02em; }
+  .hero { display: flex; gap: 24px; align-items: center; margin-bottom: 40px; }
+  .hero img { width: 128px; height: 128px; border-radius: 28px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+  .chip { height: 64px; border-radius: 8px; border: 1px solid var(--hueman-desert-line); }
+  .swatch code { font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--hueman-desert-line); font-size: 14px; }
+  .night { background: var(--hueman-ink-1); color: var(--hueman-text-on-ink); padding: 24px; border-radius: 16px; margin-top: 32px; }
+  .arc { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #2A3F55, var(--hueman-desert), #2A3F55); margin: 16px 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="logo/hueman-mark.svg" alt="Hueman Bar mark"/>
+    <div>
+      <h1>Hueman Bar</h1>
+      <p>Puts your day, wind-down, and sleep back into the colour of your screen.</p>
+      <div class="arc" aria-hidden="true"></div>
+    </div>
+  </div>
+  <h2>Tokens</h2>
+  <div class="swatches"><div class="swatch"><div class="chip" style="background:#F87060"></div><code>desert<br>#F87060</code></div><div class="swatch"><div class="chip" style="background:#102542"></div><code>night<br>#102542</code></div><div class="swatch"><div class="chip" style="background:#FADFD7"></div><code>paper-1<br>#FADFD7</code></div><div class="swatch"><div class="chip" style="background:#FBEAE2"></div><code>paper-2<br>#FBEAE2</code></div><div class="swatch"><div class="chip" style="background:#FBF0EA"></div><code>paper-3<br>#FBF0EA</code></div><div class="swatch"><div class="chip" style="background:#CE625B"></div><code>desert-deep<br>#CE625B</code></div><div class="swatch"><div class="chip" style="background:#A75656"></div><code>desert-line<br>#A75656</code></div><div class="swatch"><div class="chip" style="background:#0C1B30"></div><code>ink-0<br>#0C1B30</code></div><div class="swatch"><div class="chip" style="background:#102542"></div><code>ink-1<br>#102542</code></div><div class="swatch"><div class="chip" style="background:#2C2E46"></div><code>ink-3<br>#2C2E46</code></div><div class="swatch"><div class="chip" style="background:#513A4A"></div><code>ink-line<br>#513A4A</code></div><div class="swatch"><div class="chip" style="background:#102542"></div><code>text-on-paper<br>#102542</code></div><div class="swatch"><div class="chip" style="background:#F87060"></div><code>text-on-ink<br>#F87060</code></div><div class="swatch"><div class="chip" style="background:#102542"></div><code>muted-on-paper<br>#102542</code></div><div class="swatch"><div class="chip" style="background:#F87060"></div><code>muted-on-ink<br>#F87060</code></div><div class="swatch"><div class="chip" style="background:#F87060"></div><code>accent<br>#F87060</code></div><div class="swatch"><div class="chip" style="background:#D21E09"></div><code>accent-on-paper<br>#D21E09</code></div><div class="swatch"><div class="chip" style="background:#102542"></div><code>on-accent<br>#102542</code></div></div>
+  <h2>Contrast</h2>
+  <table><thead><tr><th>Use</th><th>Pair</th><th>Ratio</th><th>Pass</th></tr></thead><tbody><tr><td>Body on paper</td><td><code>#102542</code> on <code>#FBEAE2</code></td><td>13.16</td><td>PASS</td></tr><tr><td>Body on card</td><td><code>#102542</code> on <code>#FADFD7</code></td><td>12.16</td><td>PASS</td></tr><tr><td>Body on light tint</td><td><code>#102542</code> on <code>#FBF0EA</code></td><td>13.74</td><td>PASS</td></tr><tr><td>Caption on paper</td><td><code>#102542</code> on <code>#FBEAE2</code></td><td>13.16</td><td>PASS</td></tr><tr><td>Accent text on paper</td><td><code>#D21E09</code> on <code>#FBEAE2</code></td><td>4.57</td><td>PASS</td></tr><tr><td>Label on accent fill</td><td><code>#102542</code> on <code>#F87060</code></td><td>5.48</td><td>PASS</td></tr><tr><td>Body on night</td><td><code>#F87060</code> on <code>#102542</code></td><td>5.48</td><td>PASS</td></tr><tr><td>Body on deep night</td><td><code>#F87060</code> on <code>#0C1B30</code></td><td>6.15</td><td>PASS</td></tr><tr><td>Caption on night</td><td><code>#F87060</code> on <code>#102542</code></td><td>5.48</td><td>PASS</td></tr><tr><td>Paper text on night ground</td><td><code>#FBEAE2</code> on <code>#102542</code></td><td>13.16</td><td>PASS</td></tr><tr><td>Mark on night</td><td><code>#F87060</code> on <code>#102542</code></td><td>5.48</td><td>PASS</td></tr><tr><td>Mark on paper</td><td><code>#102542</code> on <code>#FBEAE2</code></td><td>13.16</td><td>PASS</td></tr></tbody></table>
+  <div class="night">
+    <h2>Night ground</h2>
+    <p>Dark Blue structure with Desert Sand for the active phase of the day arc.</p>
+  </div>
+</main>
+</body>
+</html>

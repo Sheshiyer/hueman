@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Hueman Bar day arc">
+  <!-- Day arc mark: cool structure + warm active phase. Final vector; not model-drawn. -->
+  <rect width="128" height="128" rx="28" fill="#102542"/>
+  <!-- Full arc track -->
+  <path d="M24 88 C40 40, 88 40, 104 88" fill="none" stroke="#2A3F55" stroke-width="10" stroke-linecap="round"/>
+  <!-- Active wind-down segment in Desert Sand -->
+  <path d="M52 48 C64 40, 80 44, 92 60" fill="none" stroke="#F87060" stroke-width="10" stroke-linecap="round"/>
+  <!-- Phase dots: Day, Wind-down, Sleep -->
+  <circle cx="28" cy="84" r="5" fill="#F5E6DC"/>
+  <circle cx="64" cy="46" r="6" fill="#F87060"/>
+  <circle cx="100" cy="84" r="5" fill="#F5E6DC"/>
+</svg>

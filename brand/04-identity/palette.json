@@ -1,0 +1,180 @@
+{
+  "locked": {
+    "desert": "#F87060",
+    "night": "#102542"
+  },
+  "tokens": {
+    "desert": "#F87060",
+    "night": "#102542",
+    "paper-1": "#FADFD7",
+    "paper-2": "#FBEAE2",
+    "paper-3": "#FBF0EA",
+    "desert-deep": "#CE625B",
+    "desert-line": "#A75656",
+    "ink-0": "#0C1B30",
+    "ink-1": "#102542",
+    "ink-3": "#2C2E46",
+    "ink-line": "#513A4A",
+    "text-on-paper": "#102542",
+    "text-on-ink": "#F87060",
+    "muted-on-paper": "#102542",
+    "muted-on-ink": "#F87060",
+    "accent": "#F87060",
+    "accent-on-paper": "#D21E09",
+    "on-accent": "#102542"
+  },
+  "roles": {
+    "desert": "Locked warm. Active phase on the day arc; accent fills.",
+    "night": "Locked cool. Night ground and structure.",
+    "paper-1": "Warm paper surface (cards).",
+    "paper-2": "Primary light reading ground.",
+    "paper-3": "Lightest tint; selected rows.",
+    "desert-deep": "Warm wells / pressed on paper.",
+    "desert-line": "Hairlines on paper. Not for text.",
+    "ink-0": "Deepest night panel.",
+    "ink-1": "Primary night ground.",
+    "ink-3": "Raised night surface.",
+    "ink-line": "Hairlines on night. Not for text.",
+    "text-on-paper": "Body text on paper.",
+    "text-on-ink": "Body / accent-readable text on night.",
+    "muted-on-paper": "Captions on paper.",
+    "muted-on-ink": "Captions on night.",
+    "accent": "Active phase marker (same as desert).",
+    "accent-on-paper": "Accent text/links on paper (\u22654.5:1).",
+    "on-accent": "Text on desert fill."
+  },
+  "contrast": [
+    {
+      "fg": "text-on-paper",
+      "fg_hex": "#102542",
+      "bg": "paper-2",
+      "bg_hex": "#FBEAE2",
+      "use": "Body on paper",
+      "kind": "text",
+      "ratio": 13.16,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "text-on-paper",
+      "fg_hex": "#102542",
+      "bg": "paper-1",
+      "bg_hex": "#FADFD7",
+      "use": "Body on card",
+      "kind": "text",
+      "ratio": 12.16,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "text-on-paper",
+      "fg_hex": "#102542",
+      "bg": "paper-3",
+      "bg_hex": "#FBF0EA",
+      "use": "Body on light tint",
+      "kind": "text",
+      "ratio": 13.74,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "muted-on-paper",
+      "fg_hex": "#102542",
+      "bg": "paper-2",
+      "bg_hex": "#FBEAE2",
+      "use": "Caption on paper",
+      "kind": "text",
+      "ratio": 13.16,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "accent-on-paper",
+      "fg_hex": "#D21E09",
+      "bg": "paper-2",
+      "bg_hex": "#FBEAE2",
+      "use": "Accent text on paper",
+      "kind": "text",
+      "ratio": 4.57,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "fg_hex": "#102542",
+      "bg": "desert",
+      "bg_hex": "#F87060",
+      "use": "Label on accent fill",
+      "kind": "text",
+      "ratio": 5.48,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "text-on-ink",
+      "fg_hex": "#F87060",
+      "bg": "ink-1",
+      "bg_hex": "#102542",
+      "use": "Body on night",
+      "kind": "text",
+      "ratio": 5.48,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "text-on-ink",
+      "fg_hex": "#F87060",
+      "bg": "ink-0",
+      "bg_hex": "#0C1B30",
+      "use": "Body on deep night",
+      "kind": "text",
+      "ratio": 6.15,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "muted-on-ink",
+      "fg_hex": "#F87060",
+      "bg": "ink-1",
+      "bg_hex": "#102542",
+      "use": "Caption on night",
+      "kind": "text",
+      "ratio": 5.48,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "paper-2",
+      "fg_hex": "#FBEAE2",
+      "bg": "ink-1",
+      "bg_hex": "#102542",
+      "use": "Paper text on night ground",
+      "kind": "text",
+      "ratio": 13.16,
+      "floor": 4.5,
+      "pass": true
+    },
+    {
+      "fg": "desert",
+      "fg_hex": "#F87060",
+      "bg": "ink-1",
+      "bg_hex": "#102542",
+      "use": "Mark on night",
+      "kind": "ui",
+      "ratio": 5.48,
+      "floor": 3.0,
+      "pass": true
+    },
+    {
+      "fg": "night",
+      "fg_hex": "#102542",
+      "bg": "paper-2",
+      "bg_hex": "#FBEAE2",
+      "use": "Mark on paper",
+      "kind": "ui",
+      "ratio": 13.16,
+      "floor": 3.0,
+      "pass": true
+    }
+  ]
+}

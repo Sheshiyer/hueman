@@ -1,0 +1,27 @@
+{
+  "schema": "native-macos-release.contract.v1",
+  "product": "HuemanBar",
+  "bundleId": "com.thoughtseed.huemanbar",
+  "repository": "Sheshiyer/hueman-bar",
+  "versionSource": "VERSION",
+  "baseRef": "origin/main",
+  "distribution": "developer-id",
+  "signingIdentity": "Developer ID Application",
+  "hardenedRuntime": true,
+  "secureTimestamp": true,
+  "notarization": "required",
+  "minimumSystem": "26.0",
+  "packageCommand": "tools/package.sh --notarize",
+  "verifyCommands": [
+    "swift test --scratch-path ~/Library/Developer/HuemanBar/test-build",
+    "tools/selftest.sh",
+    "tools/grid-lint.sh",
+    "swift tools/check-layout.swift docs/screenshots/*-layout.json"
+  ],
+  "artifacts": [
+    "HuemanBar-2.0.0.zip",
+    "HuemanBar-2.0.0.dmg"
+  ],
+  "notesSkill": "app-store-changelog",
+  "updateChannel": "manual"
+}

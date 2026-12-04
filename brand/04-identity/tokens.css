@@ -1,0 +1,20 @@
+:root {
+  --hueman-desert: #F87060;
+  --hueman-night: #102542;
+  --hueman-paper-1: #FADFD7;
+  --hueman-paper-2: #FBEAE2;
+  --hueman-paper-3: #FBF0EA;
+  --hueman-desert-deep: #CE625B;
+  --hueman-desert-line: #A75656;
+  --hueman-ink-0: #0C1B30;
+  --hueman-ink-1: #102542;
+  --hueman-ink-3: #2C2E46;
+  --hueman-ink-line: #513A4A;
+  --hueman-text-on-paper: #102542;
+  --hueman-text-on-ink: #F87060;
+  --hueman-muted-on-paper: #102542;
+  --hueman-muted-on-ink: #F87060;
+  --hueman-accent: #F87060;
+  --hueman-accent-on-paper: #D21E09;
+  --hueman-on-accent: #102542;
+}

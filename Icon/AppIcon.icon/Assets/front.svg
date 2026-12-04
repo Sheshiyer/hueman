@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Hueman day-arc mark — Desert Sand active phase on Dark Blue structure -->
+  <path d="M192 704 C320 320, 704 320, 832 704" fill="none" stroke="#2A3F55" stroke-width="72" stroke-linecap="round"/>
+  <path d="M416 384 C512 320, 640 352, 736 480" fill="none" stroke="#F87060" stroke-width="72" stroke-linecap="round"/>
+  <circle cx="224" cy="672" r="36" fill="#F5E6DC"/>
+  <circle cx="512" cy="368" r="44" fill="#F87060"/>
+  <circle cx="800" cy="672" r="36" fill="#F5E6DC"/>
+</svg>
