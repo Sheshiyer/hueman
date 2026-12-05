@@ -2,7 +2,7 @@
   "schema": "native-macos-release.contract.v1",
   "product": "HuemanBar",
   "bundleId": "com.thoughtseed.huemanbar",
-  "repository": "Sheshiyer/hueman-bar",
+  "repository": "Sheshiyer/hueman",
   "versionSource": "VERSION",
   "baseRef": "origin/main",
   "distribution": "developer-id",

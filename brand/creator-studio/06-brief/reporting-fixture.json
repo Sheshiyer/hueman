@@ -1,0 +1,75 @@
+{
+  "basis": "fixture",
+  "work": {
+    "basis": "fixture",
+    "value": "hueman-m2-uniform-noon",
+    "revision": "brief-r1"
+  },
+  "publish_status": {
+    "basis": "fixture",
+    "value": "draft_only",
+    "note": "No channel upload performed; numbers are seeded replay only."
+  },
+  "period": {
+    "basis": "fixture",
+    "value": "Simulated reporting window 07:00–08:00 Asia/Kolkata"
+  },
+  "source": {
+    "basis": "fixture",
+    "value": "Synthetic replay for unpublished M2 draft release package (05-distribution)"
+  },
+  "asset_fingerprint": {
+    "basis": "fixture",
+    "role": "preview_mp4",
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+    "sha256": null,
+    "note": "Fixture window; no live CDN or platform asset id."
+  },
+  "channels": {
+    "basis": "fixture",
+    "x_organic_draft": {
+      "basis": "fixture",
+      "views": 52,
+      "completions": 34,
+      "completion_rate_percent": 65
+    },
+    "product_hunt_gallery_motion_draft": {
+      "basis": "fixture",
+      "views": 18,
+      "completions": 11,
+      "completion_rate_percent": 61
+    },
+    "email_launch_seed_draft": {
+      "basis": "fixture",
+      "views": 14,
+      "completions": 7,
+      "completion_rate_percent": 50
+    }
+  },
+  "totals": {
+    "basis": "fixture",
+    "views": 84,
+    "completions": 52,
+    "completion_rate_percent": 62
+  },
+  "downloads": {
+    "basis": "fixture",
+    "clicks_on_download_token": 0,
+    "installs_attributed": 0
+  },
+  "calls": {
+    "basis": "fixture",
+    "value": 0,
+    "note": "Fixture attributable calls; draft placeholders not live."
+  },
+  "revenue": {
+    "basis": "fixture",
+    "amount_usd": 0,
+    "status": "unavailable",
+    "note": "Fixture zero; no paid spend and no monetization on preview clip."
+  },
+  "fan_inquiry": {
+    "basis": "fixture",
+    "text": "After uniform noon, how do you show the arc actually moving through Day, Wind-down, and Sleep without a medical pitch?"
+  }
+}

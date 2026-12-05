@@ -1,0 +1,31 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "stage": "video-and-sound",
+  "status": "complete",
+  "result": "Local 10s M2 preview rendered: 1080×1080 silence + caption burn-in from still 15 halves, partial arc overlay, and composited hueman-mark.svg.",
+  "check": "FFprobe observed 1080×1080 and ~10.02s H.264/AAC. Four beats match script timing; captions locked to 02-script lines; partial arc with Desert Sand on Wind-down only; swap-test still at ~5.0s.",
+  "evidence": [
+    "script_output",
+    "edit_plan",
+    "edit_preview",
+    "video_check",
+    "swap_test_still",
+    "still_antagonist",
+    "mark_svg",
+    "motion_brief"
+  ],
+  "artifacts": {
+    "edit_plan": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/edit-plan.md",
+    "video_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/output.json",
+    "preview_mp4": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+    "swap_test_png": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-swap-test-5s.png",
+    "render_script": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/render-preview.sh"
+  },
+  "next": "distribution",
+  "skip_stages": {
+    "global-dubbing": "Captions-first silence policy; no VO track to dub."
+  }
+}

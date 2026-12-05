@@ -7,10 +7,10 @@ struct EyeRestAndPausersPage: View {
         @Bindable var model = model
         let rules = model.pauseRules
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack {
-                        LumenSectionHeader(title: "20-20-20 eye rest", symbol: "eye.circle.fill")
+                        HuemanSectionHeader(title: "20-20-20 eye rest", symbol: "eye.circle.fill")
                         Spacer()
                         Toggle("Enable reminders", isOn: $model.restTimerEnabled)
                             .onChange(of: model.restTimerEnabled) { _, _ in model.saveAndApply() }
@@ -23,7 +23,7 @@ struct EyeRestAndPausersPage: View {
                                 .foregroundStyle(.secondary)
                             Text(String(format: "%02d:%02d", model.remainingWorkSeconds / 60, model.remainingWorkSeconds % 60))
                                 .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
-                                .foregroundStyle(model.isOnBreakReminder ? LumenSemantic.breakActive : LumenSemantic.kelvinMetric)
+                                .foregroundStyle(model.isOnBreakReminder ? HuemanSemantic.breakActive : HuemanSemantic.kelvinMetric)
                         }
 
                         VStack(alignment: .leading, spacing: Space.xs) {
@@ -47,9 +47,9 @@ struct EyeRestAndPausersPage: View {
             }
             .gridProbe("rest-timer-card", area: SidebarItem.eyerest.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(
+                    HuemanSectionHeader(
                         title: "Color-critical app pausers",
                         symbol: "paintbrush.pointed.fill",
                         caption: "Pause filtering while these apps are frontmost"
@@ -73,7 +73,7 @@ struct EyeRestAndPausersPage: View {
                                     .font(.caption)
                                     .padding(.horizontal, Space.sm)
                                     .padding(.vertical, 4)
-                                    .background(LumenSemantic.selectionMutedFill, in: Capsule())
+                                    .background(HuemanSemantic.selectionMutedFill, in: Capsule())
 
                                 Button(role: .destructive) { model.deletePauseRule(rule) } label: {
                                     Image(systemName: "trash")
@@ -81,7 +81,7 @@ struct EyeRestAndPausersPage: View {
                                 .buttonStyle(.borderless)
                             }
                             .padding(Space.sm)
-                            .background(LumenSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous))
+                            .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous))
                         }
                     }
 

@@ -10,9 +10,9 @@ struct DisplaysPage: View {
         let displays = engine.connectedDisplays
 
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(
+                    HuemanSectionHeader(
                         title: "Your desk",
                         symbol: "rectangle.3.group",
                         caption: "\(displays.count) connected"
@@ -75,11 +75,11 @@ private struct DeskMap: View {
                         width: max(48, display.frame.width * scale),
                         height: max(32, display.frame.height * scale)
                     )
-                    RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                    RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                         .fill(tint(for: look))
                         .overlay(
-                            RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                                .strokeBorder(display.isMain ? Palette.accent : LumenSemantic.cardStroke, lineWidth: display.isMain ? 2 : 1)
+                            RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                                .strokeBorder(display.isMain ? Palette.accent : HuemanSemantic.cardStroke, lineWidth: display.isMain ? 2 : 1)
                         )
                         .overlay {
                             VStack(spacing: 2) {
@@ -101,7 +101,7 @@ private struct DeskMap: View {
 
     /// Warm when filtered, neutral when the monitor is left calibrated.
     private func tint(for look: DisplayLook) -> Color {
-        guard look.isFiltered else { return LumenSemantic.selectionMutedFill }
+        guard look.isFiltered else { return HuemanSemantic.selectionMutedFill }
         let warmth = 1 - Double(min(6500, max(1000, look.kelvin)) - 1000) / 5500
         return Color(red: 1, green: 0.62 + 0.3 * (1 - warmth), blue: 0.42 * (1 - warmth))
             .opacity(0.28 + 0.32 * warmth)
@@ -121,12 +121,12 @@ private struct DisplayCard: View {
             paused: main.isEffectivelyPaused
         )
 
-        LumenSurface {
+        HuemanSurface {
             VStack(alignment: .leading, spacing: Space.md) {
                 HStack(spacing: Space.md) {
                     Image(systemName: display.isBuiltin ? "laptopcomputer" : "display")
                         .font(.title2)
-                        .foregroundStyle(LumenSemantic.statusActive)
+                        .foregroundStyle(HuemanSemantic.statusActive)
                         .frame(width: 36)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: Space.sm) {
@@ -137,8 +137,8 @@ private struct DisplayCard: View {
                                     .font(.caption2.weight(.bold))
                                     .padding(.horizontal, Space.sm)
                                     .padding(.vertical, 2)
-                                    .background(LumenSemantic.selectionFill, in: Capsule())
-                                    .foregroundStyle(LumenSemantic.statusActive)
+                                    .background(HuemanSemantic.selectionFill, in: Capsule())
+                                    .foregroundStyle(HuemanSemantic.statusActive)
                             }
                         }
                         Text("\(display.resolution) · showing \(look.kelvin)K · \(look.brightnessPercent)%")
@@ -164,7 +164,7 @@ private struct DisplayCard: View {
                         HStack {
                             Text("Temperature")
                             Spacer()
-                            Text("\(profile.kelvin)K").monospacedDigit().foregroundStyle(LumenSemantic.kelvinMetric)
+                            Text("\(profile.kelvin)K").monospacedDigit().foregroundStyle(HuemanSemantic.kelvinMetric)
                         }
                         .font(.caption.weight(.semibold))
                         Slider(

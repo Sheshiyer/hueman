@@ -9,7 +9,7 @@ struct HuemanBarApp: App {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        Window("HuemanBar", id: "main") {
+        Window("Hueman", id: "main") {
             ContentView()
                 .environment(model)
                 .themed()
@@ -90,9 +90,9 @@ private struct MenuBarPopoverView: View {
                 PresetMarkView(preset: st.preset, emphasized: true)
                     .frame(width: 28, height: 28)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("HuemanBar · \(st.preset.title)")
+                    Text("Hueman · \(st.preset.title)")
                         .font(.headline)
-                    LumenStatusRow(state: st, compact: true)
+                    HuemanStatusRow(state: st, compact: true)
                 }
                 Spacer()
                 Button(st.isEffectivelyPaused ? "Resume" : "Pause") { model.togglePause() }
@@ -176,8 +176,8 @@ private struct MenuBarPopoverView: View {
                         .padding(.horizontal, Space.sm)
                         .padding(.vertical, Space.xs)
                         .background(
-                            model.preset == p ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                            in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                            model.preset == p ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                            in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                         )
                     }
                     .buttonStyle(.plain)
@@ -187,7 +187,7 @@ private struct MenuBarPopoverView: View {
             Divider()
 
             HStack {
-                Button("Open HuemanBar…") { openMainWindow() }
+                Button("Open Hueman…") { openMainWindow() }
                 Spacer()
                 Button("Quit") {
                     DisplayGammaEngine.shared.restoreSystemCalibration()

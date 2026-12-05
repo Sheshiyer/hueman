@@ -11,7 +11,7 @@ struct BreakOverlayView: View {
             VStack(spacing: Space.lg) {
                 Image(systemName: "eye.circle.fill")
                     .font(.system(size: 48))
-                    .foregroundStyle(LumenSemantic.breakActive)
+                    .foregroundStyle(HuemanSemantic.breakActive)
 
                 Text("20-second eye rest")
                     .font(.title.weight(.semibold))
@@ -24,7 +24,7 @@ struct BreakOverlayView: View {
 
                 Text(String(format: "%02d", model.remainingWorkSeconds))
                     .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(LumenSemantic.kelvinMetric)
+                    .foregroundStyle(HuemanSemantic.kelvinMetric)
 
                 HStack(spacing: Space.md) {
                     Button("Snooze 5 min") { model.snoozeBreak(minutes: 5) }
@@ -33,7 +33,7 @@ struct BreakOverlayView: View {
                 }
             }
             .padding(Space.xxl)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: LumenRadius.lg, style: .continuous))
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: HuemanRadius.lg, style: .continuous))
             .padding(Space.section)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

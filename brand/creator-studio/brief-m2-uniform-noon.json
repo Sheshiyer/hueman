@@ -1,0 +1,41 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "summary": "8-10s film: desk noon (uniform light) vs wind-down warm plane with partial day arc. Locked Hueman lines only.",
+  "request": "Select first production stage for Hueman M2 film and name the proof to carry.",
+  "scope": "Local preview film from brand stills + SVG mark; draft distribution only; no paid spend; no health claims; no FAL unless owner approves.",
+  "references": {
+    "inflow": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/12-motion-brief.md",
+      "basis": "observed",
+      "note": "M2 desk noon \u2192 wind-down"
+    },
+    "brand_lock": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/02-brand-lock.md",
+      "basis": "observed"
+    },
+    "voice": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/03d-voice-and-tone.md",
+      "basis": "observed"
+    },
+    "still_antagonist": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-3/15-ad-still-uniform-noon.png",
+      "basis": "observed"
+    },
+    "mark_svg": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg",
+      "basis": "observed"
+    },
+    "streams_map": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/13-streams-and-channels.md",
+      "basis": "observed"
+    },
+    "creator_studio_sample": {
+      "locator": "/Users/witnessalchemist/.codex/visualizations/2026/12/04/01a24080-b746-7292-8fc9-a1e68bd37e10/creator-studio-phloem-sample/Creator Studio Loop.md",
+      "basis": "observed",
+      "note": "Reuse handoff shape and tightened prompt pattern from this thread"
+    }
+  }
+}

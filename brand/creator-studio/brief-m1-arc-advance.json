@@ -1,0 +1,41 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "summary": "6–8s film: day arc advances Day → Wind-down → Sleep. Partial warm segment moves; mark SVG composited. Locked lines only.",
+  "request": "Produce checked M1 arc-advance preview film and draft distribution from last M2 verified feedback.",
+  "scope": "Local preview from round-2/07 + mark SVG; draft distribution; no paid spend; no health claims; no FAL; nested side chat from Cursor hook (do not resume Codex pattern thread).",
+  "references": {
+    "prior_feedback": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/last-verified-handoff.json",
+      "basis": "observed",
+      "note": "M2 closed; candidate M1 authorized by owner 2026-12-04"
+    },
+    "inflow": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/12-motion-brief.md",
+      "basis": "observed",
+      "note": "M1 arc segment advances"
+    },
+    "direction_still": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/07-direction-study-a.png",
+      "basis": "observed"
+    },
+    "phase_strip": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/09-phase-strip-study.png",
+      "basis": "observed"
+    },
+    "brand_lock": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/02-brand-lock.md",
+      "basis": "observed"
+    },
+    "voice": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/03d-voice-and-tone.md",
+      "basis": "observed"
+    },
+    "mark_svg": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg",
+      "basis": "observed"
+    }
+  }
+}

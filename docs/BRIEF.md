@@ -1,10 +1,12 @@
-# Hueman Bar
+# Hueman
 
-A native macOS menu-bar app that shifts display warmth along a personal day → wind-down → sleep arc.
+A native macOS menu-bar app that softens harsh screen light along a personal day → wind-down → sleep arc so long hours feel easier on your eyes.
+
+**Tagline:** Screens run long. Eyes shouldn’t have to.
 
 ## Replaces
 
-Third-party blue-light utilities for users who want local, offline control without medical framing.
+Third-party blue-light utilities for people who want local, offline control with comfort framing — not medical promises.
 
 ## Main jobs
 
@@ -18,4 +20,4 @@ System SwiftUI chrome; Hueman Desert accent (`#F87060`) on Dark Blue structure; 
 
 ## Not in version one
 
-Cloud accounts, telemetry, birth-date biorhythm numerology, Windows/Linux.
+Cloud accounts, telemetry, birth-date biorhythm numerology, Windows/Linux, medical or mitochondrial claims.

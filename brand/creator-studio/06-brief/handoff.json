@@ -1,0 +1,23 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "stage": "morning-brief",
+  "status": "complete",
+  "result": "Fixture window reconciled: 52 completions from 84 synthetic views (62%) on unpublished M2 draft slots; zero calls and fixture revenue unavailable. Open gates: anchor, URL tokens, owner sign-off. Follow-up: M1 arc-advance film candidate.",
+  "check": "Independently checked fixture channel sums, draft-only flags, zero download/call/revenue fields, and M1-linked next_brief against reporting-fixture.json and 05-distribution output.",
+  "evidence": [
+    "report_fixture",
+    "morning_brief_output",
+    "distribution_output",
+    "motion_brief"
+  ],
+  "artifacts": {
+    "brief_md": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/brief.md",
+    "reporting_fixture": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/reporting-fixture.json",
+    "morning_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/output.json"
+  },
+  "next": "studio-intake",
+  "next_note": "07-feedback closes this work item with next null while carrying the same M1 follow-up candidate for a future authorized brief."
+}

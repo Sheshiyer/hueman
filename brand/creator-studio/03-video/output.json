@@ -1,0 +1,85 @@
+{
+  "stage": "video-and-sound",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "title": "M2 · uniform noon → your hours (local preview)",
+  "format": {
+    "container": "mp4",
+    "resolution": "1080x1080",
+    "fps": 30,
+    "duration_seconds": 10.021333,
+    "video_codec": "h264",
+    "audio": "silent_stereo_aac_nullsrc"
+  },
+  "preview": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+    "render_script": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/render-preview.sh",
+    "basis": "observed"
+  },
+  "swap_test": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-swap-test-5s.png",
+    "time_seconds": 5.0,
+    "note": "Beat 3 entry frame for default-looks / mid-roll still swap."
+  },
+  "shots": [
+    {
+      "beat": 1,
+      "start": 0.0,
+      "end": 2.5,
+      "shot_id": "noon-left-hold",
+      "plate": "still_15_left",
+      "motion": "static",
+      "caption_burn": "Your day has colours. Your screen forgot."
+    },
+    {
+      "beat": 2,
+      "start": 2.5,
+      "end": 5.0,
+      "shot_id": "room-dim-panel-hold",
+      "plate": "still_15_left_dim",
+      "motion": "grade_only",
+      "caption_burn": "The panel stays noon while the room goes dark."
+    },
+    {
+      "beat": 3,
+      "start": 5.0,
+      "end": 7.5,
+      "shot_id": "partial-arc-blend",
+      "plate": "blend_left_dim_to_right",
+      "overlays": ["partial_arc_svg"],
+      "desert_sand_active": "wind-down",
+      "caption_burn": "Cool through the day. Warm through wind-down. Dim for sleep."
+    },
+    {
+      "beat": 4,
+      "start": 7.5,
+      "end": 10.0,
+      "shot_id": "wind-down-lockup",
+      "plate": "still_15_right",
+      "overlays": ["hueman_mark_svg"],
+      "caption_burn": "Set your hours. Every monitor. Your hours."
+    }
+  ],
+  "references": {
+    "script_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/02-script/output.json",
+    "still": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-3/15-ad-still-uniform-noon.png",
+    "mark_svg": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg",
+    "edit_plan": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/edit-plan.md"
+  },
+  "check": {
+    "duration_within_budget": true,
+    "beat_count": 4,
+    "partial_day_arc": true,
+    "desert_sand_active_phase": "wind-down",
+    "mark_composited_not_generated": true,
+    "vo_absent": true,
+    "captions_from_script_only": true,
+    "forbidden_lexicon_absent": true,
+    "no_fal": true,
+    "no_purple_glow": true,
+    "ffprobe_width": 1080,
+    "ffprobe_height": 1080,
+    "ffprobe_duration_seconds": 10.021333,
+    "hook_check": "Preview opens on uniform-noon antagonist, names uniform light, resolves with partial arc and your-hours lockup — silence and burned captions only."
+  }
+}

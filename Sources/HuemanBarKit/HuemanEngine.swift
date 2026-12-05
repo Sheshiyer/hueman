@@ -23,7 +23,7 @@ public enum AutomationMode: String, CaseIterable, Codable, Identifiable, Sendabl
 
     public var subtitle: String {
         switch self {
-        case .automatic: "Day → Night → Sleep circadian curve"
+        case .automatic: "Day → Wind-down → Sleep along your hours"
         case .manual: "Constant color temperature & brightness"
         case .paused: "Calibrated 6500K / 100% natural display"
         }
@@ -50,7 +50,7 @@ public enum CircadianPhase: String, CaseIterable, Codable, Identifiable, Sendabl
     public var title: String {
         switch self {
         case .day: "Day"
-        case .night: "Night"
+        case .night: "Wind-down"
         case .sleep: "Sleep"
         }
     }
@@ -193,27 +193,27 @@ public enum FilterPresetType: String, CaseIterable, Codable, Identifiable, Senda
     public var summary: String {
         switch self {
         case .health:
-            "Recommended daily default. Gently lowers blue light and PWM brightness without distorting natural colors."
+            "Recommended daily default. Softens the forever-noon panel into a calmer day-to-evening warmth curve."
         case .sleep:
-            "Removes 100% of blue and green light (0K pure red) for maximum evening melatonin protection."
+            "Deep evening look: 0K pure red — cool green and blue channels off for the latest hours."
         case .reading:
-            "Transforms your display into a warm E-ink book with soft paper contrast to reduce subpixel and PWM eye strain."
+            "Warm E-ink-style paper tone with soft contrast for long reading sessions."
         case .programming:
-            "Inverts the hardware gamma ramp into a high-contrast dark theme while cutting harsh blue light."
+            "Inverts the hardware gamma ramp into a high-contrast dark theme with cooler blue kept low."
         case .biohacker:
-            "Combines Programming screen inversion with 0K pure red light—black background with deep ember text."
+            "Programming inversion plus 0K pure red — black field with deep ember text."
         case .sunglasses:
-            "Preserves true 6500K colors while reducing brightness without PWM flicker (ideal with blue-blocker glasses)."
+            "Keeps calibrated 6500K color while dimming brightness without PWM flicker."
         case .dark:
-            "Applies the Health curve plus a soft radial vignette spotlight (30% opacity, 30% radius) around the screen."
+            "Health warmth curve plus a soft radial vignette spotlight (30% opacity, 30% radius)."
         case .movie:
-            "Keeps calibrated 6500K colors and boosts shadow gamma luminance to 120% so dark movie scenes are clear."
+            "Calibrated 6500K with shadow gamma boosted to 120% so dark scenes stay readable."
         case .overlay:
-            "Uses a click-through full-screen Color Therapy overlay (5% day / 40% night) compatible with USB & DisplayLink monitors."
+            "Click-through Color Therapy overlay (5% day / 40% wind-down) for USB & DisplayLink monitors."
         case .gaming:
             "Low-latency preset: 3600K warm contrast at 93% brightness with zero compositing overhead."
         case .custom:
-            "Full user-defined Day, Night, and Sleep Kelvin, brightness, gamma exponent, and overlay effects."
+            "Full user-defined Day, Wind-down, and Sleep Kelvin, brightness, gamma, and overlay effects."
         }
     }
 

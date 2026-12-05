@@ -1,0 +1,98 @@
+{
+  "stage": "distribution",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "title": "M1 · arc advance (draft release package)",
+  "publish_status": "draft_only",
+  "paid_spend": false,
+  "upload_performed": false,
+  "placeholders": {
+    "download_url": "{{DOWNLOAD_URL}}",
+    "site_url": "{{SITE_URL}}",
+    "ph_url": "{{PH_URL}}"
+  },
+  "package": {
+    "video": {
+      "role": "hero_clip",
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-arc-advance-preview.mp4",
+      "relative": "../03-video/media/m1-arc-advance-preview.mp4",
+      "format": {
+        "resolution": "1080x1080",
+        "duration_seconds": 8.021333,
+        "audio": "silent"
+      }
+    },
+    "poster": {
+      "role": "swap_test_still",
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-swap-test-4s.png",
+      "relative": "../03-video/media/m1-swap-test-4s.png",
+      "time_seconds": 4.0
+    },
+    "captions": [
+      {
+        "beat": 1,
+        "start": 0.0,
+        "end": 2.0,
+        "text": "Cool through the day."
+      },
+      {
+        "beat": 2,
+        "start": 2.0,
+        "end": 4.0,
+        "text": "Warm through wind-down."
+      },
+      {
+        "beat": 3,
+        "start": 4.0,
+        "end": 6.0,
+        "text": "Dim for sleep."
+      },
+      {
+        "beat": 4,
+        "start": 6.0,
+        "end": 8.0,
+        "text": "Set your hours. Hueman follows them."
+      }
+    ],
+    "channels": {
+      "x": {
+        "artifact": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/05-distribution/social-x.md",
+        "format": "single_post_plus_optional_thread",
+        "video_attachment": "../03-video/media/m1-arc-advance-preview.mp4",
+        "cta_token": "{{SITE_URL}}"
+      },
+      "product_hunt": {
+        "usable": true,
+        "slot": "gallery_motion_mechanism",
+        "caption_draft": "Day arc in eight seconds — Desert Sand follows Day, then Wind-down, then Sleep. Silent captions; no medical pitch.",
+        "listing_url_token": "{{PH_URL}}"
+      },
+      "email": {
+        "use_case": "launch_week_seed",
+        "preview_line": "Colour follows the hour — Day, Wind-down, Sleep.",
+        "one_liner": "Eight seconds on how the arc moves through your phases.",
+        "cta_token": "{{DOWNLOAD_URL}}"
+      }
+    },
+    "manifest": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/05-distribution/package.md"
+  },
+  "references": {
+    "video_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/output.json",
+    "script_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/02-script/output.json"
+  },
+  "check": {
+    "draft_only": true,
+    "no_upload": true,
+    "no_paid_spend": true,
+    "health_claims_absent": true,
+    "locked_lines_only_in_captions": true,
+    "video_locator_present": true,
+    "poster_locator_present": true,
+    "x_draft_present": true,
+    "ph_caption_usable": true,
+    "email_one_liner_present": true,
+    "placeholders_documented": true,
+    "global_dubbing_skipped": true,
+    "hook_check": "Draft package ties M1 preview MP4 to X copy, PH motion caption, and email one-liner — placeholders only, no publish."
+  }
+}

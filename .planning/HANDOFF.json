@@ -1,0 +1,43 @@
+{
+  "schema": "temperance.handoff.v2",
+  "status": "closed",
+  "updated": "2026-12-05T12:20:00+05:30",
+  "written_at": "2026-12-05T12:20:00+05:30",
+  "isa": "ISA.md",
+  "isc_open": [],
+  "isc_done_count": 6,
+  "wave": "goal-bama-rework",
+  "tier": "E4",
+  "session_budget": null,
+  "next_action": "Goal acceptance met. Optional: owner finalizes anchor (#1), notarize when credentials (#3), publish channels when URLs exist.",
+  "next_command": "/gsd:complete-milestone",
+  "workflow_context": {
+    "workflow": "gsd-goal",
+    "project": "hueman-bar",
+    "surface": "native-macos + brand",
+    "work": "bama-rework-ready-app",
+    "revision": "goal-2026-12-05",
+    "request": "Planning current + latest app ready using daveebbelaar/bama base for UI/features/onboarding, folding brand and Creator Studio work.",
+    "scope": "Local build/verify complete; notarize/publish held by design",
+    "references": {
+      "isa": {"locator": "ISA.md", "basis": "observed"},
+      "governor": {"locator": ".planning/GOVERNOR-CHECKLIST.md", "basis": "observed"},
+      "stories": {"locator": "docs/STORIES.md", "basis": "observed"},
+      "snaps": {"locator": "docs/screenshots/", "basis": "observed"},
+      "brand_lock": {"locator": "brand/02-brand-lock.md", "basis": "observed"},
+      "creator_studio": {"locator": "brand/creator-studio/last-verified-handoff.json", "basis": "observed"}
+    },
+    "handoff": {
+      "project": "hueman-bar",
+      "surface": "native-macos + brand",
+      "work": "bama-rework-ready-app",
+      "revision": "goal-2026-12-05",
+      "stage": "verify",
+      "status": "complete",
+      "result": "App installed 2.0.0; selftest 39; full snap+grid+layout PASS; Wind-down labels; day-arc onboarding; Sources claim fence; planning current.",
+      "check": "ISA acceptance 1–6 evidenced; notarize/anchor remain human optional per ISA.",
+      "evidence": ["isa", "stories", "snaps", "governor"],
+      "next": null
+    }
+  }
+}

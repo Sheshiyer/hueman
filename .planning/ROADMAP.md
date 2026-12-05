@@ -1,25 +1,30 @@
 # Roadmap
 
-## Phase 0 — Import (done in this pass)
+## Goal wave — BAMA rework (active)
 
-App core imported, renamed, brand folder carried, VERSION 2.0.0.
+ISA: ship latest Hueman Bar ready, planning current, UI/features/onboarding upgraded on [daveebbelaar/bama](https://github.com/daveebbelaar/bama) craft, brand folded in.
 
-## Phase 1 — Brand lock
+| Milestone | Status |
+|---|---|
+| M0 Planning ledger (ISA/STATE/HANDOFF/BAMA-BASE) | Done 2026-12-05 |
+| M1 Build + install + selftest green | Next |
+| M2 Stories refresh (`docs/STORIES.md`) Milestone 3 | Done 2026-12-05 |
+| M3 UI upgrade (mac-design / design-system / layout-grid) | Pending |
+| M4 Onboarding + feature polish under brand voice | Pending |
+| M5 Snap + grid-lint verify | Pending |
+| M6 Release path (notarize held on credentials) | Held |
 
-Identity HTML, Codex boards, provisional anchor `02-brand-kit-board.png`, icon rebuild.
+## Prior phases (archive)
 
-## Phase 2 — Onboarding + cycle
+| Phase | Status |
+|---|---|
+| 0 Import | Done |
+| 1 Brand lock | Provisional anchor |
+| 2 Onboarding + cycle | Done (GH #2 closed) |
+| 3 Theme + snaps | Open under M5 |
+| 4 Site + films | M1/M2 films closed; site open |
+| 5 Release | GH #3 held |
 
-Day-cycle first run; selftest for hours → Kelvin change.
+## Governor
 
-## Phase 3 — Theme + snaps
-
-Full `tools/snap.sh` + grid-lint after UI settle.
-
-## Phase 4 — Site + films
-
-New site and HyperFrames under Hueman lock (next).
-
-## Phase 5 — Release
-
-`tools/package.sh --notarize` + draft GH release + manifest held.
+`.planning/GOVERNOR-CHECKLIST.md`

@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Corner radii on the 4 pt grid.
-enum LumenRadius {
+enum HuemanRadius {
     static let sm: CGFloat = 8
     static let md: CGFloat = 12
     static let lg: CGFloat = 16
 }
 
 /// Typography roles for HuemanBar surfaces.
-enum LumenTypography {
+enum HuemanTypography {
     static var heroTitle: Font { .title2.weight(.bold) }
     static var sectionTitle: Font { .headline }
     static var presetName: Font { .callout.weight(.semibold) }
@@ -17,7 +17,7 @@ enum LumenTypography {
 }
 
 /// Semantic colors — define hex only here, never in views.
-enum LumenSemantic {
+enum HuemanSemantic {
     static var selectionFill: Color { Palette.accent.opacity(0.14) }
     static var selectionStroke: Color { Palette.accent }
     static var selectionMutedFill: Color { Color.primary.opacity(0.06) }

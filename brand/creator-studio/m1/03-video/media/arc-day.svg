@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="140" viewBox="0 0 720 140">
+  <path d="M48 96 C160 28, 560 28, 672 96" fill="none" stroke="#2A3F55" stroke-width="14" stroke-linecap="round"/>
+  <path d="M48 72 C120 36, 200 32, 248 44" fill="none" stroke="#F87060" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="56" cy="92" r="10" fill="#F87060"/>
+  <circle cx="360" cy="36" r="8" fill="#FBF7F1"/>
+  <circle cx="664" cy="92" r="8" fill="#FBF7F1"/>
+  <text x="48" y="128" fill="#F87060" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Day</text>
+  <text x="298" y="128" fill="#FBF7F1" font-family="Helvetica, Arial, sans-serif" font-size="22">Wind-down</text>
+  <text x="592" y="128" fill="#FBF7F1" font-family="Helvetica, Arial, sans-serif" font-size="22">Sleep</text>
+</svg>

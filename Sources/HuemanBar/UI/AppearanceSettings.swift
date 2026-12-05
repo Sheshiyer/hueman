@@ -85,9 +85,9 @@ private struct AccentPreview: View {
             }
             HStack(spacing: Space.sm) {
                 RoundedRectangle(cornerRadius: 4, style: .continuous)
-                    .fill(LumenSemantic.kelvinWarm.opacity(0.35))
+                    .fill(HuemanSemantic.kelvinWarm.opacity(0.35))
                     .frame(width: 48, height: 8)
-                Text("Night phase").font(.caption).foregroundStyle(.secondary)
+                Text("Wind-down").font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
             HStack {

@@ -33,7 +33,6 @@ struct Theme: Identifiable, Hashable {
     static let all: [Theme] = [
         Theme(id: "system", name: "System", shades: nil),
         Theme(id: "hueman", name: "Hueman Desert", shades: .init(light: 0xFFA890, base: 0xF87060, deep: 0xC24A3A)),
-        Theme(id: "lumen", name: "Lumen Ember", shades: .init(light: 0xFFD08A, base: 0xD96D1F, deep: 0x9D4210)),
 
         Theme(id: "blue", name: "Blue", shades: .init(light: 0x7CC0FF, base: 0x0A84FF, deep: 0x0064D2)),
         Theme(id: "indigo", name: "Indigo", shades: .init(light: 0xA5ADFF, base: 0x5E6AD2, deep: 0x4650B8)),
@@ -54,8 +53,8 @@ struct Theme: Identifiable, Hashable {
 final class ThemeStore {
     static let shared = ThemeStore()
 
-    /// The accent the app ships with. Keep "system", so the app follows the
-    /// accent people chose for their Mac.
+    /// The accent the app ships with (Hueman Desert). People can still pick
+    /// another theme in Settings > Appearance.
     static let defaultID = "hueman"
 
     /// The app's brand color, or nil. Like Apple's own apps, the brand shows
@@ -80,8 +79,14 @@ final class ThemeStore {
     }
 
     private init() {
-        themeID = ProcessInfo.processInfo.environment["APP_ACCENT"]
-            ?? UserDefaults.standard.string(forKey: "appearance.accent") ?? Self.defaultID
+        let raw = ProcessInfo.processInfo.environment["APP_ACCENT"]
+            ?? UserDefaults.standard.string(forKey: "appearance.accent")
+            ?? Self.defaultID
+        // Old LumenBar builds saved "lumen"; map to the Hueman brand accent.
+        themeID = (raw == "lumen") ? Self.defaultID : raw
+        if raw == "lumen" {
+            UserDefaults.standard.set(Self.defaultID, forKey: "appearance.accent")
+        }
         NotificationCenter.default.addObserver(forName: NSColor.systemColorsDidChangeNotification,
                                                object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.macIsMulticolor = ThemeStore.readMulticolor() }

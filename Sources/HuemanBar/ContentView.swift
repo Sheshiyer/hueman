@@ -106,7 +106,7 @@ private struct SidebarView: View {
             }
 
             Section("Status") {
-                LumenStatusRow(state: model.effectiveState, compact: true)
+                HuemanStatusRow(state: model.effectiveState, compact: true)
                     .padding(.vertical, Space.xs)
             }
         }

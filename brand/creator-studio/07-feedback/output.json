@@ -1,0 +1,14 @@
+{
+  "state": "closed",
+  "basis": "fixture",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "next_stage": null,
+  "candidate_for_new_item": "Propose M1 arc-advance film (6–8s): Day → Wind-down → Sleep segment from round-2/07 stills and mark SVG, with default-looks swap-test on a mid-frame still before draft distribution.",
+  "evidence_ref": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/output.json#next_brief",
+  "fixture_inquiry": {
+    "basis": "fixture",
+    "text": "After uniform noon, how do you show the arc actually moving through Day, Wind-down, and Sleep without a medical pitch?"
+  },
+  "candidate_check": "Script beats advance the arc through Day, Wind-down, and Sleep using locked lines only; mid-frame swap-test still passes default-looks gate; no health claims; draft distribution only after owner locks anchor and URLs."
+}

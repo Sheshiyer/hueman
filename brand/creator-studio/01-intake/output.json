@@ -1,0 +1,26 @@
+{
+  "stage": "studio-intake",
+  "status": "complete",
+  "source": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/brief-m2-uniform-noon.json",
+    "basis": "observed",
+    "revision": "brief-r1"
+  },
+  "selected_card": {
+    "id": "hueman-m2-uniform-noon",
+    "outcome": "8–10s local preview film: uniform noon desk vs wind-down warm plane with partial day arc",
+    "effect": "draft",
+    "proof": "script beats timed ≤10s; captions only from locked brand lines; mid-frame swap-test still"
+  },
+  "route": {
+    "next": "script-and-voice",
+    "why": "Brief and stills are sourced; film needs a checked script/voice plan before edit"
+  },
+  "scope": "Local preview only; no paid spend; no FAL; no health claims",
+  "hook": {
+    "from": "cursor-hueman-bar-session",
+    "nested": true,
+    "pattern_thread": "codex://threads/01a24080-b746-7292-8fc9-a1e68bd37e10",
+    "run_in_pattern_thread": false
+  }
+}

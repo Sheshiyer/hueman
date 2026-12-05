@@ -15,27 +15,27 @@ struct PresetsHomePage: View {
         let recommended = model.recommendedPreset(for: st.phase)
 
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack(alignment: .center, spacing: Space.lg) {
-                        LumenMonitorPreview(state: st, rgb: rgb)
+                        HuemanMonitorPreview(state: st, rgb: rgb)
                             .frame(width: 240, height: 136)
 
                         VStack(alignment: .leading, spacing: Space.md) {
                             Text("Your light, on every display")
-                                .font(LumenTypography.heroTitle)
-                            LumenStatusRow(state: st)
+                                .font(HuemanTypography.heroTitle)
+                            HuemanStatusRow(state: st)
 
                             if !st.isEffectivelyPaused {
                                 HStack(spacing: Space.sm) {
                                     if st.invertsColors {
-                                        LumenBadge(title: "Inverted", symbol: "circle.lefthalf.filled")
+                                        HuemanBadge(title: "Inverted", symbol: "circle.lefthalf.filled")
                                     }
                                     if st.usesGrayscale {
-                                        LumenBadge(title: "E-Ink", symbol: "book.fill")
+                                        HuemanBadge(title: "E-Ink", symbol: "book.fill")
                                     }
                                     if st.usesDarkVignette {
-                                        LumenBadge(title: "Vignette", symbol: "circle.dashed")
+                                        HuemanBadge(title: "Vignette", symbol: "circle.dashed")
                                     }
                                 }
                             }
@@ -63,22 +63,22 @@ struct PresetsHomePage: View {
                                 .menuStyle(.borderlessButton)
                             }
 
-                            LumenModePicker(mode: $model.mode) { model.selectMode($0) }
+                            HuemanModePicker(mode: $model.mode) { model.selectMode($0) }
                         }
                     }
                 }
             }
             .gridProbe("hero-banner", area: SidebarItem.presets.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.sm) {
-                    LumenSectionHeader(
+                    HuemanSectionHeader(
                         title: "Recommended now",
                         symbol: "sparkles",
                         caption: "Based on your \(st.phase.title.lowercased()) phase"
                     )
                     HStack(spacing: Space.md) {
-                        LumenPresetTile(
+                        HuemanPresetTile(
                             preset: recommended,
                             spec: recommended.specification(for: model.tier),
                             isSelected: model.preset == recommended
@@ -104,14 +104,14 @@ struct PresetsHomePage: View {
             .gridProbe("recommended-preset", area: SidebarItem.presets.rawValue)
 
             VStack(alignment: .leading, spacing: Space.md) {
-                LumenSectionHeader(
+                HuemanSectionHeader(
                     title: "Preset gallery",
                     caption: "\(model.tier.title) profile · tap to activate"
                 )
 
                 LazyVGrid(columns: columns, spacing: Space.md) {
                     ForEach(FilterPresetType.allCases) { preset in
-                        LumenPresetTile(
+                        HuemanPresetTile(
                             preset: preset,
                             spec: preset == .custom ? model.activeSpecification : preset.specification(for: model.tier),
                             isSelected: model.preset == preset
@@ -127,14 +127,14 @@ struct PresetsHomePage: View {
                 PresetsAdjustSliders()
                     .padding(.top, Space.sm)
             }
-            .font(LumenTypography.sectionTitle)
+            .font(HuemanTypography.sectionTitle)
             .gridProbe("quick-sliders", area: SidebarItem.presets.rawValue)
 
             DisclosureGroup("Verify on your display", isExpanded: $model.presetsVerifyExpanded) {
                 PresetsVerifyStrip()
                     .padding(.top, Space.sm)
             }
-            .font(LumenTypography.sectionTitle)
+            .font(HuemanTypography.sectionTitle)
             .gridProbe("verify-strip", area: SidebarItem.presets.rawValue)
         }
     }
@@ -144,7 +144,7 @@ private struct PresetsAdjustSliders: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        LumenSurface {
+        HuemanSurface {
             VStack(alignment: .leading, spacing: Space.md) {
                 if model.mode == .automatic {
                     Text("Adjusting a slider switches to Manual mode")
@@ -159,8 +159,8 @@ private struct PresetsAdjustSliders: View {
                                 .font(.subheadline.weight(.medium))
                             Spacer()
                             Text("\(model.effectiveState.kelvin) K")
-                                .font(LumenTypography.metricCaption)
-                                .foregroundStyle(LumenSemantic.kelvinMetric)
+                                .font(HuemanTypography.metricCaption)
+                                .foregroundStyle(HuemanSemantic.kelvinMetric)
                         }
                         Slider(
                             value: Binding(
@@ -182,8 +182,8 @@ private struct PresetsAdjustSliders: View {
                                 .font(.subheadline.weight(.medium))
                             Spacer()
                             Text("\(model.effectiveState.brightnessPercent)%")
-                                .font(LumenTypography.metricCaption)
-                                .foregroundStyle(LumenSemantic.kelvinMetric)
+                                .font(HuemanTypography.metricCaption)
+                                .foregroundStyle(HuemanSemantic.kelvinMetric)
                         }
                         Slider(
                             value: Binding(
@@ -228,12 +228,12 @@ private struct PresetsVerifyStrip: View {
                             .padding(.horizontal, Space.sm)
                             .padding(.vertical, Space.xs)
                             .background(
-                                isCurrent ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                                in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                                isCurrent ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                                in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                             )
                             .overlay(
-                                RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                                    .strokeBorder(isCurrent ? LumenSemantic.selectionStroke : .clear, lineWidth: 2)
+                                RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                                    .strokeBorder(isCurrent ? HuemanSemantic.selectionStroke : .clear, lineWidth: 2)
                             )
                         }
                         .buttonStyle(.plain)
@@ -242,6 +242,6 @@ private struct PresetsVerifyStrip: View {
             }
         }
         .padding(Space.md)
-        .background(.thickMaterial, in: RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous))
+        .background(.thickMaterial, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
     }
 }

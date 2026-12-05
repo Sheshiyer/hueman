@@ -10,8 +10,8 @@ struct OnboardingSheetView: View {
         VStack(alignment: .leading, spacing: Space.lg) {
             HStack(spacing: Space.md) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: LumenRadius.lg, style: .continuous)
-                        .fill(LumenSemantic.selectionMutedFill)
+                    RoundedRectangle(cornerRadius: HuemanRadius.lg, style: .continuous)
+                        .fill(HuemanSemantic.selectionMutedFill)
                         .frame(width: 56, height: 56)
                     Image(systemName: "sun.and.horizon.fill")
                         .font(.title)
@@ -19,9 +19,9 @@ struct OnboardingSheetView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Welcome to Hueman Bar")
-                        .font(LumenTypography.heroTitle)
-                    Text("Your day has colours. Your screen forgot.")
+                    Text("Welcome to Hueman")
+                        .font(HuemanTypography.heroTitle)
+                    Text("Screens run long. Eyes shouldn’t have to.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -32,7 +32,7 @@ struct OnboardingSheetView: View {
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, Space.sm)
                     .padding(.vertical, 4)
-                    .background(LumenSemantic.selectionFill, in: Capsule())
+                    .background(HuemanSemantic.selectionFill, in: Capsule())
                     .foregroundStyle(Palette.accentText)
             }
 
@@ -96,9 +96,13 @@ private struct OnboardingStepOneDayCycle: View {
             Text("1. Set your day")
                 .font(.headline)
 
-            Text("Hueman Bar shifts screen warmth along the hours you choose — day, wind-down, then sleep. Optional sun times use your time zone only; nothing is sent anywhere.")
+            Text("Hueman softens harsh screen light along the hours you choose — day, wind-down, then sleep — so long stretches feel easier on your eyes. Optional sun times use your time zone only; nothing is sent anywhere.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+
+            DayArcPreview(activePhase: .windDown)
+                .frame(height: 72)
+                .gridProbe("onboarding-day-arc", area: "onboarding")
 
             Toggle("Use approximate sun times for this time zone", isOn: Binding(
                 get: { model.useSolarSchedule },
@@ -124,7 +128,7 @@ private struct OnboardingStepOneDayCycle: View {
             }
             .padding(Space.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(LumenSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous))
+            .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous))
         }
     }
 
@@ -177,24 +181,24 @@ private struct OnboardingStepTwoCurve: View {
                                 Spacer()
                                 if isSelected {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(LumenSemantic.selectionStroke)
+                                        .foregroundStyle(HuemanSemantic.selectionStroke)
                                 }
                             }
                             Text(tier == .pro
-                                 ? "Stronger evening warmth: 5000K Day · 3400K Night · 2700K Sleep"
-                                 : "Softer everyday curve: 6000K Day · 4400K Night · 3700K Sleep")
+                                 ? "Stronger evening warmth: 5000K Day · 3400K Wind-down · 2700K Sleep"
+                                 : "Softer everyday curve: 6000K Day · 4400K Wind-down · 3700K Sleep")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                         .padding(Space.md)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
-                            isSelected ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                            in: RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous)
+                            isSelected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                            in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous)
                         )
                         .overlay(
-                            RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous)
-                                .strokeBorder(isSelected ? LumenSemantic.selectionStroke : .clear, lineWidth: 2)
+                            RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous)
+                                .strokeBorder(isSelected ? HuemanSemantic.selectionStroke : .clear, lineWidth: 2)
                         )
                     }
                     .buttonStyle(.plain)
@@ -219,12 +223,12 @@ private struct OnboardingStepTwoCurve: View {
                         .padding(Space.sm)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
-                            selected ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                            in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                            selected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                            in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                         )
                         .overlay(
-                            RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                                .strokeBorder(selected ? LumenSemantic.selectionStroke : .clear, lineWidth: 2)
+                            RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                                .strokeBorder(selected ? HuemanSemantic.selectionStroke : .clear, lineWidth: 2)
                         )
                     }
                     .buttonStyle(.plain)
@@ -243,7 +247,7 @@ private struct OnboardingStepThreeSystemSetup: View {
             Text("3. Desk habits")
                 .font(.headline)
 
-            Toggle("Launch Hueman Bar at login", isOn: Binding(
+            Toggle("Launch Hueman at login", isOn: Binding(
                 get: { model.launchAtLoginEnabled },
                 set: { model.setLaunchAtLogin($0) }
             ))
@@ -266,7 +270,98 @@ private struct OnboardingStepThreeSystemSetup: View {
             }
             .padding(Space.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(LumenSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous))
+            .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
+        }
+    }
+}
+
+/// Brand day-arc preview: cool track + Desert Sand on the active phase only.
+private struct DayArcPreview: View {
+    enum Phase { case day, windDown, sleep }
+
+    var activePhase: Phase = .windDown
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            GeometryReader { geo in
+                let w = geo.size.width
+                let h = geo.size.height
+                Canvas { context, size in
+                    var track = Path()
+                    track.move(to: CGPoint(x: w * 0.08, y: h * 0.78))
+                    track.addQuadCurve(
+                        to: CGPoint(x: w * 0.92, y: h * 0.78),
+                        control: CGPoint(x: w * 0.5, y: h * 0.08)
+                    )
+                    context.stroke(
+                        track,
+                        with: .color(.secondary.opacity(0.35)),
+                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
+                    )
+
+                    var warm = Path()
+                    switch activePhase {
+                    case .day:
+                        warm.move(to: CGPoint(x: w * 0.08, y: h * 0.78))
+                        warm.addQuadCurve(
+                            to: CGPoint(x: w * 0.38, y: h * 0.28),
+                            control: CGPoint(x: w * 0.2, y: h * 0.35)
+                        )
+                    case .windDown:
+                        warm.move(to: CGPoint(x: w * 0.38, y: h * 0.28))
+                        warm.addQuadCurve(
+                            to: CGPoint(x: w * 0.68, y: h * 0.32),
+                            control: CGPoint(x: w * 0.52, y: h * 0.05)
+                        )
+                    case .sleep:
+                        warm.move(to: CGPoint(x: w * 0.62, y: h * 0.35))
+                        warm.addQuadCurve(
+                            to: CGPoint(x: w * 0.92, y: h * 0.78),
+                            control: CGPoint(x: w * 0.82, y: h * 0.4)
+                        )
+                    }
+                    context.stroke(
+                        warm,
+                        with: .color(Palette.accent),
+                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
+                    )
+
+                    let dots: [(CGPoint, Bool)] = [
+                        (CGPoint(x: w * 0.12, y: h * 0.72), activePhase == .day),
+                        (CGPoint(x: w * 0.5, y: h * 0.18), activePhase == .windDown),
+                        (CGPoint(x: w * 0.88, y: h * 0.72), activePhase == .sleep),
+                    ]
+                    for (pt, active) in dots {
+                        let r: CGFloat = active ? 5 : 3.5
+                        let rect = CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)
+                        context.fill(
+                            Path(ellipseIn: rect),
+                            with: .color(active ? Palette.accent : Color.secondary.opacity(0.45))
+                        )
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+
+            HStack {
+                Text("Day").font(.caption2).foregroundStyle(activePhase == .day ? Palette.accentText : .secondary)
+                Spacer()
+                Text("Wind-down").font(.caption2).foregroundStyle(activePhase == .windDown ? Palette.accentText : .secondary)
+                Spacer()
+                Text("Sleep").font(.caption2).foregroundStyle(activePhase == .sleep ? Palette.accentText : .secondary)
+            }
+        }
+        .padding(Space.sm)
+        .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Day arc preview. Active phase: \(label(for: activePhase)).")
+    }
+
+    private func label(for phase: Phase) -> String {
+        switch phase {
+        case .day: "Day"
+        case .windDown: "Wind-down"
+        case .sleep: "Sleep"
         }
     }
 }

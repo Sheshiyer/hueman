@@ -1,0 +1,30 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "stage": "distribution",
+  "status": "complete",
+  "result": "Draft release package for M2 preview: package manifest, X post/thread beats, structured output — MP4 + swap-test poster + caption table; PH gallery motion caption; email one-liner. Placeholders {{DOWNLOAD_URL}} {{SITE_URL}} {{PH_URL}}. Not published.",
+  "check": "Draft-only flags set; no upload; no paid spend; captions match script beats; claim fence respected; video and poster locators verified.",
+  "evidence": [
+    "package_manifest",
+    "social_x_draft",
+    "distribution_output",
+    "video_preview",
+    "swap_test_still",
+    "script_output"
+  ],
+  "artifacts": {
+    "package": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/package.md",
+    "social_x": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/social-x.md",
+    "distribution_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/output.json",
+    "preview_mp4": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+    "swap_test_png": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-swap-test-5s.png"
+  },
+  "next": "morning-brief",
+  "next_note": "morning-brief should use fixture/synthetic metrics until real publish and channel data exist; do not treat draft package as shipped.",
+  "skip_stages": {
+    "global-dubbing": "Carried from video-and-sound — captions-first silence; no VO to dub."
+  }
+}

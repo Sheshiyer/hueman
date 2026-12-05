@@ -19,7 +19,10 @@ enum Snapshot {
             NSApp.terminate(nil)
             return
         }
-        let only = env["APP_SNAPSHOT_PAGES"].map { Set($0.split(separator: ",").map(String.init)) }
+        let tokens = env["APP_SNAPSHOT_PAGES"].map { Set($0.split(separator: ",").map(String.init)) }
+        // "all" means every sidebar page (plus other tokens like settings / onboarding).
+        let captureAllPages = tokens == nil || tokens?.contains("all") == true
+        let only = tokens
         Task {
             // A sleeping display gives screencapture nothing. Declaring user
             // activity wakes it; the assertion keeps it on until the run quits.
@@ -32,13 +35,13 @@ enum Snapshot {
             try? await Task.sleep(for: .seconds(1.5))
             for mode in ["light", "dark"] {
                 NSApp.appearance = NSAppearance(named: mode == "light" ? .aqua : .darkAqua)
-                for page in SidebarItem.allCases where only?.contains(page.rawValue) ?? true {
+                for page in SidebarItem.allCases where captureAllPages || only?.contains(page.rawValue) == true {
                     model.sidebar = page
                     try? await Task.sleep(for: .seconds(0.8))
                     capture(to: "\(dir)/\(page.rawValue)-\(mode).png")
                 }
             }
-            if only == nil || only?.contains("onboarding") == true {
+            if only == nil || only?.contains("all") == true || only?.contains("onboarding") == true {
                 for mode in ["light", "dark"] {
                     NSApp.appearance = NSAppearance(named: mode == "light" ? .aqua : .darkAqua)
                     model.sidebar = .presets
@@ -49,7 +52,7 @@ enum Snapshot {
                     try? await Task.sleep(for: .seconds(0.4))
                 }
             }
-            if only == nil || only?.contains("settings") == true {
+            if only == nil || only?.contains("all") == true || only?.contains("settings") == true {
                 let main = NSApp.windows.first { $0.canBecomeMain && !$0.isSheet }
                 openSettings()
                 try? await Task.sleep(for: .seconds(1))

@@ -33,7 +33,7 @@ for name in (f"HuemanBar-{version}.zip", f"HuemanBar-{version}.dmg"):
 
 manifest = {
     "schema": "github-release-manifest.v1",
-    "repository": "Sheshiyer/lumen-bar",
+    "repository": "Sheshiyer/hueman",
     "commit": commit,
     "baseRef": "origin/main",
     "version": version,

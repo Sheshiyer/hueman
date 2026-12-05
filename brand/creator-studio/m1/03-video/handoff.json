@@ -1,0 +1,31 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "stage": "video-and-sound",
+  "status": "complete",
+  "result": "Local 8s M1 preview rendered: 1080×1080 silence + caption burn-in from direction study 07, per-phase arc overlays, composited hueman-mark.svg.",
+  "check": "FFprobe observed 1080×1080 and ~8.02s H.264/AAC. Four beats match script timing; Desert Sand moves Day → Wind-down → Sleep; swap-test still at ~4.0s.",
+  "evidence": [
+    "script_output",
+    "edit_plan",
+    "edit_preview",
+    "video_check",
+    "swap_test_still",
+    "direction_still",
+    "mark_svg",
+    "motion_brief"
+  ],
+  "artifacts": {
+    "edit_plan": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/edit-plan.md",
+    "video_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/output.json",
+    "preview_mp4": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-arc-advance-preview.mp4",
+    "swap_test_png": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-swap-test-4s.png",
+    "render_script": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/render-preview.sh"
+  },
+  "next": "distribution",
+  "skip_stages": {
+    "global-dubbing": "Captions-first silence policy; no VO track to dub."
+  }
+}

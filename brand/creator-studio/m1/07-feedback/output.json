@@ -1,0 +1,14 @@
+{
+  "state": "closed",
+  "basis": "fixture",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "next_stage": null,
+  "candidate_for_new_item": "Propose M3 phase-strip loop (5s): state crossfade across Day · Wind-down · Sleep from round-2/09-phase-strip-study.png and mark SVG, with default-looks swap-test on a mid-loop still before draft distribution.",
+  "evidence_ref": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/output.json#next_brief",
+  "fixture_inquiry": {
+    "basis": "fixture",
+    "text": "Can a five-second phase-strip loop show the same arc without feeling like a slideshow?"
+  },
+  "candidate_check": "Loop advances phase states with locked lines only; mid-loop swap-test still passes default-looks gate; no health claims; draft distribution only after owner locks anchor and URLs."
+}

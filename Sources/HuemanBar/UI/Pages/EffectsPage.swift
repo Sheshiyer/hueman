@@ -11,10 +11,10 @@ struct OverlayAndEffectsPage: View {
     var body: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack {
-                        LumenSectionHeader(title: "Color therapy pigments", symbol: "paintpalette.fill")
+                        HuemanSectionHeader(title: "Color therapy pigments", symbol: "paintpalette.fill")
                         Spacer()
                         Toggle("Force overlay on all presets", isOn: $model.forceOverlayOnAllModes)
                             .onChange(of: model.forceOverlayOnAllModes) { _, _ in model.saveAndApply() }
@@ -34,9 +34,9 @@ struct OverlayAndEffectsPage: View {
             }
             .gridProbe("overlay-pigments", area: SidebarItem.effects.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(title: "Vignette & gamma effects", symbol: "circle.dashed.inset.filled")
+                    HuemanSectionHeader(title: "Vignette & gamma effects", symbol: "circle.dashed.inset.filled")
 
                     HStack(spacing: Space.xl) {
                         sliderBlock("Vignette opacity", value: $model.vignetteOpacityPercent, range: 10...85)
@@ -77,17 +77,17 @@ struct OverlayAndEffectsPage: View {
                 Circle()
                     .fill(Color(red: Double(rgb.r) / 255.0, green: Double(rgb.g) / 255.0, blue: Double(rgb.b) / 255.0))
                     .frame(width: 20, height: 20)
-                    .overlay(Circle().strokeBorder(LumenSemantic.cardStroke, lineWidth: 1))
+                    .overlay(Circle().strokeBorder(HuemanSemantic.cardStroke, lineWidth: 1))
                 Text(pigment.title)
                     .font(.subheadline.weight(selected ? .semibold : .regular))
                 Spacer()
             }
             .padding(Space.sm)
-            .background(selected ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                        in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous))
+            .background(selected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                        in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                    .strokeBorder(selected ? LumenSemantic.selectionStroke : .clear, lineWidth: 2)
+                RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                    .strokeBorder(selected ? HuemanSemantic.selectionStroke : .clear, lineWidth: 2)
             )
         }
         .buttonStyle(.plain)

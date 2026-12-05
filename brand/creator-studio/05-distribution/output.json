@@ -1,0 +1,100 @@
+{
+  "stage": "distribution",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "title": "M2 · uniform noon → your hours (draft release package)",
+  "publish_status": "draft_only",
+  "paid_spend": false,
+  "upload_performed": false,
+  "placeholders": {
+    "download_url": "{{DOWNLOAD_URL}}",
+    "site_url": "{{SITE_URL}}",
+    "ph_url": "{{PH_URL}}"
+  },
+  "package": {
+    "video": {
+      "role": "hero_clip",
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+      "relative": "../03-video/media/m2-uniform-noon-preview.mp4",
+      "format": {
+        "resolution": "1080x1080",
+        "duration_seconds": 10.021333,
+        "audio": "silent"
+      }
+    },
+    "poster": {
+      "role": "swap_test_still",
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-swap-test-5s.png",
+      "relative": "../03-video/media/m2-swap-test-5s.png",
+      "time_seconds": 5.0
+    },
+    "captions": [
+      {
+        "beat": 1,
+        "start": 0.0,
+        "end": 2.5,
+        "text": "Your day has colours. Your screen forgot."
+      },
+      {
+        "beat": 2,
+        "start": 2.5,
+        "end": 5.0,
+        "text": "The panel stays noon while the room goes dark."
+      },
+      {
+        "beat": 3,
+        "start": 5.0,
+        "end": 7.5,
+        "text": "Cool through the day. Warm through wind-down. Dim for sleep."
+      },
+      {
+        "beat": 4,
+        "start": 7.5,
+        "end": 10.0,
+        "text": "Set your hours. Every monitor. Your hours."
+      }
+    ],
+    "channels": {
+      "x": {
+        "artifact": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/social-x.md",
+        "format": "single_post_plus_optional_thread",
+        "video_attachment": "../03-video/media/m2-uniform-noon-preview.mp4",
+        "cta_token": "{{SITE_URL}}"
+      },
+      "product_hunt": {
+        "usable": true,
+        "slot": "gallery_motion_problem_or_optional_8",
+        "caption_draft": "Uniform light → your arc — 10s preview: room dims, panel stays noon, then Day · Wind-down · Sleep on your schedule. Silent captions; no medical pitch.",
+        "listing_url_token": "{{PH_URL}}"
+      },
+      "email": {
+        "use_case": "launch_week_seed",
+        "preview_line": "Menu bar. Day arc. Offline. Every display.",
+        "one_liner": "Ten seconds of uniform light named — then your hours on every monitor.",
+        "cta_token": "{{DOWNLOAD_URL}}"
+      }
+    },
+    "manifest": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/package.md"
+  },
+  "references": {
+    "video_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/output.json",
+    "script_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/02-script/output.json",
+    "social_calendar": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/10-social-content.md",
+    "ads_ph": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/11-ads-and-product-hunt.md"
+  },
+  "check": {
+    "draft_only": true,
+    "no_upload": true,
+    "no_paid_spend": true,
+    "health_claims_absent": true,
+    "locked_lines_only_in_captions": true,
+    "video_locator_present": true,
+    "poster_locator_present": true,
+    "x_draft_present": true,
+    "ph_caption_usable": true,
+    "email_one_liner_present": true,
+    "placeholders_documented": true,
+    "global_dubbing_skipped": true,
+    "hook_check": "Draft package ties M2 preview MP4 to X copy, optional PH motion caption, and launch-week email one-liner — placeholders only, no publish."
+  }
+}

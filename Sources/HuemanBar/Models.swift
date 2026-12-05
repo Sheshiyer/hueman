@@ -102,7 +102,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     var subtitle: String {
         switch self {
         case .presets: "Modes, presets, live status"
-        case .schedule: "Day, night & sleep curve"
+        case .schedule: "Day, wind-down & sleep curve"
         case .effects: "Overlays, vignette, LUT effects"
         case .displays: "Per-monitor Kelvin and brightness"
         case .eyerest: "Break timer & app pausers"

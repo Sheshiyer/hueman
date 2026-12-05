@@ -1,0 +1,98 @@
+{
+  "stage": "script-and-voice",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "title": "M2 · uniform noon → your hours",
+  "language": "en",
+  "voice_policy": {
+    "archetype": "Seasoned Desk",
+    "mode": "captions-first",
+    "vo": "silence",
+    "optional_spare": {
+      "beat": 3,
+      "line": "Set your hours.",
+      "note": "Use only if picture-only beat feels empty in edit; otherwise omit."
+    }
+  },
+  "duration_total_seconds": 10.0,
+  "beats": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.5,
+      "duration": 2.5,
+      "visual": "Still 15 left half: Dark Blue structure, uniform cool noon on display; static hold.",
+      "on_screen": ["Your day has colours. Your screen forgot."],
+      "vo": null,
+      "caption": "Your day has colours. Your screen forgot.",
+      "line_sources": {
+        "on_screen": "03d · 08",
+        "caption": "03d · 08"
+      }
+    },
+    {
+      "index": 2,
+      "start": 2.5,
+      "end": 5.0,
+      "duration": 2.5,
+      "visual": "Same geometry; room dims slightly; panel unchanged.",
+      "on_screen": ["Uniform light"],
+      "vo": null,
+      "caption": "The panel stays noon while the room goes dark.",
+      "line_sources": {
+        "on_screen": "08 · still 15 caption",
+        "caption": "08"
+      }
+    },
+    {
+      "index": 3,
+      "start": 5.0,
+      "end": 7.5,
+      "duration": 2.5,
+      "visual": "Warmth crawl on display; partial arc Day · Wind-down · Sleep; Desert Sand on Wind-down; ease toward still 15 right half.",
+      "on_screen": ["Your hours"],
+      "vo": null,
+      "caption": "Cool through the day. Warm through wind-down. Dim for sleep.",
+      "line_sources": {
+        "on_screen": "08 · still 15 caption",
+        "caption": "03d",
+        "phase_labels": "03d"
+      }
+    },
+    {
+      "index": 4,
+      "start": 7.5,
+      "end": 10.0,
+      "duration": 2.5,
+      "visual": "Wind-down warm plane; hueman-mark.svg corner composite; Dark Blue bottom band.",
+      "on_screen": ["Hueman Bar"],
+      "vo": null,
+      "caption": "Set your hours. Every monitor. Your hours.",
+      "line_sources": {
+        "on_screen": "08 · brand lock",
+        "caption": "08"
+      }
+    }
+  ],
+  "references": {
+    "still": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-3/15-ad-still-uniform-noon.png",
+    "mark_svg": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg"
+  },
+  "check": {
+    "duration_sum_seconds": 10.0,
+    "duration_within_budget": true,
+    "beat_count": 4,
+    "lines_only_from_03d_or_08": true,
+    "forbidden_lexicon_absent": true,
+    "forbidden_terms_checked": [
+      "melatonin",
+      "eyes",
+      "medical",
+      "protect"
+    ],
+    "partial_day_arc": true,
+    "desert_sand_active_phase": "wind-down",
+    "structure_colour": "dark_blue",
+    "hook_check": "Opens on locked antagonist hook; names uniform light; resolves with partial arc and your-hours close — colour follows the hour without health claims."
+  }
+}

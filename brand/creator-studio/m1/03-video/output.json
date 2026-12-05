@@ -1,0 +1,87 @@
+{
+  "stage": "video-and-sound",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "title": "M1 · arc advance (local preview)",
+  "format": {
+    "container": "mp4",
+    "resolution": "1080x1080",
+    "fps": 30,
+    "duration_seconds": 8.021333,
+    "video_codec": "h264",
+    "audio": "silent_stereo_aac_nullsrc"
+  },
+  "preview": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-arc-advance-preview.mp4",
+    "render_script": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/render-preview.sh",
+    "basis": "observed"
+  },
+  "swap_test": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-swap-test-4s.png",
+    "time_seconds": 4.0,
+    "note": "Beat 3 entry frame (Sleep phase) for default-looks / mid-roll still swap."
+  },
+  "shots": [
+    {
+      "beat": 1,
+      "start": 0.0,
+      "end": 2.0,
+      "shot_id": "day-arc-day",
+      "plate": "direction_07_cool",
+      "overlays": ["arc_day_svg"],
+      "desert_sand_active": "day",
+      "caption_burn": "Cool through the day."
+    },
+    {
+      "beat": 2,
+      "start": 2.0,
+      "end": 4.0,
+      "shot_id": "arc-wind-down",
+      "plate": "direction_07_warm",
+      "overlays": ["arc_wind_svg"],
+      "desert_sand_active": "wind-down",
+      "caption_burn": "Warm through wind-down."
+    },
+    {
+      "beat": 3,
+      "start": 4.0,
+      "end": 6.0,
+      "shot_id": "arc-sleep",
+      "plate": "direction_07_dim",
+      "overlays": ["arc_sleep_svg"],
+      "desert_sand_active": "sleep",
+      "caption_burn": "Dim for sleep."
+    },
+    {
+      "beat": 4,
+      "start": 6.0,
+      "end": 8.0,
+      "shot_id": "arc-lockup",
+      "plate": "direction_07_lock",
+      "overlays": ["arc_full_svg", "hueman_mark_svg"],
+      "caption_burn": "Set your hours. Hueman follows them."
+    }
+  ],
+  "references": {
+    "script_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/02-script/output.json",
+    "still": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/07-direction-study-a.png",
+    "mark_svg": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg",
+    "edit_plan": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/edit-plan.md"
+  },
+  "check": {
+    "duration_within_budget": true,
+    "beat_count": 4,
+    "arc_advances_day_winddown_sleep": true,
+    "desert_sand_moves_per_beat": true,
+    "mark_composited_not_generated": true,
+    "vo_absent": true,
+    "captions_from_script_only": true,
+    "forbidden_lexicon_absent": true,
+    "no_fal": true,
+    "no_purple_glow": true,
+    "ffprobe_width": 1080,
+    "ffprobe_height": 1080,
+    "ffprobe_duration_seconds": 8.021333,
+    "hook_check": "Preview shows colour following the day through Day, Wind-down, and Sleep on direction study 07 — silence and burned captions only."
+  }
+}

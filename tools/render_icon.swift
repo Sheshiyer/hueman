@@ -4,9 +4,23 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-// Renders a crisp macOS squircle icon for HuemanBar and writes both AppIcon-preview.png and AppIcon.icns directly via CGImageDestination.
+// Hueman Bar day-arc app icon — matches Icon/AppIcon.icon front/back + brand mark.
+// Palette: Dark Blue #102542, track #2A3F55, Desert Sand #F87060, paper #F5E6DC.
+// SVG coords (top-left) are flipped into CG (bottom-left).
+
+private let canvas: CGFloat = 1024
+
+private func srgb(_ hex: UInt32, alpha: CGFloat = 1) -> CGColor {
+    let r = CGFloat((hex >> 16) & 0xFF) / 255
+    let g = CGFloat((hex >> 8) & 0xFF) / 255
+    let b = CGFloat(hex & 0xFF) / 255
+    return CGColor(srgbRed: r, green: g, blue: b, alpha: alpha)
+}
+
+private func flipY(_ y: CGFloat) -> CGFloat { canvas - y }
+
 func renderIcon(size: Int) -> CGImage {
-    let scale = CGFloat(size) / 1024.0
+    let scale = CGFloat(size) / canvas
     let colorSpace = CGColorSpaceCreateDeviceRGB()
     guard let ctx = CGContext(
         data: nil,
@@ -22,7 +36,7 @@ func renderIcon(size: Int) -> CGImage {
 
     ctx.scaleBy(x: scale, y: scale)
 
-    let rect = CGRect(x: 0, y: 0, width: 1024, height: 1024)
+    let rect = CGRect(x: 0, y: 0, width: canvas, height: canvas)
     let insetRect = rect.insetBy(dx: 76, dy: 76)
     let squirclePath = CGPath(roundedRect: insetRect, cornerWidth: 196, cornerHeight: 196, transform: nil)
 
@@ -30,59 +44,65 @@ func renderIcon(size: Int) -> CGImage {
     ctx.addPath(squirclePath)
     ctx.clip()
 
-    // Graphite night, warming to ember at the horizon.
-    let bgColors = [
-        CGColor(srgbRed: 0.07, green: 0.06, blue: 0.09, alpha: 1.0),
-        CGColor(srgbRed: 0.16, green: 0.10, blue: 0.14, alpha: 1.0),
-        CGColor(srgbRed: 0.55, green: 0.24, blue: 0.10, alpha: 1.0)
-    ] as CFArray
-    let bgLocations: [CGFloat] = [0.0, 0.55, 1.0]
-    if let grad = CGGradient(colorsSpace: colorSpace, colors: bgColors, locations: bgLocations) {
-        ctx.drawLinearGradient(
-            grad,
-            start: CGPoint(x: 512, y: 960),
-            end: CGPoint(x: 512, y: 60),
-            options: []
-        )
-    }
+    ctx.setFillColor(srgb(0x102542))
+    ctx.fill(rect)
 
-    // Two monitors: the main one warm, the second cooler, so the mark reads as a desk.
-    func monitor(_ rect: CGRect, warm: Bool) {
-        let body = CGPath(roundedRect: rect, cornerWidth: 34, cornerHeight: 34, transform: nil)
-        ctx.setFillColor(CGColor(srgbRed: 0.05, green: 0.04, blue: 0.06, alpha: 0.9))
-        ctx.addPath(body)
-        ctx.fillPath()
-
-        let glass = rect.insetBy(dx: 16, dy: 16)
-        let glassPath = CGPath(roundedRect: glass, cornerWidth: 18, cornerHeight: 18, transform: nil)
-        let tone: [CGColor] = warm
-            ? [CGColor(srgbRed: 1.0, green: 0.62, blue: 0.28, alpha: 1),
-               CGColor(srgbRed: 1.0, green: 0.86, blue: 0.55, alpha: 1)]
-            : [CGColor(srgbRed: 0.35, green: 0.62, blue: 0.85, alpha: 1),
-               CGColor(srgbRed: 0.95, green: 0.9, blue: 0.78, alpha: 1)]
-        ctx.saveGState()
-        ctx.addPath(glassPath)
-        ctx.clip()
-        if let fill = CGGradient(colorsSpace: colorSpace, colors: tone as CFArray, locations: [0, 1]) {
-            ctx.drawLinearGradient(fill, start: CGPoint(x: glass.minX, y: glass.midY), end: CGPoint(x: glass.maxX, y: glass.midY), options: [])
-        }
-        ctx.restoreGState()
-
-        let stand = CGRect(x: rect.midX - 34, y: rect.minY - 26, width: 68, height: 14)
-        ctx.setFillColor(CGColor(srgbRed: 1.0, green: 0.93, blue: 0.82, alpha: 0.85))
-        ctx.addPath(CGPath(roundedRect: stand, cornerWidth: 7, cornerHeight: 7, transform: nil))
+    // Phase strip from back.svg (SVG y=720, h=64) → CG bottom at flipY(784).
+    let stripH: CGFloat = 64
+    let stripCGY = flipY(720 + stripH)
+    func stripSegment(x: CGFloat, w: CGFloat, fill: UInt32, alpha: CGFloat = 0.95) {
+        ctx.setFillColor(srgb(fill, alpha: alpha))
+        ctx.addPath(CGPath(
+            roundedRect: CGRect(x: x, y: stripCGY, width: w, height: stripH),
+            cornerWidth: 32, cornerHeight: 32, transform: nil
+        ))
         ctx.fillPath()
     }
+    stripSegment(x: 160, w: 704, fill: 0x0D1E35, alpha: 0.9)
+    stripSegment(x: 160, w: 240, fill: 0x2A3F55, alpha: 0.85)
+    stripSegment(x: 380, w: 260, fill: 0xF87060)
+    stripSegment(x: 620, w: 244, fill: 0x1A3348, alpha: 0.9)
 
-    monitor(CGRect(x: 250, y: 470, width: 430, height: 300), warm: true)
-    monitor(CGRect(x: 560, y: 560, width: 250, height: 176), warm: false)
+    // Cool track — SVG: M192 704 C320 320, 704 320, 832 704
+    ctx.setStrokeColor(srgb(0x2A3F55))
+    ctx.setLineWidth(72)
+    ctx.setLineCap(.round)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: 192, y: flipY(704)))
+    ctx.addCurve(
+        to: CGPoint(x: 832, y: flipY(704)),
+        control1: CGPoint(x: 320, y: flipY(320)),
+        control2: CGPoint(x: 704, y: flipY(320))
+    )
+    ctx.strokePath()
+
+    // Active Wind-down — SVG: M416 384 C512 320, 640 352, 736 480
+    ctx.setStrokeColor(srgb(0xF87060))
+    ctx.setLineWidth(72)
+    ctx.setLineCap(.round)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: 416, y: flipY(384)))
+    ctx.addCurve(
+        to: CGPoint(x: 736, y: flipY(480)),
+        control1: CGPoint(x: 512, y: flipY(320)),
+        control2: CGPoint(x: 640, y: flipY(352))
+    )
+    ctx.strokePath()
+
+    func dot(svgX: CGFloat, svgY: CGFloat, r: CGFloat, fill: UInt32) {
+        let y = flipY(svgY)
+        ctx.setFillColor(srgb(fill))
+        ctx.fillEllipse(in: CGRect(x: svgX - r, y: y - r, width: r * 2, height: r * 2))
+    }
+    dot(svgX: 224, svgY: 672, r: 36, fill: 0xF5E6DC)
+    dot(svgX: 512, svgY: 368, r: 44, fill: 0xF87060)
+    dot(svgX: 800, svgY: 672, r: 36, fill: 0xF5E6DC)
 
     ctx.restoreGState()
 
-    // Subtle outer glass rim
     ctx.saveGState()
     ctx.addPath(squirclePath)
-    ctx.setStrokeColor(CGColor(srgbRed: 1.0, green: 0.86, blue: 0.65, alpha: 0.48))
+    ctx.setStrokeColor(srgb(0x2A3F55, alpha: 0.55))
     ctx.setLineWidth(10)
     ctx.strokePath()
     ctx.restoreGState()

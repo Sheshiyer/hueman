@@ -1,0 +1,22 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "stage": "script-and-voice",
+  "status": "complete",
+  "result": "Four-beat 8s M1 script: arc advances Day → Wind-down → Sleep with Desert Sand on one phase per beat; captions-first silence.",
+  "check": "Beats sum 8.0s within 6–8s budget; every line from 03d or 08; phase labels exact; forbidden lexicon absent.",
+  "evidence": [
+    "script_md",
+    "script_output",
+    "voice",
+    "motion_brief",
+    "brief_m1"
+  ],
+  "artifacts": {
+    "script": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/02-script/script.md",
+    "script_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/02-script/output.json"
+  },
+  "next": "video-and-sound"
+}

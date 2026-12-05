@@ -3,21 +3,21 @@ import SwiftUI
 
 // MARK: - Surface & sections
 
-struct LumenSurface<Content: View>: View {
+struct HuemanSurface<Content: View>: View {
     @ViewBuilder var content: () -> Content
 
     var body: some View {
         content()
             .padding(Space.lg)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous))
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous)
-                    .strokeBorder(LumenSemantic.cardStroke, lineWidth: 1)
+                RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous)
+                    .strokeBorder(HuemanSemantic.cardStroke, lineWidth: 1)
             )
     }
 }
 
-struct LumenSectionHeader: View {
+struct HuemanSectionHeader: View {
     let title: String
     var symbol: String? = nil
     var caption: String? = nil
@@ -26,10 +26,10 @@ struct LumenSectionHeader: View {
         HStack(alignment: .firstTextBaseline) {
             if let symbol {
                 Label(title, systemImage: symbol)
-                    .font(LumenTypography.sectionTitle)
+                    .font(HuemanTypography.sectionTitle)
             } else {
                 Text(title)
-                    .font(LumenTypography.sectionTitle)
+                    .font(HuemanTypography.sectionTitle)
             }
             Spacer()
             if let caption {
@@ -44,16 +44,16 @@ struct LumenSectionHeader: View {
 
 // MARK: - Status & badges
 
-struct LumenStatusRow: View {
+struct HuemanStatusRow: View {
     let state: EffectiveDisplayState
     var compact: Bool = false
 
     var body: some View {
         HStack(spacing: Space.sm) {
             Image(systemName: state.phase.symbolName)
-                .foregroundStyle(LumenSemantic.kelvinWarm)
+                .foregroundStyle(HuemanSemantic.kelvinWarm)
             Text(state.preset.title)
-                .font(compact ? .subheadline.weight(.semibold) : LumenTypography.presetName)
+                .font(compact ? .subheadline.weight(.semibold) : HuemanTypography.presetName)
             Text("·")
                 .foregroundStyle(.tertiary)
             Text(state.phase.title)
@@ -61,18 +61,18 @@ struct LumenStatusRow: View {
             Text("·")
                 .foregroundStyle(.tertiary)
             Text("\(state.kelvin)K")
-                .font(LumenTypography.metricCaption)
-                .foregroundStyle(LumenSemantic.kelvinMetric)
+                .font(HuemanTypography.metricCaption)
+                .foregroundStyle(HuemanSemantic.kelvinMetric)
             Text("\(state.brightnessPercent)%")
-                .font(LumenTypography.metricCaption)
+                .font(HuemanTypography.metricCaption)
                 .foregroundStyle(.secondary)
             if state.isEffectivelyPaused {
                 Text("Paused")
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, Space.sm)
                     .padding(.vertical, 4)
-                    .background(LumenSemantic.selectionMutedFill, in: Capsule())
-                    .foregroundStyle(LumenSemantic.statusPaused)
+                    .background(HuemanSemantic.selectionMutedFill, in: Capsule())
+                    .foregroundStyle(HuemanSemantic.statusPaused)
             }
             Spacer(minLength: 0)
         }
@@ -80,10 +80,10 @@ struct LumenStatusRow: View {
     }
 }
 
-struct LumenBadge: View {
+struct HuemanBadge: View {
     let title: String
     let symbol: String
-    var emphasis: Color = LumenSemantic.kelvinWarm
+    var emphasis: Color = HuemanSemantic.kelvinWarm
 
     var body: some View {
         HStack(spacing: 4) {
@@ -100,7 +100,7 @@ struct LumenBadge: View {
 
 // MARK: - Mode picker
 
-struct LumenModePicker: View {
+struct HuemanModePicker: View {
     @Binding var mode: AutomationMode
     var onSelect: (AutomationMode) -> Void
 
@@ -119,12 +119,12 @@ struct LumenModePicker: View {
                     .padding(.horizontal, Space.md)
                     .padding(.vertical, Space.sm)
                     .background(
-                        selected ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                        in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                        selected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                        in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                            .strokeBorder(selected ? LumenSemantic.selectionStroke : .clear, lineWidth: 2)
+                        RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                            .strokeBorder(selected ? HuemanSemantic.selectionStroke : .clear, lineWidth: 2)
                     )
                 }
                 .buttonStyle(.plain)
@@ -135,7 +135,7 @@ struct LumenModePicker: View {
 
 // MARK: - Monitor preview
 
-struct LumenMonitorPreview: View {
+struct HuemanMonitorPreview: View {
     let state: EffectiveDisplayState
     let rgb: RGBFloat
 
@@ -150,7 +150,7 @@ struct LumenMonitorPreview: View {
             : Color.primary.opacity(0.82)
 
         ZStack {
-            RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+            RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                 .fill(bgColor)
 
             VStack(alignment: .leading, spacing: Space.xs) {
@@ -176,7 +176,7 @@ struct LumenMonitorPreview: View {
 
             if state.usesOverlayTint {
                 let pig = state.overlayPigment.dimmedRGB255(screenDimPercent: state.overlayDimPercent)
-                RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                     .fill(
                         Color(
                             red: Double(pig.r) / 255.0,
@@ -188,7 +188,7 @@ struct LumenMonitorPreview: View {
             }
 
             if state.usesDarkVignette {
-                RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
+                RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
                     .fill(
                         RadialGradient(
                             colors: [.clear, .black.opacity(0.65)],
@@ -200,8 +200,8 @@ struct LumenMonitorPreview: View {
             }
         }
         .overlay(
-            RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous)
-                .strokeBorder(LumenSemantic.cardStroke, lineWidth: 1)
+            RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
+                .strokeBorder(HuemanSemantic.cardStroke, lineWidth: 1)
         )
     }
 
@@ -217,7 +217,7 @@ struct LumenMonitorPreview: View {
 
 // MARK: - Preset tile
 
-struct LumenPresetTile: View {
+struct HuemanPresetTile: View {
     let preset: FilterPresetType
     let spec: PresetSpecification
     let isSelected: Bool
@@ -232,15 +232,15 @@ struct LumenPresetTile: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(preset.title)
-                            .font(LumenTypography.presetName)
+                            .font(HuemanTypography.presetName)
                         Text(preset.specialty)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(isSelected ? LumenSemantic.selectionStroke : .secondary)
+                            .foregroundStyle(isSelected ? HuemanSemantic.selectionStroke : .secondary)
                     }
                     Spacer()
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(LumenSemantic.selectionStroke)
+                            .foregroundStyle(HuemanSemantic.selectionStroke)
                     }
                 }
 
@@ -256,12 +256,12 @@ struct LumenPresetTile: View {
             }
             .padding(Space.md)
             .background(
-                isSelected ? LumenSemantic.selectionFill : LumenSemantic.selectionMutedFill,
-                in: RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous)
+                isSelected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: LumenRadius.md, style: .continuous)
-                    .strokeBorder(isSelected ? LumenSemantic.selectionStroke : LumenSemantic.cardStroke,
+                RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous)
+                    .strokeBorder(isSelected ? HuemanSemantic.selectionStroke : HuemanSemantic.cardStroke,
                                   lineWidth: isSelected ? 2 : 1)
             )
         }
@@ -276,7 +276,7 @@ struct PresetMarkView: View {
     var body: some View {
         Image(systemName: preset.symbolName)
             .font(.title3)
-            .foregroundStyle(emphasized ? LumenSemantic.selectionStroke : LumenSemantic.statusActive)
+            .foregroundStyle(emphasized ? HuemanSemantic.selectionStroke : HuemanSemantic.statusActive)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -287,14 +287,14 @@ struct KelvinPhaseStrip: View {
     var body: some View {
         HStack(spacing: 0) {
             kelvinSegment(spec.day.kelvin, label: "D")
-            kelvinSegment(spec.night.kelvin, label: "N")
+            kelvinSegment(spec.night.kelvin, label: "W")
             kelvinSegment(spec.sleep.kelvin, label: "S")
         }
         .frame(height: 8)
         .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 4, style: .continuous)
-                .strokeBorder(LumenSemantic.cardStroke, lineWidth: 1)
+                .strokeBorder(HuemanSemantic.cardStroke, lineWidth: 1)
         )
     }
 
@@ -330,7 +330,7 @@ struct PresetEffectGlyphs: View {
             Spacer()
             HStack(spacing: Space.sm) {
                 PhaseMiniStat(label: "Day", target: spec.day)
-                PhaseMiniStat(label: "Night", target: spec.night)
+                PhaseMiniStat(label: "Wind-down", target: spec.night)
                 PhaseMiniStat(label: "Sleep", target: spec.sleep)
             }
         }

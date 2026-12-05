@@ -11,20 +11,20 @@ struct READiagnosticsPage: View {
         let rgb = KelvinLUT.rgb(forKelvin: st.kelvin)
 
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.sm) {
-                    LumenSectionHeader(title: "Live output", symbol: "display")
-                    LumenStatusRow(state: st)
+                    HuemanSectionHeader(title: "Live output", symbol: "display")
+                    HuemanStatusRow(state: st)
                     Text(String(format: "RGB gains: %.0f%% · %.0f%% · %.0f%%", rgb.red * 100, rgb.green * 100, rgb.blue * 100))
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
             }
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack {
-                        LumenSectionHeader(title: "256-entry gamma LUT", symbol: "waveform.path.ecg")
+                        HuemanSectionHeader(title: "256-entry gamma LUT", symbol: "waveform.path.ecg")
                         Spacer()
                         Text(engine.lastAppliedStatus)
                             .font(.caption.monospacedDigit())
@@ -36,16 +36,16 @@ struct READiagnosticsPage: View {
             }
             .gridProbe("lut-curve-card", area: SidebarItem.diagnostics.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(title: "Connected displays", caption: "Choices live on the Displays page")
+                    HuemanSectionHeader(title: "Connected displays", caption: "Choices live on the Displays page")
 
                     ForEach(engine.connectedDisplays) { display in
                         let profile = model.profile(for: display)
                         HStack(spacing: Space.md) {
                             Image(systemName: display.isBuiltin ? "laptopcomputer" : "display")
                                 .font(.title3)
-                                .foregroundStyle(LumenSemantic.statusActive)
+                                .foregroundStyle(HuemanSemantic.statusActive)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(display.name)
                                     .font(.subheadline.weight(.semibold))
@@ -56,15 +56,15 @@ struct READiagnosticsPage: View {
                             Spacer()
                         }
                         .padding(Space.sm)
-                        .background(LumenSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: LumenRadius.sm, style: .continuous))
+                        .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous))
                     }
                 }
             }
             .gridProbe("displays-card", area: SidebarItem.diagnostics.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(title: "REA provenance ledger", symbol: "cpu.fill")
+                    HuemanSectionHeader(title: "REA provenance ledger", symbol: "cpu.fill")
 
                     Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.xs) {
                         ledgerRow("MacGamma::set_temperature_for_display", "0x10011ab50", "256-entry ramp + CGSetDisplayTransferByTable")
@@ -81,7 +81,7 @@ struct READiagnosticsPage: View {
     private func ledgerRow(_ name: String, _ address: String, _ detail: String) -> some View {
         GridRow {
             Text(name).font(.caption.monospaced())
-            Text(address).font(.caption.monospaced()).foregroundStyle(LumenSemantic.kelvinMetric)
+            Text(address).font(.caption.monospaced()).foregroundStyle(HuemanSemantic.kelvinMetric)
             Text(detail).font(.caption).foregroundStyle(.secondary)
         }
     }

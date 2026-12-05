@@ -1,0 +1,88 @@
+{
+  "workflow": "creator-studio",
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "request": "Produce checked M1 arc-advance preview film and draft distribution from last M2 verified feedback.",
+  "scope": "Local preview from round-2/07 + mark SVG; draft distribution; no paid spend; no health claims; no FAL; nested side chat from Cursor hook (do not resume Codex pattern thread).",
+  "references": {
+    "inflow": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/brief-m1-arc-advance.json",
+      "basis": "observed",
+      "revision": "brief-r1"
+    },
+    "intake_output": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/01-intake/output.json",
+      "basis": "observed",
+      "revision": "brief-r1"
+    },
+    "motion_brief": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/12-motion-brief.md",
+      "basis": "observed"
+    },
+    "brand_lock": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/02-brand-lock.md",
+      "basis": "observed"
+    },
+    "voice": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/03d-voice-and-tone.md",
+      "basis": "observed"
+    },
+    "campaign_copy": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/08-campaign-copy-draft.md",
+      "basis": "observed"
+    },
+    "direction_still": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/07-direction-study-a.png",
+      "basis": "observed"
+    },
+    "phase_strip": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/09-phase-strip-study.png",
+      "basis": "observed"
+    },
+    "mark_svg": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg",
+      "basis": "observed"
+    },
+    "prior_m2_handoff": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/last-verified-handoff.json",
+      "basis": "observed",
+      "note": "M2 closed; owner authorized M1 follow-up 2026-12-04"
+    },
+    "hook_handoff": {
+      "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/HOOK-HANDOFF.md",
+      "basis": "observed",
+      "note": "Nested Cursor side chat only — do not resume Codex pattern thread 01a24080"
+    }
+  },
+  "handoff": {
+    "project": "hueman-bar",
+    "surface": "brand+films",
+    "work": "hueman-m1-arc-advance",
+    "revision": "brief-r1",
+    "stage": "studio-intake",
+    "status": "complete",
+    "result": "M1 brief-r1 loop closed: 8s arc-advance preview rendered; fixture morning brief reconciled unpublished draft package; M3 phase-strip follow-up candidate recorded.",
+    "check": "Fixture-only metrics; draft-only publish; zero fixture calls/revenue; 07-feedback next=null; m1/last-verified-handoff written; parent last-verified-handoff points at M1 closed with M2 paths retained in references.",
+    "evidence": [
+      "morning_brief_output",
+      "report_fixture",
+      "closing_output",
+      "distribution_output",
+      "package_manifest",
+      "video_preview",
+      "script_output"
+    ],
+    "next": null,
+    "next_note": "To start M3 follow-up, open studio-intake with candidate from m1/07-feedback/output.json#candidate_for_new_item (owner authorization required).",
+    "artifacts": {
+      "morning_brief": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/brief.md",
+      "reporting_fixture": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/reporting-fixture.json",
+      "morning_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/output.json",
+      "feedback_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/07-feedback/output.json",
+      "last_verified": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/last-verified-handoff.json",
+      "distribution_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/05-distribution/output.json"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "stage": "script-and-voice",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "title": "M1 · arc advance Day → Wind-down → Sleep",
+  "language": "en",
+  "voice_policy": {
+    "archetype": "Seasoned Desk",
+    "mode": "captions-first",
+    "vo": "silence"
+  },
+  "duration_total_seconds": 8.0,
+  "beats": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.0,
+      "duration": 2.0,
+      "visual": "Direction study 07; arc overlay Day segment active Desert Sand; cool hold.",
+      "on_screen": ["Day"],
+      "vo": null,
+      "caption": "Cool through the day.",
+      "line_sources": {
+        "on_screen": "03d · phase label",
+        "caption": "03d · 08"
+      }
+    },
+    {
+      "index": 2,
+      "start": 2.0,
+      "end": 4.0,
+      "duration": 2.0,
+      "visual": "Same plate; Desert Sand accent travels to Wind-down on partial arc.",
+      "on_screen": ["Wind-down"],
+      "vo": null,
+      "caption": "Warm through wind-down.",
+      "line_sources": {
+        "on_screen": "03d · phase label",
+        "caption": "03d · 08"
+      }
+    },
+    {
+      "index": 3,
+      "start": 4.0,
+      "end": 6.0,
+      "duration": 2.0,
+      "visual": "Slightly dimmer grade; Sleep segment active on arc.",
+      "on_screen": ["Sleep"],
+      "vo": null,
+      "caption": "Dim for sleep.",
+      "line_sources": {
+        "on_screen": "03d · phase label",
+        "caption": "03d · 08"
+      }
+    },
+    {
+      "index": 4,
+      "start": 6.0,
+      "end": 8.0,
+      "duration": 2.0,
+      "visual": "Lockup; full partial arc; hueman-mark.svg corner composite.",
+      "on_screen": ["Hueman Bar"],
+      "vo": null,
+      "caption": "Set your hours. Hueman follows them.",
+      "line_sources": {
+        "on_screen": "08 · brand lock",
+        "caption": "03d"
+      }
+    }
+  ],
+  "references": {
+    "still": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/06-generated/round-2/07-direction-study-a.png",
+    "mark_svg": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/04-identity/logo/hueman-mark.svg"
+  },
+  "check": {
+    "duration_sum_seconds": 8.0,
+    "duration_within_budget": true,
+    "beat_count": 4,
+    "lines_only_from_03d_or_08": true,
+    "forbidden_lexicon_absent": true,
+    "forbidden_terms_checked": [
+      "melatonin",
+      "eyes",
+      "medical",
+      "protect"
+    ],
+    "partial_day_arc": true,
+    "arc_advances_day_winddown_sleep": true,
+    "desert_sand_moves_per_beat": true,
+    "hook_check": "Arc segment advances through Day, Wind-down, and Sleep with locked captions only; closes on Set your hours without health claims."
+  }
+}

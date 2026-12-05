@@ -1,0 +1,116 @@
+{
+  "schema": "temperance.handoff.v2",
+  "status": "closed",
+  "updated": "2026-12-04T20:30:00+05:30",
+  "written_at": "2026-12-04T20:30:00+05:30",
+  "isa": null,
+  "isc_open": [],
+  "isc_done_count": 0,
+  "wave": null,
+  "tier": null,
+  "session_budget": null,
+  "next_action": "M1 brief-r1 creator-studio loop is closed. If the owner authorizes a new film, pick up the M3 phase-strip candidate via studio-intake (m1/06-brief routes there; m1/07-feedback records terminal close).",
+  "next_command": null,
+  "workflow_context": {
+    "workflow": "creator-studio",
+    "project": "hueman-bar",
+    "surface": "brand+films",
+    "work": "hueman-m1-arc-advance",
+    "revision": "brief-r1",
+    "request": "Produce checked M1 arc-advance preview film and draft distribution from last M2 verified feedback.",
+    "scope": "Local preview from round-2/07 + mark SVG; draft distribution; no paid spend; no health claims; no FAL; nested side chat from Cursor hook (do not resume Codex pattern thread).",
+    "references": {
+      "m1_last_verified": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/last-verified-handoff.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "morning_brief_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/output.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "report_fixture": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/06-brief/reporting-fixture.json",
+        "basis": "fixture",
+        "revision": "brief-r1"
+      },
+      "closing_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/07-feedback/output.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "feedback_candidate": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/07-feedback/output.json#candidate_for_new_item",
+        "basis": "fixture",
+        "revision": "brief-r1",
+        "note": "Propose M3 phase-strip loop (5s) from round-2/09 with swap-test before draft distribution."
+      },
+      "distribution_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/05-distribution/output.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "video_preview": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/m1/03-video/media/m1-arc-advance-preview.mp4",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "prior_m2_morning_brief_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/output.json",
+        "basis": "observed",
+        "revision": "brief-r1",
+        "note": "M2 closed loop; paths retained for lineage"
+      },
+      "prior_m2_distribution_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/output.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "prior_m2_closing_output": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/07-feedback/output.json",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "prior_m2_video_preview": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/03-video/media/m2-uniform-noon-preview.mp4",
+        "basis": "observed",
+        "revision": "brief-r1"
+      },
+      "prior_m2_report_fixture": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/reporting-fixture.json",
+        "basis": "fixture",
+        "revision": "brief-r1"
+      },
+      "hook_handoff": {
+        "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/HOOK-HANDOFF.md",
+        "basis": "observed",
+        "note": "Nested Cursor side chat; do not resume Codex pattern thread 01a24080"
+      }
+    },
+    "handoff": {
+      "project": "hueman-bar",
+      "surface": "brand+films",
+      "work": "hueman-m1-arc-advance",
+      "revision": "brief-r1",
+      "stage": "studio-intake",
+      "status": "complete",
+      "result": "Creator-studio loop closed for M1 brief-r1: 8s arc-advance preview rendered from direction study 07; fixture morning replay accepted; M3 phase-strip follow-up recorded as candidate for a distinct future brief if owner authorizes.",
+      "check": "Validated fixture-only metrics, draft-only publish state, open URL/anchor gates documented, swap-test at ~4s, terminal next=null on m1/07-feedback handoff.",
+      "evidence": [
+        "closing_output",
+        "morning_brief_output",
+        "report_fixture",
+        "distribution_output",
+        "video_preview",
+        "script_output"
+      ],
+      "next": null,
+      "parallel_route": {
+        "from_stage": "morning-brief",
+        "next": "studio-intake",
+        "note": "Optional intake pickup for M3 candidate; same text as m1/07-feedback candidate_for_new_item."
+      }
+    }
+  }
+}

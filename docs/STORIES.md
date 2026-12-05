@@ -86,7 +86,50 @@ Status: done
 
 ### S-ONB-001 Day-cycle onboarding
 As a first-time user I set day start, wind-down, and sleep hours so Automatic mode follows my day.
-- [ ] Step 1 shows three hour controls and optional sun times.
-- [ ] Finish leaves Automatic mode using those hours.
-- [ ] Skip completes onboarding without forcing schedule changes beyond defaults.
-- [snap] `onboarding-light.png` / `onboarding-dark.png` show the day-cycle step.
+- [x] Step 1 shows three hour controls and optional sun times. *(selftest: Onboarding sheet + hours persist)*
+- [x] Finish leaves Automatic mode using those hours. *(selftest: Onboarding completion persists; Kelvin noon vs evening)*
+- [x] Skip completes onboarding without forcing schedule changes beyond defaults.
+- [x] [snap] `onboarding-light.png` / `onboarding-dark.png` show the day-cycle step.
+Status: done
+
+## Milestone 3: BAMA UI upgrade + brand fold (`M3`) — active goal
+
+Work against [daveebbelaar/bama](https://github.com/daveebbelaar/bama) skills (`mac-design`, `design-system`, `layout-grid`, `build-and-verify`, `improve-loop`) without breaking Hueman lock (Desert Sand / Dark Blue, day arc, no medical copy).
+
+### S-UI-010 Brand-locked chrome pass
+As the user, every sidebar page and Settings tab uses system chrome with Hueman accent only; empty states and labels match Seasoned Desk voice.
+Acceptance:
+- [x] Appearance Settings lists Hueman accent; default is Hueman Desert.
+- [x] No Inter/Roboto as brand face in marketing surfaces; app remains SF.
+- [x] No melatonin / protects-eyes / medical-grade strings in UI copy (`rg` clean on Sources).
+- [x] [snap] Targeted pages light+dark after pass; grid-lint PASS (2026-12-05).
+Depends: S-ONB-001
+Status: done
+
+### S-UI-011 Onboarding visual polish
+As a first-time user, onboarding shows the day-arc / phase strip so the schedule metaphor is obvious before I finish.
+Acceptance:
+- [x] Onboarding includes day-arc preview (partial warm segment on Wind-down).
+- [x] [snap] `onboarding-light.png` / `onboarding-dark.png` exist.
+- [x] [self] Day-cycle selftests still PASS (39).
+Depends: S-ONB-001, S-UI-010
+Status: done
+
+### S-UI-012 Layout-grid and snapshot gate
+As the agent, I cannot call a UI milestone done until snap + grid-lint + layout JSON check PASS.
+Acceptance:
+- [x] Full snap suite (all sidebar pages + onboarding + settings) light/dark — 2026-12-05.
+- [x] `tools/grid-lint.sh` PASS.
+- [x] `swift tools/check-layout.swift docs/screenshots/*-layout.json` PASS.
+- [x] `APP_SNAPSHOT_PAGES=all` treated as wildcard (Snapshot.swift fix).
+Depends: S-UI-010
+Status: done
+
+### S-FEAT-001 Schedule copy = Day / Wind-down / Sleep
+As the user, Schedule and status chrome use the brand phase names (not only Night) where the product already stores wind-down.
+Acceptance:
+- [x] Visible labels prefer Day, Wind-down, Sleep (`CircadianPhase.title`, Schedule page, presets strip, onboarding).
+- [x] [self] Hours → Kelvin behaviour unchanged (selftest PASS).
+Depends: S-004
+Status: done
+

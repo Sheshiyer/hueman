@@ -7,13 +7,13 @@ struct LightAndSchedulePage: View {
     var body: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: Space.lg) {
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     Toggle(isOn: $model.useSolarSchedule) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Use approximate solar schedule")
                                 .font(.subheadline.weight(.semibold))
-                            Text("Sets day, night, and sleep start times from your time zone. No location permission required.")
+                            Text("Sets day, wind-down, and sleep start times from your time zone. No location permission required.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -26,7 +26,7 @@ struct LightAndSchedulePage: View {
                     }
 
                     HStack {
-                        LumenSectionHeader(title: "24-Hour Circadian Curve", symbol: "chart.xyaxis.line")
+                        HuemanSectionHeader(title: "24-Hour Circadian Curve", symbol: "chart.xyaxis.line")
                         Spacer()
                         Toggle("Scrub preview", isOn: $model.isPreviewingHour)
                             .toggleStyle(.switch)
@@ -57,13 +57,13 @@ struct LightAndSchedulePage: View {
             }
             .gridProbe("circadian-chart", area: SidebarItem.schedule.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    LumenSectionHeader(title: "Phase schedule & transitions")
+                    HuemanSectionHeader(title: "Phase schedule & transitions")
 
                     Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.md) {
                         scheduleRow("Day starts", symbol: "sun.max.fill", value: $model.dayStartHour, range: 4...11)
-                        scheduleRow("Night starts", symbol: "moon.stars.fill", value: $model.nightStartHour, range: 16...22)
+                        scheduleRow("Wind-down", symbol: "moon.stars.fill", value: $model.nightStartHour, range: 16...22)
                         scheduleRow("Sleep starts", symbol: "bed.double.fill", value: $model.sleepStartHour, range: 20...23.5)
                         GridRow {
                             Label("Transition", systemImage: "timelapse")
@@ -82,10 +82,10 @@ struct LightAndSchedulePage: View {
             }
             .gridProbe("schedule-sliders", area: SidebarItem.schedule.rawValue)
 
-            LumenSurface {
+            HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack {
-                        LumenSectionHeader(title: "Custom phase targets")
+                        HuemanSectionHeader(title: "Custom phase targets")
                         Spacer()
                         if model.preset != .custom {
                             Button("Activate Custom") { model.selectPreset(.custom) }
@@ -94,7 +94,7 @@ struct LightAndSchedulePage: View {
                     }
                     Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.sm) {
                         customRow("Day", kelvin: $model.customDayKelvin, brightness: $model.customDayBrightness)
-                        customRow("Night", kelvin: $model.customNightKelvin, brightness: $model.customNightBrightness)
+                        customRow("Wind-down", kelvin: $model.customNightKelvin, brightness: $model.customNightBrightness)
                         customRow("Sleep", kelvin: $model.customSleepKelvin, brightness: $model.customSleepBrightness)
                     }
                 }
@@ -161,8 +161,8 @@ struct CircadianCurveChart: View {
                 }
             }
 
-            context.stroke(kelvinPath, with: .color(LumenSemantic.chartKelvin), lineWidth: 2)
-            context.stroke(brightnessPath, with: .color(LumenSemantic.chartBrightness), style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
+            context.stroke(kelvinPath, with: .color(HuemanSemantic.chartKelvin), lineWidth: 2)
+            context.stroke(brightnessPath, with: .color(HuemanSemantic.chartBrightness), style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
 
             let markerX = (activeHour / 24.0) * size.width
             var marker = Path()
@@ -173,9 +173,9 @@ struct CircadianCurveChart: View {
         .overlay(alignment: .bottomLeading) {
             HStack(spacing: Space.md) {
                 Label("Kelvin", systemImage: "circle.fill")
-                    .foregroundStyle(LumenSemantic.chartKelvin)
+                    .foregroundStyle(HuemanSemantic.chartKelvin)
                 Label("Brightness", systemImage: "circle.fill")
-                    .foregroundStyle(LumenSemantic.chartBrightness)
+                    .foregroundStyle(HuemanSemantic.chartBrightness)
                 Spacer()
                 Text("00:00 → 12:00 → 24:00")
                     .foregroundStyle(.secondary)

@@ -1,0 +1,29 @@
+{
+  "stage": "studio-intake",
+  "status": "complete",
+  "work": "hueman-m1-arc-advance",
+  "revision": "brief-r1",
+  "source": {
+    "locator": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/brief-m1-arc-advance.json",
+    "basis": "observed",
+    "revision": "brief-r1"
+  },
+  "selected_card": {
+    "id": "hueman-m1-arc-advance",
+    "outcome": "6–8s local preview: day arc advances Day → Wind-down → Sleep with Desert Sand on active phase",
+    "effect": "draft",
+    "proof": "3–4 script beats timed ≤8s; captions only from locked brand lines; mid-frame swap-test still on direction study 07"
+  },
+  "route": {
+    "next": "script-and-voice",
+    "why": "Owner-authorized M1 follow-up from M2 07-feedback; film needs checked script before local edit"
+  },
+  "scope": "Local preview only; no paid spend; no FAL; no health claims",
+  "hook": {
+    "from": "cursor-hueman-bar-session",
+    "nested": true,
+    "pattern_thread": "codex://threads/01a24080-b746-7292-8fc9-a1e68bd37e10",
+    "run_in_pattern_thread": false,
+    "note": "Owner authorized M1 follow-up 2026-12-04; do not resume Codex thread"
+  }
+}

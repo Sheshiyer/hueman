@@ -40,7 +40,7 @@ private struct GeneralSettings: View {
                 }
             }
 
-            Toggle("Launch HuemanBar at Login", isOn: Binding(
+            Toggle("Launch Hueman at Login", isOn: Binding(
                 get: { model.launchAtLoginEnabled },
                 set: { model.setLaunchAtLogin($0) }
             ))

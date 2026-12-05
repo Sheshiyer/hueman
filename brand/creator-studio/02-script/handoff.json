@@ -1,0 +1,21 @@
+{
+  "project": "hueman-bar",
+  "surface": "brand+films",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "stage": "script-and-voice",
+  "status": "complete",
+  "result": "Four beats totaling 10.0s for M2 uniform noon → your hours: captions-first Seasoned Desk script with locked lines, partial arc (Wind-down active), still 15 + SVG composite plan.",
+  "check": "Beat durations sum to 10.0s (≤10s). Every on-screen and caption line traced to 03d or 08; no melatonin, eyes, medical, or protect. Partial day arc with Desert Sand on Wind-down only.",
+  "evidence": [
+    "script",
+    "script_output",
+    "intake_output",
+    "motion_brief",
+    "voice",
+    "campaign_copy",
+    "still_antagonist",
+    "mark_svg"
+  ],
+  "next": "video-and-sound"
+}

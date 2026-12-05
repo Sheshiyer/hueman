@@ -1,0 +1,63 @@
+{
+  "stage": "morning-brief",
+  "work": "hueman-m2-uniform-noon",
+  "revision": "brief-r1",
+  "basis": "fixture",
+  "publish_status": "draft_only",
+  "upload_performed": false,
+  "reporting_window": {
+    "basis": "fixture",
+    "label": "Simulated reporting window 07:00–08:00 Asia/Kolkata"
+  },
+  "totals": {
+    "basis": "fixture",
+    "views": 84,
+    "completions": 52,
+    "completion_rate_percent": 62
+  },
+  "calls": {
+    "basis": "fixture",
+    "value": 0
+  },
+  "revenue_status": {
+    "basis": "fixture",
+    "value": "unavailable",
+    "amount_usd": 0
+  },
+  "summary": "Fixture replay for the unpublished M2 draft package: 84 synthetic views and 52 completions (62%) across draft X, PH motion, and email slots; zero download clicks, calls, and revenue. Distribution artifacts remain draft-only with URL placeholders unset.",
+  "shipped_in_draft": [
+    "m2-uniform-noon-preview.mp4",
+    "m2-swap-test-5s.png",
+    "05-distribution package manifest",
+    "social-x.md",
+    "channel caption drafts (X, PH, email)"
+  ],
+  "gates_open": [
+    "owner anchor and claim lock (WAVE-MAP)",
+    "replace {{DOWNLOAD_URL}} {{SITE_URL}} {{PH_URL}}",
+    "host or attach MP4 for public channels",
+    "hook scan and PH gallery order sign-off"
+  ],
+  "feedback_question": {
+    "basis": "fixture",
+    "text": "After uniform noon, how do you show the arc actually moving through Day, Wind-down, and Sleep without a medical pitch?"
+  },
+  "next_brief": "Propose M1 arc-advance film (6–8s): Day → Wind-down → Sleep segment from round-2/07 stills and mark SVG, with default-looks swap-test on a mid-frame still before draft distribution.",
+  "next_stage": "studio-intake",
+  "references": {
+    "distribution_output": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/05-distribution/output.json",
+    "reporting_fixture": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/creator-studio/06-brief/reporting-fixture.json",
+    "motion_brief_m1": "/Users/witnessalchemist/Projects/thoughtseed/hueman-bar/brand/12-motion-brief.md"
+  },
+  "check": {
+    "fixture_only_metrics": true,
+    "draft_not_published": true,
+    "no_real_analytics_claimed": true,
+    "fixture_sums_reconcile": true,
+    "zero_calls_and_revenue_fixture": true,
+    "health_claims_absent": true,
+    "gates_documented": true,
+    "follow_up_candidate_linked_to_m1": true,
+    "hook_check": "Morning brief reconciles fixture window for M2 draft package, lists open publish gates, and routes M1 arc-advance candidate to studio-intake."
+  }
+}
