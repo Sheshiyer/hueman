@@ -1,6 +1,6 @@
 # State
 
-**Updated:** 5 Dec 2026 (icon scrub)
+**Updated:** 5 Dec 2026 (Hueman rename + push)
 
 ## Active goal (ISA)
 
@@ -14,7 +14,7 @@ Bring Hueman Bar planning current and ship the latest app version ready and work
 |---|---|
 | Planning ledger | ISA / STATE / ROADMAP / REQUIREMENTS / HANDOFF / GOVERNOR / BAMA-BASE current |
 | Milestone 3 stories | S-UI-010/011/012 + S-FEAT-001 + S-ONB-001 done |
-| App 2.0.0 | `~/Applications/HuemanBar.app` + `dist/` — day-arc AppIcon; `Lumen*` types → `Hueman*`; README badges + GH topics |
+| App 2.0.0 | Display name **Hueman**; tagline locked; day-arc icon; pushed `cd3a92d` → `Sheshiyer/hueman` |
 | Selftest | PASS 39 |
 | Full snaps | 10 light (+ dark) pages/settings; grid-lint PASS; layout PASS |
 | Brand / films | Lock + composites + Creator Studio M1/M2 closed |
