@@ -8,3 +8,6 @@ dist/
 *.store
 *.store-shm
 *.store-wal
+.venv/
+__pycache__/
+.pytest_cache/
