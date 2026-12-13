@@ -64,31 +64,58 @@ enum SelfTest {
             }
             model.reopenOnboarding()
             check("Onboarding sheet opens on request", model.isShowingOnboarding)
-            model.dayStartHour = 8
-            model.nightStartHour = 18
-            model.sleepStartHour = 22
-            model.useSolarSchedule = false
-            model.saveAndApply()
-            check("Onboarding day cycle hours persist", model.dayStartHour == 8 && model.nightStartHour == 18 && model.sleepStartHour == 22)
-            model.selectPreset(.health)
-            model.selectTier(.pro)
-            model.selectMode(.automatic)
-            let schedule = CircadianScheduleConfig(
-                dayStartHour: model.dayStartHour,
-                nightStartHour: model.nightStartHour,
-                sleepStartHour: model.sleepStartHour,
-                transitionDurationMinutes: model.transitionMinutes,
-                useSleepPhase: model.useSleepPhase
-            )
-            let spec = FilterPresetType.health.specification(for: .pro)
-            let noon = CircadianScheduler.evaluate(hourOfDay: 12, spec: spec, schedule: schedule)
-            let evening = CircadianScheduler.evaluate(hourOfDay: 20, spec: spec, schedule: schedule)
-            check(
-                "Automatic Kelvin differs noon vs evening",
-                noon.phase == .day && evening.phase == .night && noon.kelvin != evening.kelvin
-            )
+            let original = try? Data(contentsOf: model.storeURL)
+            model.welcome.useEstimates(true)
+            check("Solar estimates stay selected", model.welcome.solar && model.welcome.hours.hasOrderedPhases)
+            model.welcome.solar = false
+            model.welcome.hours = CircadianScheduleConfig(dayStartHour: 8, nightStartHour: 22, sleepStartHour: 21)
             model.completeOnboarding()
-            check("Onboarding completion persists", model.hasCompletedOnboarding && !model.isShowingOnboarding)
+            check("Conflicting hours cannot finish", model.isShowingOnboarding && !model.hasCompletedOnboarding)
+            model.welcome.hours.nightStartHour = 18
+            model.welcome.hours.sleepStartHour = 22
+            model.welcome.tier = .standard
+            model.welcome.preset = .reading
+            model.welcome.reminders = false
+            model.welcome.launchAtLogin = true
+            check("Editing welcome leaves the live look and store alone",
+                  model.mode == .paused && !model.launchAtLoginEnabled && original == (try? Data(contentsOf: model.storeURL)))
+            model.completeOnboarding()
+            let restored = AppModel(storeURL: model.storeURL)
+            check("First run saves Automatic and stays complete after reload",
+                  restored.hasCompletedOnboarding && restored.mode == .automatic && !model.isShowingOnboarding)
+            check("Hours, look and options survive reload",
+                  restored.scheduleConfig == model.welcome.hours && restored.tier == .standard &&
+                  restored.preset == .reading && !restored.restTimerEnabled && restored.launchAtLoginEnabled)
+            let noon = CircadianScheduler.evaluate(hourOfDay: 12, spec: restored.activeSpecification, schedule: restored.scheduleConfig)
+            let evening = CircadianScheduler.evaluate(hourOfDay: 20, spec: restored.activeSpecification, schedule: restored.scheduleConfig)
+            check("Automatic uses welcome curve", noon.kelvin == 6000 && evening.kelvin == 4400)
+
+            model.selectMode(.manual)
+            model.stepTemperature(by: 250)
+            let manual = model.manualKelvin
+            model.reopenOnboarding()
+            model.welcome.preset = .sleep
+            model.welcome.launchAtLogin = false
+            model.completeOnboarding(skip: true)
+            check("Cancel discards changes", model.mode == .manual && model.preset == .reading && model.launchAtLoginEnabled)
+            model.reopenOnboarding()
+            model.welcome.hours.dayStartHour = 7.5
+            model.completeOnboarding()
+            check("Saving hours on replay preserves Manual", model.mode == .manual && model.manualKelvin == manual && model.dayStartHour == 7.5)
+            let skippedURL = model.storeURL.appendingPathExtension("skip")
+            let fresh = AppModel(storeURL: skippedURL)
+            fresh.reopenOnboarding()
+            fresh.welcome.hours.dayStartHour = 10
+            fresh.completeOnboarding(skip: true)
+            let skipped = AppModel(storeURL: skippedURL)
+            check("Start Paused discards drafts and stays paused after reload",
+                  skipped.hasCompletedOnboarding && skipped.mode == .paused && skipped.dayStartHour == 7)
+            try? FileManager.default.removeItem(at: skippedURL)
+            let unwritable = AppModel(storeURL: model.storeURL.appendingPathComponent("unwritable"))
+            unwritable.reopenOnboarding()
+            unwritable.completeOnboarding()
+            check("A failed save keeps welcome open", unwritable.isShowingOnboarding && unwritable.welcomeError != nil)
+            model.selectMode(.automatic)
 
             model.scheduleTimedPause(minutes: 15)
             check("Timed pause sets paused mode", model.mode == .paused && model.timedPauseResumeAt != nil)

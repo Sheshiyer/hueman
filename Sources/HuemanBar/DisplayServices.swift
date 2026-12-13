@@ -65,6 +65,7 @@ enum DisplayIdentity {
 // MARK: - 2. CoreGraphics Gamma Engine (REA `MacGamma::set_temperature_for_display` @ `0x10011ab50`)
 
 @MainActor
+@Observable
 final class DisplayGammaEngine {
     static let shared = DisplayGammaEngine()
 
@@ -72,12 +73,13 @@ final class DisplayGammaEngine {
     private(set) var lastAppliedStatus: String = "Calibrated (6500K / 100%)"
     private(set) var connectedDisplays: [DisplayDescriptor] = []
     private var crossfadeTask: Task<Void, Never>?
+    private var ownsCalibration = false
     private let crossfadeDuration: TimeInterval = 0.6
 
     /// Avoid mutating the real hardware gamma table while running automated UI snapshots or self-tests.
     var isSimulationMode: Bool {
         let env = ProcessInfo.processInfo.environment
-        return env["APP_SNAPSHOT"] != nil || CommandLine.arguments.contains("--selftest")
+        return env["APP_SNAPSHOT"] != nil || env["APP_SEED"] != nil || SelfTest.requested
     }
 
     private init() {
@@ -165,18 +167,13 @@ final class DisplayGammaEngine {
         refreshDisplays()
 
         if state.isEffectivelyPaused {
-            crossfadeTask?.cancel()
-            crossfadeTask = nil
             lastTables = GammaRampBuilder.buildTables(kelvin: 6500, brightnessPercent: 100)
-            if !isSimulationMode {
-                CGDisplayRestoreColorSyncSettings()
-            }
+            restoreSystemCalibration()
             if let app = state.pausingAppName {
                 lastAppliedStatus = "Auto-Paused for \(app) (6500K / 100%)"
             } else {
                 lastAppliedStatus = "Paused — Calibrated 6500K / 100%"
             }
-            DisplayOverlayController.shared.updateOverlays(state: state, profiles: profiles)
             return
         }
 
@@ -244,6 +241,7 @@ final class DisplayGammaEngine {
     ) {
         lastTables = tables
 
+        var unavailable = [String]()
         if !isSimulationMode {
             for display in connectedDisplays {
                 // The main look cross-fades. A custom monitor lands on its own table.
@@ -252,7 +250,11 @@ final class DisplayGammaEngine {
                 var r = useTable.red
                 var g = useTable.green
                 var b = useTable.blue
-                _ = CGSetDisplayTransferByTable(display.id, UInt32(useTable.capacity), &r, &g, &b)
+                if CGSetDisplayTransferByTable(display.id, UInt32(useTable.capacity), &r, &g, &b) == .success {
+                    ownsCalibration = true
+                } else {
+                    unavailable.append(display.name)
+                }
             }
         }
 
@@ -260,13 +262,19 @@ final class DisplayGammaEngine {
             let custom = connectedDisplays.filter { (profiles[$0.key]?.mode ?? .follow) != .follow }.count
             let desk = custom == 0 ? "" : " · \(custom) custom"
             lastAppliedStatus = "\(state.preset.title) (\(state.phase.title)) · \(state.kelvin)K · \(state.brightnessPercent)%\(desk)"
+            if !unavailable.isEmpty {
+                lastAppliedStatus = "Couldn’t update " + unavailable.joined(separator: ", ")
+            }
         }
         DisplayOverlayController.shared.updateOverlays(state: state, profiles: profiles)
     }
 
     func restoreSystemCalibration() {
-        if !isSimulationMode {
+        crossfadeTask?.cancel()
+        crossfadeTask = nil
+        if ownsCalibration && !isSimulationMode {
             CGDisplayRestoreColorSyncSettings()
+            ownsCalibration = false
         }
         DisplayOverlayController.shared.hideAll()
     }

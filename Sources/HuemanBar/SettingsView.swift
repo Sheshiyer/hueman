@@ -27,6 +27,14 @@ struct SettingsView: View {
 
 private struct GeneralSettings: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismiss) private var dismiss
+
+    private var canIncludeSleep: Bool {
+        var hours = model.scheduleConfig
+        hours.useSleepPhase = true
+        return hours.hasOrderedPhases
+    }
 
     var body: some View {
         @Bindable var model = model
@@ -49,7 +57,12 @@ private struct GeneralSettings: View {
                 .onChange(of: model.showMenuBarText) { _, _ in model.saveAndApply() }
 
             Toggle("Enable 3rd Automatic Transition (Sleep Phase)", isOn: $model.useSleepPhase)
+                .disabled(!model.useSleepPhase && !canIncludeSleep)
                 .onChange(of: model.useSleepPhase) { _, _ in model.saveAndApply() }
+            if !model.useSleepPhase && !canIncludeSleep {
+                Text("Set Sleep after Wind-down in Light & Schedule to include it.")
+                    .foregroundStyle(.secondary)
+            }
 
             Toggle("20-20-20 Eye Rest Reminders", isOn: $model.restTimerEnabled)
                 .onChange(of: model.restTimerEnabled) { _, _ in model.saveAndApply() }
@@ -59,6 +72,8 @@ private struct GeneralSettings: View {
 
             LabeledContent("Onboarding & Live Tour") {
                 Button("Open Welcome & Display Verification Tour…") {
+                    dismiss()
+                    openWindow(id: "main")
                     model.reopenOnboarding()
                 }
             }

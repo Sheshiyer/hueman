@@ -1,0 +1,166 @@
+{
+  "probes" : [
+    {
+      "area" : "diagnostics",
+      "height" : 745.079833984375,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "diagnostics",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "displays",
+      "height" : 727,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "displays",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "effects",
+      "height" : 410.239501953125,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "effects",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "eyerest",
+      "height" : 578.079833984375,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "eyerest",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "onboarding",
+      "height" : 484,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "onboarding",
+      "width" : 640,
+      "x" : 0,
+      "y" : 0
+    },
+    {
+      "area" : "onboarding",
+      "edge" : "lead",
+      "height" : 48,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "welcome-header",
+      "width" : 600,
+      "x" : 20,
+      "y" : 20
+    },
+    {
+      "area" : "onboarding",
+      "edge" : "lead",
+      "height" : 340,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "welcome-step",
+      "width" : 600,
+      "x" : 20,
+      "y" : 84
+    },
+    {
+      "area" : "onboarding",
+      "edge" : "lead",
+      "height" : 24,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "welcome-actions",
+      "width" : 600,
+      "x" : 20,
+      "y" : 440
+    },
+    {
+      "area" : "presets",
+      "height" : 1327.079833984375,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "presets",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "presets",
+      "edge" : "lead",
+      "height" : 173,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "hero-banner",
+      "width" : 796,
+      "x" : 264,
+      "y" : 72
+    },
+    {
+      "area" : "presets",
+      "edge" : "lead",
+      "height" : 203.079833984375,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "recommended-preset",
+      "width" : 796,
+      "x" : 264,
+      "y" : 261
+    },
+    {
+      "area" : "presets",
+      "edge" : "lead",
+      "height" : 700,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "presets-grid",
+      "width" : 796,
+      "x" : 264,
+      "y" : 480.079833984375
+    },
+    {
+      "area" : "presets",
+      "edge" : "lead",
+      "height" : 123,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "quick-sliders",
+      "width" : 796,
+      "x" : 264,
+      "y" : 1196.079833984375
+    },
+    {
+      "area" : "presets",
+      "edge" : "lead",
+      "height" : 24,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "verify-strip",
+      "width" : 796,
+      "x" : 264,
+      "y" : 1335.079833984375
+    },
+    {
+      "area" : "schedule",
+      "height" : 674.61474609375,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "schedule",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    }
+  ],
+  "window" : {
+    "height" : 484,
+    "width" : 640
+  }
+}

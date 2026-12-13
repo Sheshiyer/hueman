@@ -21,6 +21,13 @@ struct HuemanBarApp: App {
         .commands {
             SidebarCommands()
             ToolbarCommands()
+            CommandGroup(after: .help) {
+                Button("Replay Welcome…") {
+                    openWindow(id: "main")
+                    model.reopenOnboarding()
+                }
+                .keyboardShortcut("o", modifiers: [.command, .shift])
+            }
             CommandMenu("Circadian Mode") {
                 ForEach(AutomationMode.allCases) { m in
                     Button(m.title) { model.selectMode(m) }
@@ -220,10 +227,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 enum Store {
     static var isOverridden: Bool {
-        !(ProcessInfo.processInfo.environment["APP_STORE"] ?? "").isEmpty
+        guard let path = ProcessInfo.processInfo.environment["APP_STORE"], !path.isEmpty else { return false }
+        let target = URL(fileURLWithPath: path).standardizedFileURL.resolvingSymlinksInPath()
+        let temp = URL(fileURLWithPath: "/tmp").resolvingSymlinksInPath()
+        return target.path.hasPrefix(temp.path + "/")
     }
 
     static var url: URL {
+        let env = ProcessInfo.processInfo.environment
+        if (env["APP_SNAPSHOT"] != nil || env["APP_SEED"] != nil || SelfTest.requested) && !isOverridden {
+            print("Refusing test run without an APP_STORE file under /tmp")
+            exit(1)
+        }
         if let path = ProcessInfo.processInfo.environment["APP_STORE"], !path.isEmpty {
             return URL(fileURLWithPath: path)
         }

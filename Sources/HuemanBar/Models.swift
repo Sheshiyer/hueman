@@ -168,6 +168,27 @@ enum VisualTestCase: String, CaseIterable, Identifiable {
     }
 }
 
+/// A welcome session edits only its own fields. Display and login changes happen on Save.
+struct WelcomeDraft {
+    var hours = CircadianScheduleConfig()
+    var solar = false
+    var tier = ProtectionTier.pro
+    var preset = FilterPresetType.health
+    var launchAtLogin = false
+    var menuText = true
+    var reminders = true
+    var sounds = true
+
+    mutating func useEstimates(_ enabled: Bool) {
+        solar = enabled
+        guard enabled else { return }
+        let estimate = SolarScheduleEstimator.estimatedHours()
+        hours.dayStartHour = estimate.dayStartHour
+        hours.nightStartHour = estimate.nightStartHour
+        hours.sleepStartHour = estimate.sleepStartHour
+    }
+}
+
 // MARK: - 4. Main Application Model
 
 @Observable
@@ -227,7 +248,9 @@ final class AppModel {
     // Onboarding & System Preferences
     var hasCompletedOnboarding: Bool = false
     var isShowingOnboarding: Bool = false
-    var onboardingStep: Int = 0
+    var onboardingStep = 0
+    var welcome = WelcomeDraft()
+    var welcomeError: String?
     var launchAtLoginEnabled: Bool = false
     var showMenuBarText: Bool = true
     var activeVisualTest: VisualTestCase? = nil
@@ -250,10 +273,8 @@ final class AppModel {
         loadOrSeedStore()
         // Show onboarding on first interactive launch (skip during automated snapshots/selftests unless requested)
         let env = ProcessInfo.processInfo.environment
-        if env["APP_ONBOARDING"] == "1" {
-            isShowingOnboarding = true
-        } else if env["APP_SNAPSHOT"] == nil && !CommandLine.arguments.contains("--selftest") && !hasCompletedOnboarding {
-            isShowingOnboarding = true
+        if env["APP_ONBOARDING"] == "1" || (!DisplayGammaEngine.shared.isSimulationMode && !hasCompletedOnboarding) {
+            reopenOnboarding()
         }
         applyCurrentDisplayState()
         setupSystemHooks()
@@ -263,6 +284,10 @@ final class AppModel {
     // MARK: - Computed Specification & Effective Output
 
     var activeSpecification: PresetSpecification {
+        specification(for: preset, tier: tier)
+    }
+
+    func specification(for preset: FilterPresetType, tier: ProtectionTier) -> PresetSpecification {
         if preset == .custom {
             return PresetSpecification(
                 day: PhaseTarget(kelvin: customDayKelvin, brightnessPercent: customDayBrightness),
@@ -436,13 +461,13 @@ final class AppModel {
     // MARK: - User Actions
 
     func selectMode(_ newMode: AutomationMode) {
+        timedPauseResumeAt = nil
         mode = newMode
         saveAndApply()
     }
 
     func togglePause() {
-        mode = (mode == .paused) ? .automatic : .paused
-        saveAndApply()
+        selectMode(mode == .paused ? .automatic : .paused)
     }
 
     func selectPreset(_ newPreset: FilterPresetType) {
@@ -517,27 +542,97 @@ final class AppModel {
         saveAndApply()
     }
 
-    func completeOnboarding() {
-        hasCompletedOnboarding = true
-        isShowingOnboarding = false
-        saveAndApply()
-    }
-
     func reopenOnboarding() {
+        guard !isShowingOnboarding else { return }
+        welcome = WelcomeDraft(
+            hours: scheduleConfig, solar: useSolarSchedule, tier: tier, preset: preset,
+            launchAtLogin: launchAtLoginEnabled, menuText: showMenuBarText,
+            reminders: restTimerEnabled, sounds: soundCuesEnabled
+        )
+        welcomeError = nil
         onboardingStep = 0
         isShowingOnboarding = true
     }
 
-    func setLaunchAtLogin(_ enabled: Bool) {
-        launchAtLoginEnabled = enabled
-        if !DisplayGammaEngine.shared.isSimulationMode {
-            if enabled {
-                try? SMAppService.mainApp.register()
-            } else {
-                try? SMAppService.mainApp.unregister()
+    func completeOnboarding(skip: Bool = false) {
+        guard isShowingOnboarding else { return }
+        if skip && hasCompletedOnboarding {
+            isShowingOnboarding = false
+            return
+        }
+        var next = currentSettings
+        if skip {
+            next.modeRaw = AutomationMode.paused.rawValue
+        } else {
+            guard welcome.hours.hasOrderedPhases else {
+                onboardingStep = 0
+                return
+            }
+            next.dayStartHour = welcome.hours.dayStartHour
+            next.nightStartHour = welcome.hours.nightStartHour
+            next.sleepStartHour = welcome.hours.sleepStartHour
+            next.useSleepPhase = welcome.hours.useSleepPhase
+            next.useSolarSchedule = welcome.solar
+            next.tierRaw = welcome.tier.rawValue
+            next.presetRaw = welcome.preset.rawValue
+            if !hasCompletedOnboarding {
+                next.modeRaw = AutomationMode.automatic.rawValue
+            }
+            if !hasCompletedOnboarding || welcome.preset != preset || welcome.tier != tier {
+                let night = specification(for: welcome.preset, tier: welcome.tier).night
+                next.manualKelvin = night.kelvin
+                next.manualBrightness = night.brightnessPercent
+                if welcome.preset != preset {
+                    next.overrideInvertColors = false
+                    next.overrideGrayscale = false
+                }
+            }
+            next.showMenuBarText = welcome.menuText
+            next.restTimerEnabled = welcome.reminders
+            next.soundCuesEnabled = welcome.sounds
+            next.launchAtLoginEnabled = welcome.launchAtLogin
+        }
+        next.hasCompletedOnboarding = true
+        do {
+            try persist(next)
+        } catch {
+            welcomeError = "Couldn’t save your choices. Check that Hueman can write to Application Support and try again."
+            return
+        }
+        if next.launchAtLoginEnabled != launchAtLoginEnabled {
+            do {
+                try updateLoginItem(next.launchAtLoginEnabled)
+            } catch {
+                next.launchAtLoginEnabled = launchAtLoginEnabled
+                welcome.launchAtLogin = launchAtLoginEnabled
+                try? persist(currentSettings)
+                welcomeError = "Couldn’t change the login item. Review Login Items in System Settings or save without it."
+                return
             }
         }
-        saveAndApply()
+        if !hasCompletedOnboarding { timedPauseResumeAt = nil }
+        applySettings(next)
+        isShowingOnboarding = false
+        applyCurrentDisplayState()
+    }
+
+    private func updateLoginItem(_ enabled: Bool) throws {
+        guard !DisplayGammaEngine.shared.isSimulationMode else { return }
+        if enabled {
+            try SMAppService.mainApp.register()
+        } else {
+            try SMAppService.mainApp.unregister()
+        }
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        do {
+            try updateLoginItem(enabled)
+            launchAtLoginEnabled = enabled
+            saveAndApply()
+        } catch {
+            launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+        }
     }
 
     func cycleToNextPreset() {
@@ -663,8 +758,8 @@ final class AppModel {
 
     // MARK: - Persistence & System Hooks
 
-    func saveAndApply() {
-        let state = SavedFilterState(
+    private var currentSettings: SavedFilterState {
+        SavedFilterState(
             modeRaw: mode.rawValue,
             presetRaw: preset.rawValue,
             tierRaw: tier.rawValue,
@@ -700,17 +795,23 @@ final class AppModel {
             displayProfiles: displayProfiles,
             updatedAt: .now
         )
-        Self.sharedSoundEnabled = soundCuesEnabled
+    }
+
+    private func persist(_ state: SavedFilterState) throws {
         let payload = PersistentStorePayload(state: state, pauseRules: pauseRules)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        if let data = try? encoder.encode(payload) {
-            try? data.write(to: storeURL, options: .atomic)
-        }
+        try encoder.encode(payload).write(to: storeURL, options: .atomic)
+    }
+
+    func saveAndApply() {
+        Self.sharedSoundEnabled = soundCuesEnabled
+        try? persist(currentSettings)
         applyCurrentDisplayState()
     }
 
     func applyCurrentDisplayState() {
+        guard hasCompletedOnboarding || !isShowingOnboarding else { return }
         DisplayGammaEngine.shared.apply(
             state: effectiveState,
             profiles: displayProfiles,
@@ -721,50 +822,53 @@ final class AppModel {
     private func loadOrSeedStore() {
         if let data = try? Data(contentsOf: storeURL),
            let payload = try? JSONDecoder().decode(PersistentStorePayload.self, from: data) {
-            let saved = payload.state
-            mode = AutomationMode(rawValue: saved.modeRaw) ?? .automatic
-            preset = FilterPresetType(rawValue: saved.presetRaw) ?? .health
-            tier = ProtectionTier(rawValue: saved.tierRaw) ?? .pro
-            manualKelvin = saved.manualKelvin
-            manualBrightness = saved.manualBrightness
-            customDayKelvin = saved.customDayKelvin
-            customDayBrightness = saved.customDayBrightness
-            customNightKelvin = saved.customNightKelvin
-            customNightBrightness = saved.customNightBrightness
-            customSleepKelvin = saved.customSleepKelvin
-            customSleepBrightness = saved.customSleepBrightness
-            dayStartHour = saved.dayStartHour
-            nightStartHour = saved.nightStartHour
-            sleepStartHour = saved.sleepStartHour
-            transitionMinutes = saved.transitionMinutes
-            useSleepPhase = saved.useSleepPhase
-            overlayPigment = OverlayPigment(rawValue: saved.overlayPigmentRaw) ?? .orange
-            overlayOpacityPercent = saved.overlayOpacityPercent
-            overlayDimPercent = saved.overlayDimPercent
-            vignetteOpacityPercent = saved.vignetteOpacityPercent
-            vignetteRadiusPercent = saved.vignetteRadiusPercent
-            gammaFixer = saved.gammaFixer
-            overrideInvertColors = saved.overrideInvertColors
-            overrideGrayscale = saved.overrideGrayscale
-            restTimerEnabled = saved.restTimerEnabled
-            restWorkMinutes = saved.restWorkMinutes
-            restBreakSeconds = saved.restBreakSeconds
-            hasCompletedOnboarding = saved.hasCompletedOnboarding
-            launchAtLoginEnabled = saved.launchAtLoginEnabled
-            showMenuBarText = saved.showMenuBarText
-            useSolarSchedule = saved.useSolarSchedule
-            soundCuesEnabled = saved.soundCuesEnabled ?? true
-            displayProfiles = saved.displayProfiles ?? [:]
-            Self.sharedSoundEnabled = soundCuesEnabled
-            remainingWorkSeconds = max(1, saved.restWorkMinutes) * 60
+            applySettings(payload.state)
+            remainingWorkSeconds = max(1, restWorkMinutes) * 60
             pauseRules = payload.pauseRules
         } else {
             pauseRules = SeedData.defaultPauseRules()
-            saveAndApply()
         }
     }
 
+    private func applySettings(_ saved: SavedFilterState) {
+        mode = AutomationMode(rawValue: saved.modeRaw) ?? .automatic
+        preset = FilterPresetType(rawValue: saved.presetRaw) ?? .health
+        tier = ProtectionTier(rawValue: saved.tierRaw) ?? .pro
+        manualKelvin = saved.manualKelvin
+        manualBrightness = saved.manualBrightness
+        customDayKelvin = saved.customDayKelvin
+        customDayBrightness = saved.customDayBrightness
+        customNightKelvin = saved.customNightKelvin
+        customNightBrightness = saved.customNightBrightness
+        customSleepKelvin = saved.customSleepKelvin
+        customSleepBrightness = saved.customSleepBrightness
+        dayStartHour = saved.dayStartHour
+        nightStartHour = saved.nightStartHour
+        sleepStartHour = saved.sleepStartHour
+        transitionMinutes = saved.transitionMinutes
+        useSleepPhase = saved.useSleepPhase
+        overlayPigment = OverlayPigment(rawValue: saved.overlayPigmentRaw) ?? .orange
+        overlayOpacityPercent = saved.overlayOpacityPercent
+        overlayDimPercent = saved.overlayDimPercent
+        vignetteOpacityPercent = saved.vignetteOpacityPercent
+        vignetteRadiusPercent = saved.vignetteRadiusPercent
+        gammaFixer = saved.gammaFixer
+        overrideInvertColors = saved.overrideInvertColors
+        overrideGrayscale = saved.overrideGrayscale
+        restTimerEnabled = saved.restTimerEnabled
+        restWorkMinutes = saved.restWorkMinutes
+        restBreakSeconds = saved.restBreakSeconds
+        hasCompletedOnboarding = saved.hasCompletedOnboarding
+        launchAtLoginEnabled = saved.launchAtLoginEnabled
+        showMenuBarText = saved.showMenuBarText
+        useSolarSchedule = saved.useSolarSchedule
+        soundCuesEnabled = saved.soundCuesEnabled ?? true
+        displayProfiles = saved.displayProfiles ?? [:]
+        Self.sharedSoundEnabled = soundCuesEnabled
+    }
+
     private func setupSystemHooks() {
+        guard !DisplayGammaEngine.shared.isSimulationMode else { return }
         GlobalHotkeyCenter.shared.onAction = { [weak self] action in
             guard let self else { return }
             switch action {
@@ -804,7 +908,6 @@ final class AppModel {
             }
         }
 
-        guard !DisplayGammaEngine.shared.isSimulationMode else { return }
         tickTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.onSecondTick()
@@ -821,7 +924,7 @@ final class AppModel {
             }
         }
 
-        if restTimerEnabled && !effectiveState.isEffectivelyPaused {
+        if !isShowingOnboarding && restTimerEnabled && !effectiveState.isEffectivelyPaused {
             if remainingWorkSeconds > 0 {
                 remainingWorkSeconds -= 1
             } else {

@@ -1,18 +1,18 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
-let package = Package(
+var targets: [Target] = [
+    .target(name: "HuemanBarKit"),
+    .executableTarget(name: "HuemanCatalog", dependencies: ["HuemanBarKit"]),
+    .testTarget(name: "HuemanBarKitTests", dependencies: ["HuemanBarKit"]),
+]
+
+#if os(macOS)
+targets.append(.executableTarget(
     name: "HuemanBar",
-    platforms: [.macOS(.v26)],
-    targets: [
-        // Rules and data logic with no SwiftUI, so tests run without the app.
-        .target(name: "HuemanBarKit"),
-        .executableTarget(
-            name: "HuemanBar",
-            dependencies: ["HuemanBarKit"],
-            // App code runs on the main thread unless you say otherwise.
-            swiftSettings: [.defaultIsolation(MainActor.self)]
-        ),
-        .testTarget(name: "HuemanBarKitTests", dependencies: ["HuemanBarKit"]),
-    ]
-)
+    dependencies: ["HuemanBarKit"],
+    swiftSettings: [.defaultIsolation(MainActor.self)]
+))
+#endif
+
+let package = Package(name: "HuemanBar", platforms: [.macOS(.v26)], targets: targets)

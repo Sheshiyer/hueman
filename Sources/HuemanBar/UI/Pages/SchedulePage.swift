@@ -3,13 +3,22 @@ import SwiftUI
 
 struct LightAndSchedulePage: View {
     @Environment(AppModel.self) private var model
+    @State private var pending: CircadianScheduleConfig?
 
     var body: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: Space.lg) {
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    Toggle(isOn: $model.useSolarSchedule) {
+                    Toggle(isOn: Binding(
+                        get: { model.useSolarSchedule },
+                        set: {
+                            pending = nil
+                            model.useSolarSchedule = $0
+                            model.applySolarScheduleIfNeeded()
+                            model.saveAndApply()
+                        }
+                    )) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Use approximate solar schedule")
                                 .font(.subheadline.weight(.semibold))
@@ -17,12 +26,6 @@ struct LightAndSchedulePage: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
-                    }
-                    .onChange(of: model.useSolarSchedule) { _, enabled in
-                        if enabled {
-                            model.applySolarScheduleIfNeeded()
-                        }
-                        model.saveAndApply()
                     }
 
                     HStack {
@@ -62,9 +65,9 @@ struct LightAndSchedulePage: View {
                     HuemanSectionHeader(title: "Phase schedule & transitions")
 
                     Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.md) {
-                        scheduleRow("Day starts", symbol: "sun.max.fill", value: $model.dayStartHour, range: 4...11)
-                        scheduleRow("Wind-down", symbol: "moon.stars.fill", value: $model.nightStartHour, range: 16...22)
-                        scheduleRow("Sleep starts", symbol: "bed.double.fill", value: $model.sleepStartHour, range: 20...23.5)
+                        scheduleRow("Day starts", symbol: "sun.max.fill", key: \.dayStartHour)
+                        scheduleRow("Wind-down", symbol: "moon.stars.fill", key: \.nightStartHour)
+                        scheduleRow("Sleep starts", symbol: "bed.double.fill", key: \.sleepStartHour)
                         GridRow {
                             Label("Transition", systemImage: "timelapse")
                                 .frame(width: 160, alignment: .leading)
@@ -76,8 +79,10 @@ struct LightAndSchedulePage: View {
                         }
                     }
 
-                    Toggle("Enable sleep phase transition", isOn: $model.useSleepPhase)
-                        .onChange(of: model.useSleepPhase) { _, _ in model.saveAndApply() }
+                    Toggle("Enable sleep phase transition", isOn: scheduleField(\.useSleepPhase))
+                    if pending != nil || !model.scheduleConfig.hasOrderedPhases {
+                        Label("Choose distinct hours in the order Day, Wind-down, Sleep to save.", systemImage: "exclamationmark.triangle")
+                    }
                 }
             }
             .gridProbe("schedule-sliders", area: SidebarItem.schedule.rawValue)
@@ -103,12 +108,32 @@ struct LightAndSchedulePage: View {
         }
     }
 
-    private func scheduleRow(_ title: String, symbol: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
-        GridRow {
+    private func scheduleField<T>(_ key: WritableKeyPath<CircadianScheduleConfig, T>) -> Binding<T> {
+        Binding(get: { (pending ?? model.scheduleConfig)[keyPath: key] }, set: { value in
+            var draft = pending ?? model.scheduleConfig
+            draft[keyPath: key] = value
+            guard draft.hasOrderedPhases else {
+                pending = draft
+                return
+            }
+            pending = nil
+            model.dayStartHour = draft.dayStartHour
+            model.nightStartHour = draft.nightStartHour
+            model.sleepStartHour = draft.sleepStartHour
+            model.useSleepPhase = draft.useSleepPhase
+            model.useSolarSchedule = false
+            model.saveAndApply()
+        })
+    }
+
+    private func scheduleRow(_ title: String, symbol: String, key: WritableKeyPath<CircadianScheduleConfig, Double>) -> some View {
+        let value = scheduleField(key)
+        return GridRow {
             Label(title, systemImage: symbol)
                 .frame(width: 160, alignment: .leading)
-            Slider(value: value, in: range, step: 0.5)
-                .onChange(of: value.wrappedValue) { _, _ in model.saveAndApply() }
+            Slider(value: value, in: 0...23.5, step: 0.5)
+            .accessibilityLabel(title)
+            .accessibilityValue(formatHour(value.wrappedValue))
             Text(formatHour(value.wrappedValue))
                 .font(.subheadline.monospacedDigit())
                 .frame(width: 64, alignment: .trailing)

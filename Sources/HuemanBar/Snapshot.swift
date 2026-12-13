@@ -46,9 +46,15 @@ enum Snapshot {
                     NSApp.appearance = NSAppearance(named: mode == "light" ? .aqua : .darkAqua)
                     model.sidebar = .presets
                     model.reopenOnboarding()
-                    try? await Task.sleep(for: .seconds(0.8))
-                    capture(to: "\(dir)/onboarding-\(mode).png")
-                    model.completeOnboarding()
+                    for step in OnboardingSheetView.steps.indices {
+                        model.onboardingStep = step
+                        try? await Task.sleep(for: .seconds(0.8))
+                        let suffix = step == 0 ? "" : "-\(step + 1)"
+                        let sheet = NSApp.windows.first { $0.isSheet && $0.isVisible }
+                        capture(to: "\(dir)/onboarding\(suffix)-\(mode).png", window: sheet)
+                    }
+                    // Both appearances show a fresh first run, without persisting a skip.
+                    model.isShowingOnboarding = false
                     try? await Task.sleep(for: .seconds(0.4))
                 }
             }

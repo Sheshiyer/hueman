@@ -193,9 +193,9 @@ public enum FilterPresetType: String, CaseIterable, Codable, Identifiable, Senda
     public var summary: String {
         switch self {
         case .health:
-            "Recommended daily default. Softens the forever-noon panel into a calmer day-to-evening warmth curve."
+            "Choose Gentle for a subtle shift or Max for a warmer, dimmer evening."
         case .sleep:
-            "Deep evening look: 0K pure red — cool green and blue channels off for the latest hours."
+            "Red only, even during the day. This switches off the green and blue channels."
         case .reading:
             "Warm E-ink-style paper tone with soft contrast for long reading sessions."
         case .programming:
@@ -209,7 +209,7 @@ public enum FilterPresetType: String, CaseIterable, Codable, Identifiable, Senda
         case .movie:
             "Calibrated 6500K with shadow gamma boosted to 120% so dark scenes stay readable."
         case .overlay:
-            "Click-through Color Therapy overlay (5% day / 40% wind-down) for USB & DisplayLink monitors."
+            "A tint over the screen that gets stronger at wind-down. Clicks pass through to your apps."
         case .gaming:
             "Low-latency preset: 3600K warm contrast at 93% brightness with zero compositing overhead."
         case .custom:
@@ -576,6 +576,14 @@ public struct CircadianScheduleConfig: Equatable, Codable, Sendable {
     public var sleepStartHour: Double
     public var transitionDurationMinutes: Double
     public var useSleepPhase: Bool
+
+    /// Compare elapsed hours from day start so sleep may fall after midnight.
+    public var hasOrderedPhases: Bool {
+        guard [dayStartHour, nightStartHour, sleepStartHour].allSatisfy({ (0..<24).contains($0) }) else { return false }
+        let evening = (nightStartHour - dayStartHour + 24).truncatingRemainder(dividingBy: 24)
+        let sleep = (sleepStartHour - dayStartHour + 24).truncatingRemainder(dividingBy: 24)
+        return evening > 0 && (!useSleepPhase || sleep > evening)
+    }
 
     public init(
         dayStartHour: Double = 7.0,
