@@ -19,9 +19,28 @@
     "swift tools/check-layout.swift docs/screenshots/*-layout.json"
   ],
   "artifacts": [
-    "HuemanBar-2.0.0.zip",
-    "HuemanBar-2.0.0.dmg"
+    "HuemanBar-2.1.0.zip",
+    "HuemanBar-2.1.0.dmg"
   ],
+  "desktop": {
+    "distribution": "portable-preview",
+    "packageCommands": [
+      "python3 tools/package-desktop.py windows-x64",
+      "python3 tools/package-desktop.py linux-x64",
+      "python3 tools/package-desktop.py linux-arm64"
+    ],
+    "verifyCommands": [
+      "python -m unittest discover -s Tests/Desktop -v",
+      "python -m desktop --selftest"
+    ],
+    "artifacts": [
+      "HuemanBar-2.1.0-windows-x64.zip",
+      "HuemanBar-2.1.0-linux-x64.tar.gz",
+      "HuemanBar-2.1.0-linux-arm64.tar.gz"
+    ]
+  },
+  "changelogPath": "CHANGELOG.md",
+  "verifyPackages": "python3 tools/check-packages.py",
   "notesSkill": "app-store-changelog",
   "updateChannel": "manual"
 }

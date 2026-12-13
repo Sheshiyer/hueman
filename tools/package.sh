@@ -30,7 +30,7 @@ notarize_file() {
     --key "$APPLE_API_KEY" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER" --wait
 }
 
-./build.sh
+./build.sh --no-install
 app="dist/$name.app"
 [[ -d "$app" ]] || { echo "build produced no app"; exit 1; }
 
@@ -56,7 +56,11 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R "$app" "$stage/"
 ln -s /Applications "$stage/Applications"
-hdiutil create -volname "$name $version" -srcfolder "$stage" -ov -format UDZO "dist/$bundle.dmg" >/dev/null
+if diskutil image create from -help >/dev/null 2>&1; then
+  diskutil image create from --volumeName "$name $version" --format UDZO "$stage" "dist/$bundle.dmg" >/dev/null
+else
+  hdiutil create -volname "$name $version" -srcfolder "$stage" -ov -format UDZO "dist/$bundle.dmg" >/dev/null
+fi
 
 if [[ -n "$developer_id" ]]; then
   python3 "$here/tools/run-with-timeout.py" --seconds 300 -- codesign --force --timestamp --sign "$developer_id" "dist/$bundle.dmg"
@@ -70,6 +74,10 @@ if $notarize; then
   spctl --assess --type open --context context:primary-signature -vv "dist/$bundle.dmg"
 fi
 
-( cd dist && shasum -a 256 "$bundle.zip" "$bundle.dmg" > SHA256SUMS )
+if [[ -f "dist/$bundle-windows-x64.zip" && -f "dist/$bundle-linux-x64.tar.gz" && -f "dist/$bundle-linux-arm64.tar.gz" ]]; then
+  python3 tools/check-packages.py
+else
+  ( cd dist && shasum -a 256 "$bundle.zip" "$bundle.dmg" > SHA256SUMS )
+fi
 echo "packed dist/$bundle.zip and dist/$bundle.dmg"
 cat dist/SHA256SUMS

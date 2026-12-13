@@ -1,6 +1,6 @@
 # Hueman Bar — Governor checklist (streams × channels)
 
-**Updated:** 5 Dec 2026  
+Product and release updated 13 December 2026. Brand and GitHub status remain as recorded on 5 December.
 **Pickup:** `.planning/STATE.md` · `brand/creator-studio/last-verified-handoff.json` · this file  
 **Pattern:** nested side chats from Cursor hook (do **not** resume `codex://threads/01a24080-…`)
 
@@ -38,12 +38,12 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | Stream | Done | Remaining |
 |---|---|---|
 | **S1 Identity** | SVG mark, identity HTML, r1–r3 boards; [x] hand composites OG/PH | [ ] Owner final paper vs ink |
-| **S2 App** | Rename, theme `hueman`, day-arc AppIcon regenerated + installed, day-cycle onboarding, selftest hooks | [~] Re-snap only if UI drifts; SelfTest was PASS 39 |
+| **S2 App** | Three-step welcome, Mac self-test 46 checks, 24 layouts, Windows and Linux previews | [ ] Verify physical monitors |
 | **S3 Film** | **M2 + M1 closed** | [ ] M3 phase-strip loop (candidate); [ ] M4 PH product loop |
 | **S4 Site** | OG/poster concepts | [ ] Real landing / Astro; hero from lock |
 | **S5 Channels** | Email/social/ads/PH **copy drafts** | [ ] Replace `{{DOWNLOAD_URL}}` etc.; [ ] Publish only after binary + anchor |
 | **S6 Fan** | Reply templates in social doc | [ ] Live `fan-intake` after public comments |
-| **S7 Release** | `RELEASE-HELD.md`, VERSION 2.0.0 intent | [ ] Notarize credentials; [ ] GH draft release; [ ] Close issue #3 when shipped |
+| **S7 Release** | 2.1.0 local archives, checksums and `CHANGELOG.md` | [ ] Developer ID and notarization. [ ] GitHub draft and issue review when authorized |
 
 ### S3 film detail
 

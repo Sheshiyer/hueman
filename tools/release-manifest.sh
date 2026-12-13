@@ -8,10 +8,12 @@ cd "$here"
 [[ -z "$(git status --porcelain)" ]] || { echo "release manifest needs a clean worktree"; exit 1; }
 version=$(tr -d '[:space:]' < VERSION)
 commit=$(git rev-parse HEAD)
+packaged=$(/usr/libexec/PlistBuddy -c 'Print :HBGitCommit' dist/HuemanBar.app/Contents/Info.plist)
+[[ "$packaged" == "$(git rev-parse --short=12 HEAD)" ]] || { echo "rebuild the app from the current clean commit"; exit 1; }
+python3 tools/check-packages.py
 mkdir -p .local
 
 python3 - "$version" "$commit" <<'PY'
-import hashlib
 import json
 import pathlib
 import subprocess
@@ -19,26 +21,33 @@ import sys
 
 version, commit = sys.argv[1:3]
 root = pathlib.Path.cwd()
+contract = json.loads((root / "release-contract.json").read_text())
+checksums = (root / "dist" / "SHA256SUMS").read_text().splitlines()
 artifacts = []
-for name in (f"HuemanBar-{version}.zip", f"HuemanBar-{version}.dmg"):
+for line in checksums:
+    digest, name = line.split()
     path = root / "dist" / name
-    if not path.is_file():
-        raise SystemExit(f"missing artifact: {path.relative_to(root)}")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    # The zip carries the stapled app; the disk image carries its own ticket.
-    target = root / "dist" / "HuemanBar.app" if name.endswith(".zip") else path
-    stapled = subprocess.run(["xcrun", "stapler", "validate", str(target)], capture_output=True)
-    trust = "stapled" if stapled.returncode == 0 else "signed"
+    trust = "unsigned"
+    if name in contract["artifacts"]:
+        target = root / "dist" / "HuemanBar.app" if name.endswith(".zip") else path
+        valid = subprocess.run(["codesign", "--verify", "--strict", str(target)], capture_output=True)
+        if not valid.returncode:
+            signature = subprocess.run(["codesign", "-dv", str(target)], capture_output=True, text=True)
+            if "Authority=Developer ID Application:" in signature.stderr:
+                ticket = subprocess.run(["xcrun", "stapler", "validate", str(target)], capture_output=True)
+                trust = "stapled" if not ticket.returncode else "developer-id"
+            else:
+                trust = "ad-hoc" if "Signature=adhoc" in signature.stderr else "development"
     artifacts.append({"name": name, "bytes": path.stat().st_size, "sha256": digest, "trust": trust})
 
 manifest = {
     "schema": "github-release-manifest.v1",
-    "repository": "Sheshiyer/hueman",
+    "repository": contract["repository"],
     "commit": commit,
     "baseRef": "origin/main",
     "version": version,
     "tag": f"v{version}",
-    "changelogPath": "README.md",
+    "changelogPath": contract["changelogPath"],
     "dirty": False,
     "publication": "held",
     "artifacts": artifacts,

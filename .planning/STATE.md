@@ -1,14 +1,18 @@
 # State
 
-**Updated:** 5 Dec 2026 (Hueman rename + push)
+## 13 December 2026 · Hueman 2.1.0
 
-## Active goal (ISA)
+The local candidate is built in `dist/`. The installed Mac app is unchanged. See `CHANGELOG.md` for test results and `desktop/README.md` for supported desktops.
+
+Before public distribution, verify real Windows color changes and multi-display behavior, then complete signing and notarization. No tag or upload was made. The GitHub items below reflect the previous handoff.
+
+## Previous milestone · 5 December 2026
 
 Bring Hueman Bar planning current and ship the latest app version ready and working: rework UI/upgrade/features/onboarding against the daveebbelaar/bama base, folding in all brand, Creator Studio, and product work completed so far.
 
-**Status:** acceptance evidence gathered — marking complete when eval allows.
+Completed locally.
 
-## Truth on disk
+### Previous evidence
 
 | Area | Status |
 |---|---|

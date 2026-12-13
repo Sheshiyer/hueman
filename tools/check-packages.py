@@ -1,0 +1,92 @@
+"""Validate local archives against VERSION and their sources before writing SHA256SUMS."""
+
+import hashlib
+import json
+from pathlib import Path
+import plistlib
+import subprocess
+import tarfile
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+CONTRACT = json.loads((ROOT / "release-contract.json").read_text())
+VERSION = (ROOT / CONTRACT["versionSource"]).read_text().strip()
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def check_desktop(path):
+    windows = path.suffix == ".zip"
+    bundle = path.name.removesuffix(".zip" if windows else ".tar.gz")
+    site = bundle + "/runtime/" + ("Lib" if windows else "lib/python3.12") + "/site-packages"
+    sources = {f"{site}/VERSION": ROOT / "VERSION",
+               f"{site}/Resources/AppIcon-preview.png": ROOT / "Resources/AppIcon-preview.png",
+               f"{bundle}/README.md": ROOT / "desktop/README.md"}
+    for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json"]:
+        sources[f"{site}/desktop/{source.name}"] = source
+
+    if windows:
+        with zipfile.ZipFile(path) as archive:
+            archive.getinfo(f"{bundle}/Hueman.cmd")
+            archive.getinfo(f"{bundle}/runtime/pythonw.exe")
+            archive.getinfo(f"{bundle}/runtime/python.exe")
+            for name, source in sources.items():
+                require(archive.read(name) == source.read_bytes(), f"Stale {name}")
+    else:
+        with tarfile.open(path, "r:gz") as archive:
+            for name in ("Hueman", "runtime/bin/python3.12"):
+                entry = archive.getmember(f"{bundle}/{name}")
+                require(entry.isfile() and entry.mode & 0o111, f"Invalid launcher {name}")
+            for member in archive:
+                if member.issym():
+                    require(not member.linkname.startswith("/"), f"Absolute link {member.name}")
+            for name, source in sources.items():
+                require(archive.extractfile(name).read() == source.read_bytes(), f"Stale {name}")
+
+
+def check_macos(path):
+    if path.suffix == ".dmg":
+        subprocess.run(["hdiutil", "verify", "-quiet", str(path)], check=True)
+        return
+    app = DIST / "HuemanBar.app"
+    subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
+    with zipfile.ZipFile(path) as archive:
+        for file in app.rglob("*"):
+            if file.is_file():
+                name = str(file.relative_to(DIST))
+                require(archive.read(name) == file.read_bytes(), f"Stale {name}")
+        info = plistlib.loads(archive.read("HuemanBar.app/Contents/Info.plist"))
+        require(info["CFBundleShortVersionString"] == VERSION, "macOS build version mismatch")
+        require(info["CFBundleIdentifier"] == CONTRACT["bundleId"], "Wrong macOS bundle ID")
+
+
+def main():
+    lines = []
+    for section in (CONTRACT, CONTRACT["desktop"]):
+        for name in section["artifacts"]:
+            require(Path(name).name == name and name.startswith(f"HuemanBar-{VERSION}"),
+                    f"Check the version in release-contract.json for {name}")
+            path = DIST / name
+            require(path.is_file(), f"Missing {path}")
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for part in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(part)
+            line = f"{digest.hexdigest()}  {name}\n"
+            if section is CONTRACT:
+                check_macos(path)
+            else:
+                require(path.with_name(name + ".sha256").read_text() == line, f"Checksum mismatch for {name}")
+                check_desktop(path)
+            lines.append(line)
+            print(f"Verified {name}")
+    (DIST / "SHA256SUMS").write_text("".join(lines))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,7 @@
 # HuemanBar
 
-A native macOS app in SwiftUI. It runs on this Mac only, with a local
-JSON store (`SavedFilterState` in Application Support) and no server.
+Hueman is a native SwiftUI app on macOS with Qt desktop previews for Windows
+and Linux X11. Settings are local JSON on each system. There is no server.
 
 ## Layout
 
@@ -9,7 +9,9 @@ JSON store (`SavedFilterState` in Application Support) and no server.
 - `Sources/HuemanBar/UI/` design tokens (`DesignTokens.swift`), components (`Components/`), and sidebar pages (`Pages/`).
 - `Sources/HuemanBarKit/` rules and data logic with no SwiftUI. Tests in `Tests/HuemanBarKitTests/`.
 - `Package.swift` a Swift package. There is no Xcode project.
-- `build.sh` builds, signs, and installs `~/Applications/HuemanBar.app`.
+- `build.sh` builds, signs and installs the Mac app. Pass `--no-install` to build in `dist/` only.
+- `desktop/` holds the Windows and Linux UI and display drivers. `swift run HuemanCatalog` exports the shared data.
+- `Tests/Desktop/` checks settings, UI, schedule parity with Swift and display restoration. See `desktop/README.md` for local checks.
 - `Icon/AppIcon.icon` the app icon, an Icon Composer file (JSON plus SVG layers). `build.sh` compiles it with `tools/make_icon.sh`; `tools/icon_review.sh` renders every look into one PNG.
 - `docs/` the brief, the screen index, and the user stories, when they exist.
 

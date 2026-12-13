@@ -92,7 +92,7 @@ As a first-time user I set day start, wind-down, and sleep hours so Automatic mo
 - [x] [snap] `onboarding-light.png` / `onboarding-dark.png` show the day-cycle step.
 Status: done
 
-## Milestone 3: BAMA UI upgrade + brand fold (`M3`) — active goal
+## Milestone 3: BAMA UI upgrade + brand fold (`M3`)
 
 Work against [daveebbelaar/bama](https://github.com/daveebbelaar/bama) skills (`mac-design`, `design-system`, `layout-grid`, `build-and-verify`, `improve-loop`) without breaking Hueman lock (Desert Sand / Dark Blue, day arc, no medical copy).
 
@@ -132,4 +132,21 @@ Acceptance:
 - [x] [self] Hours → Kelvin behaviour unchanged (selftest PASS).
 Depends: S-004
 Status: done
+
+## Milestone 4 · Hueman 2.1
+
+### S-ONB-002 Set up without surprises
+
+First launch or Replay Welcome opens a three-step sheet. Set local hours, compare
+curves on the day arc, then review the schedule and choose optional reminders.
+Back keeps edits. Return advances. Escape starts paused on first launch or cancels
+a replay. Show conflicting hours inline. Previewing must leave the desktop alone.
+Verify the saved settings after reload, including the previous mode on replay.
+
+### S-DESK-001 Use Hueman from the system tray
+
+Windows and Linux users can set a schedule, adjust warmth and brightness,
+pause, resume and quit. The window stays usable without a tray. An unavailable
+display backend explains what to do and never reports a simulated filter as active.
+Test restoration on pause and quit and compare phase changes with HuemanBarKit.
 

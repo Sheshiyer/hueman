@@ -1,6 +1,6 @@
 # Hueman
 
-A native macOS menu-bar app that softens harsh screen light along a personal day → wind-down → sleep arc so long hours feel easier on your eyes.
+Hueman eases screen light across day, wind-down, and sleep. The native Mac menu-bar app is joined by Windows x64 and Linux X11 previews in 2.1.
 
 **Tagline:** Screens run long. Eyes shouldn’t have to.
 
@@ -10,14 +10,14 @@ Third-party blue-light utilities for people who want local, offline control with
 
 ## Main jobs
 
-1. **Follow your day**: Automatic mode interpolates Kelvin and brightness between hours you set (or sun-seeded estimates).
-2. **Max or Gentle curves** and eleven presets, per-display looks, timed pause, look-away reminder.
-3. **Stay local**: JSON store under Application Support; no accounts.
+1. Set local hours, compare Max and Gentle, and review the preview before changing the display.
+2. Use Automatic or Manual, timed pauses and look-away reminders. Windows and Linux offer nine shared looks across the desktop. Mac offers eleven and per-monitor settings.
+3. Keep settings in local JSON without an account.
 
 ## Look
 
-System SwiftUI chrome; Hueman Desert accent (`#F87060`) on Dark Blue structure; day-arc icon.
+SwiftUI on macOS and Qt on Windows and Linux use the Hueman Desert accent (`#F87060`), Dark Blue and the day-arc icon.
 
-## Not in version one
+## Outside 2.1
 
-Cloud accounts, telemetry, birth-date biorhythm numerology, Windows/Linux, medical or mitochondrial claims.
+Cloud accounts, telemetry, Wayland filtering and medical claims.

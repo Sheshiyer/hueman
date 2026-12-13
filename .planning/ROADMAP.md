@@ -1,17 +1,21 @@
 # Roadmap
 
-## Goal wave — BAMA rework (active)
+## Hueman 2.1.0 · local candidate
+
+The three-step welcome, schedule checks, desktop drivers and standalone archives are built. Release verification is recorded in `CHANGELOG.md`. Physical display checks and signing remain ahead of public distribution.
+
+## Previous milestone · BAMA rework
 
 ISA: ship latest Hueman Bar ready, planning current, UI/features/onboarding upgraded on [daveebbelaar/bama](https://github.com/daveebbelaar/bama) craft, brand folded in.
 
 | Milestone | Status |
 |---|---|
 | M0 Planning ledger (ISA/STATE/HANDOFF/BAMA-BASE) | Done 2026-12-05 |
-| M1 Build + install + selftest green | Next |
+| M1 Build + install + selftest green | Done 2026-12-05 |
 | M2 Stories refresh (`docs/STORIES.md`) Milestone 3 | Done 2026-12-05 |
-| M3 UI upgrade (mac-design / design-system / layout-grid) | Pending |
-| M4 Onboarding + feature polish under brand voice | Pending |
-| M5 Snap + grid-lint verify | Pending |
+| M3 UI upgrade (mac-design / design-system / layout-grid) | Done 2026-12-05 |
+| M4 Onboarding + feature polish under brand voice | Done 2026-12-05 |
+| M5 Snap + grid-lint verify | Done 2026-12-05 |
 | M6 Release path (notarize held on credentials) | Held |
 
 ## Prior phases (archive)
@@ -21,7 +25,7 @@ ISA: ship latest Hueman Bar ready, planning current, UI/features/onboarding upgr
 | 0 Import | Done |
 | 1 Brand lock | Provisional anchor |
 | 2 Onboarding + cycle | Done (GH #2 closed) |
-| 3 Theme + snaps | Open under M5 |
+| 3 Theme + snaps | Done |
 | 4 Site + films | M1/M2 films closed; site open |
 | 5 Release | GH #3 held |
 

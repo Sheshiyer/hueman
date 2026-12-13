@@ -15,7 +15,7 @@ if [[ -z "$identity" ]]; then
 fi
 [[ -n "$identity" ]] || identity=-
 
-if ! build_out=$(swift build --disable-sandbox -c $config --package-path "$here" --scratch-path "$scratch" 2>&1); then
+if ! build_out=$(swift build --product "$name" --disable-sandbox -c $config --package-path "$here" --scratch-path "$scratch" 2>&1); then
   print -r -- "$build_out"
   echo "build failed"
   exit 1
@@ -58,7 +58,8 @@ if ! sign_out=$(python3 "$here/tools/run-with-timeout.py" --seconds 300 -- codes
   exit 1
 fi
 print -r -- "$sign_out" | grep -v "replacing existing signature" || true
-echo "installed $app (signed: ${identity})"
+echo "built $app (signed: ${identity})"
+[[ " $* " == *" --no-install "* ]] && exit 0
 
 lsregister="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 if [[ -x "$lsregister" ]]; then

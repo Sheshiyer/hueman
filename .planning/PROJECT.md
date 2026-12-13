@@ -2,7 +2,7 @@
 
 ## What this is
 
-Native macOS menu-bar app (SwiftUI) that restores personal light variety across day, wind-down, and sleep. Forked from LumenBar 1.2 app core; new identity, bundle, and repo.
+Hueman follows a local light schedule across Day, Wind-down and Sleep. The SwiftUI Mac app and Qt previews for Windows and Linux X11 share the preset catalog. LumenBar 1.2 stays in its own repository.
 
 ## Why
 
@@ -11,8 +11,8 @@ Uniform screen light flattens the outdoor day people were seasoned by. Hueman Ba
 ## Current state
 
 - Brand lock: Desert Sand `#F87060` + Dark Blue `#102542`, day-arc device, Amir 50-prompt framework
-- Version: 2.0.0 / `com.thoughtseed.huemanbar`
-- Onboarding asks for day cycle hours
+- Local candidate 2.1.0 with Mac bundle `com.thoughtseed.huemanbar`
+- Welcome covers hours, light preview and review. See `CHANGELOG.md` for verified scope.
 
 ## Constraints
 
