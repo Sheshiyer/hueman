@@ -1,6 +1,6 @@
 ## Hueman 2.1.0 · 13 December 2026
 
-**Local release candidate.** Existing Mac users keep their settings. The app does not import LumenBar preferences.
+**[GitHub prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0)** for Mac, Windows x64 and Linux X11. Existing Mac users keep their settings. The app does not import LumenBar preferences.
 
 ### Welcome
 
@@ -23,4 +23,6 @@ Set Day, Wind-down and optional Sleep hours, preview the light, then review your
 
 The Swift engine passed 11 tests on macOS and Linux. Mac self-test passed 46 checks and all 24 light and dark layouts passed. The desktop schedule matched Swift at 1,728 sample points. The 16 desktop tests ran across Mac and Linux, with Swift parity on Mac and the RandR round trip inside Xvfb.
 
-Both Linux archives passed virtual X11 display checks. The Windows archive passed setup and pause checks under Wine with a simulated display. Windows color changes on a physical monitor remain unverified. Before publishing, test apply, pause, resume and quit on physical displays, including a multi-monitor setup. The local Mac app is ad hoc signed. Public Mac distribution requires Developer ID signing and notarization. No assets have been published.
+Both Linux archives passed virtual X11 display checks. The Windows archive passed setup and pause checks under Wine with a simulated display. Before a stable release, verify color changes and restoration on physical Windows and Linux monitors, including multi-monitor setups.
+
+The Windows archive is unsigned. The Mac app is ad hoc signed and macOS may block it. Developer ID signing and notarization remain pending for stable distribution. Compare your download with the [published SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS).

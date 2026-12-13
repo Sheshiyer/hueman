@@ -7,7 +7,7 @@ Review Hueman 2.0, keep LumenBar 1.2 intact and deliver local Mac, Linux X11 and
 1. Validate phase order and preview drafts without changing the display. Exercise first launch, pause, replay, cancel and persistence errors.
 2. Keep the native Mac identity and existing preferences. Verify light and dark layouts, self-test and a package build without installing it.
 3. Match the Swift schedule for the nine shared presets on both curves. Exercise display restoration, partial failure and unsupported sessions.
-4. Produce versioned archives and checksums. Distinguish virtual displays, Windows emulation and native hardware verification in `CHANGELOG.md`. Keep distribution on hold.
+4. Publish the five archives, checksums and updated README as the v2.1.0 GitHub prerelease. Distinguish virtual displays, Windows emulation and native hardware verification in `CHANGELOG.md`. Keep stable distribution on hold.
 
 ---
 

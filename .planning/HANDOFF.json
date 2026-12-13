@@ -1,15 +1,15 @@
 {
   "schema": "temperance.handoff.v2",
   "status": "closed",
-  "updated": "2026-12-13T19:05:30+05:30",
-  "written_at": "2026-12-13T19:05:30+05:30",
+  "updated": "2026-12-13T21:55:00+05:30",
+  "written_at": "2026-12-13T21:55:00+05:30",
   "isa": "ISA.md",
   "isc_open": [],
   "isc_done_count": 4,
   "wave": "hueman-2-1",
   "tier": "E4",
   "session_budget": null,
-  "next_action": "Before public release, verify physical displays on Windows and Linux and complete Mac signing and notarization. No release was published.",
+  "next_action": "Before stable release, verify physical displays on Windows and Linux and complete Mac signing and notarization.",
   "next_command": "python3 tools/check-packages.py",
   "workflow_context": {
     "workflow": "gsd-goal",
@@ -18,7 +18,7 @@
     "work": "hueman-2-1",
     "revision": "2.1.0",
     "request": "Review the current work and upgrade Hueman with desktop previews and a new welcome. Preserve LumenBar.",
-    "scope": "Local release candidate. Existing Mac installation unchanged.",
+    "scope": "GitHub prerelease v2.1.0 with a download README, platform archives and SHA256SUMS.",
     "references": {
       "isa": {"locator": "ISA.md", "basis": "observed"},
       "governor": {"locator": ".planning/GOVERNOR-CHECKLIST.md", "basis": "observed"},
@@ -36,7 +36,7 @@
       "revision": "2.1.0",
       "stage": "verify",
       "status": "complete",
-      "result": "Local packages and checksums under dist. Three-step welcome with previews and validated hours. Windows tested under Wine with a simulated display. Linux tested on Xvfb.",
+      "result": "GitHub prerelease v2.1.0. Three-step welcome with previews and validated hours. Windows package tested under Wine with a simulated display. Linux tested on Xvfb.",
       "check": "11 Swift tests per host, 46 Mac checks, 24 layouts, 16 desktop tests across hosts and 1,728 parity samples.",
       "evidence": ["isa", "stories", "snaps", "release", "desktop", "governor"],
       "next": null

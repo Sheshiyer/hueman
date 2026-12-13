@@ -3,6 +3,7 @@
 Hueman eases screen light across day, wind-down, and sleep. The native Mac menu-bar app is joined by Windows x64 and Linux X11 previews in 2.1.
 
 **Tagline:** Screens run long. Eyes shouldn’t have to.
+**Empathy:** The desk stays on. The light should change.
 
 ## Replaces
 

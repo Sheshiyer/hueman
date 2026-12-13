@@ -1,8 +1,8 @@
 # Roadmap
 
-## Hueman 2.1.0 · local candidate
+## Hueman 2.1.0 · GitHub prerelease
 
-The three-step welcome, schedule checks, desktop drivers and standalone archives are built. Release verification is recorded in `CHANGELOG.md`. Physical display checks and signing remain ahead of public distribution.
+The three-step welcome, schedule checks, desktop drivers and standalone archives are built. Release verification is recorded in `CHANGELOG.md`. Physical display checks and signing remain ahead of stable distribution.
 
 ## Previous milestone · BAMA rework
 

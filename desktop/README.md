@@ -17,4 +17,14 @@ Settings are local to your account in `Hueman/settings.json` under the Qt applic
 
 From the extracted folder, run `.\Hueman.cmd --check-display` on Windows or `./Hueman --check-display` on Linux to check whether Hueman can read the current display colors without changing them. Replace the flag with `--selftest` for a simulated setup, pause and quit check. Neither command writes your preferences.
 
-From the repository root in a Python 3.12 virtual environment, run `python -m pip install -r desktop/requirements.txt`, then `python -m desktop`. Use `python -m desktop --selftest` to check the UI against a temporary store and simulated display. The application uses Python, Qt for Python (PySide6 Essentials and Shiboken6) and on Linux python-xlib and six. Their license files are included with the runtime distributions. See the [Qt for Python project](https://code.qt.io/cgit/pyside/pyside-setup.git/) for Qt bindings and [Qt sources](https://download.qt.io/archive/qt/) for Qt.
+From the repository root in a Python 3.12 virtual environment, run `python -m pip install -r desktop/requirements.txt`, then `python -m desktop`. Use `python -m desktop --selftest` to check the UI against a temporary store and simulated display.
+
+## Third-party software
+
+The Hueman license covers Hueman. Third-party components retain their own licenses.
+
+Hueman dynamically loads Qt, PySide6 Essentials and Shiboken6 6.9.3 by The Qt Company and contributors under the [GNU LGPL v3](licenses/LGPL-3.0-only.txt), which incorporates the [GNU GPL v3](licenses/GPL-3.0-only.txt). The archive includes both texts. You may replace these libraries with compatible modified versions and reverse engineer the application to debug those modifications. Quit Hueman, keep a backup and replace the shared libraries under `runtime/Lib/site-packages` on Windows or `runtime/lib/python3.12/site-packages` on Linux.
+
+Download the corresponding [Qt 6.9.3 source](https://download.qt.io/archive/qt/6.9/6.9.3/single/qt-everywhere-src-6.9.3.tar.xz) and [PySide6 and Shiboken6 source](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.9.3-src/pyside-setup-everywhere-src-6.9.3.tar.xz).
+
+The Python 3.12.16 runtime includes its license. On Linux, Hueman adjusts the Python build configuration to use the extracted directory. The Linux runtime also includes [python-xlib 0.33](https://pypi.org/project/python-xlib/0.33/#files) and [six 1.17.0](https://pypi.org/project/six/1.17.0/#files) with license files inside their `.dist-info` directories.

@@ -2,9 +2,9 @@
 
 ## 13 December 2026 · Hueman 2.1.0
 
-The local candidate is built in `dist/`. The installed Mac app is unchanged. See `CHANGELOG.md` for test results and `desktop/README.md` for supported desktops.
+The [2.1.0 GitHub prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) has five packages and a checksum file. See `CHANGELOG.md` for test results and `desktop/README.md` for supported desktops.
 
-Before public distribution, verify real Windows color changes and multi-display behavior, then complete signing and notarization. No tag or upload was made. The GitHub items below reflect the previous handoff.
+Before stable distribution, verify color changes on physical Windows and Linux displays and complete Mac signing and notarization. The GitHub items below reflect the previous handoff.
 
 ## Previous milestone · 5 December 2026
 

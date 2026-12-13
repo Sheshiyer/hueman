@@ -1,6 +1,7 @@
 """Build standalone Hueman archives on a POSIX host with uv. No signing or publishing."""
 
 import argparse
+import ast
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -47,8 +48,35 @@ def build(target, cache, stage, wheels):
     shutil.copyfile(ROOT / "VERSION", site / "VERSION")
     (site / "Resources").mkdir()
     shutil.copyfile(ROOT / "Resources/AppIcon-preview.png", site / "Resources/AppIcon-preview.png")
+    write_archive(root, windows)
+
+
+def relocate_python(runtime):
+    """Use the extracted interpreter's directory instead of uv's build cache path."""
+    config, = (runtime / "lib/python3.12").glob("_sysconfigdata_*.py")
+    source = config.read_text(encoding="utf-8")
+    prefix = ast.literal_eval(source.split("build_time_vars = ", 1)[1])["prefix"]
+    if not prefix or prefix == "/":
+        raise ValueError("Unexpected Python installation prefix")
+    source = source.replace(prefix, "@HUEMAN_PYTHON@")
+    source += '''
+# Hueman ships this interpreter in a relocatable directory.
+import sys
+build_time_vars = {
+    name: value.replace("@HUEMAN_PYTHON@", sys.base_prefix) if isinstance(value, str) else value
+    for name, value in build_time_vars.items()
+}
+'''
+    config.write_text(source, encoding="utf-8")
+
+
+def write_archive(root, windows):
+    stage, bundle = root.parent, root.name
+    if not windows:
+        relocate_python(root / "runtime")
     shutil.copyfile(ROOT / "LICENSE", root / "LICENSE")
     shutil.copyfile(ROOT / "desktop/README.md", root / "README.md")
+    shutil.copytree(ROOT / "desktop/licenses", root / "licenses")
     if windows:
         (root / "Hueman.cmd").write_bytes(
             b'@echo off\r\n'

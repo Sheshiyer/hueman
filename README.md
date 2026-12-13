@@ -15,37 +15,39 @@
   </p>
 </div>
 
-## Why
+**The desk stays on. The light should change.** Set your hours and let Hueman gradually adjust screen warmth and brightness. Switch to manual controls, pause for a meeting or set a reminder to look away. Filtering works offline, without an account or location access.
 
-Most of us live under screens for twelve hours or more. The light stays harsh and noon-bright long after the day should ease. Hueman warms and softens that light along the hours you set — day, wind-down, sleep — so long stretches feel easier on your eyes.
+## Download Hueman 2.1.0
 
-- Offline. No account.
-- Settings stay on this computer in a local JSON file.
-- No location permission, analytics, or network for filtering.
+[**GitHub prerelease**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) · [What changed](CHANGELOG.md) · [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS)
 
-## Hueman 2.1.0
-
-Set a daily schedule, pick a preset and choose Max or Gentle warmth. Adjust the screen manually, pause for a set time or turn on reminders to look away.
-
-| System | Local package in `dist/` | Open |
+| System | Download | Launch |
 |---|---|---|
-| macOS 26+ on Apple silicon | `HuemanBar-2.1.0.dmg` or `HuemanBar-2.1.0.zip` | HuemanBar.app |
-| Windows x64 preview | `HuemanBar-2.1.0-windows-x64.zip` | Extract the folder and open `Hueman.cmd` |
-| Linux X11 preview | `HuemanBar-2.1.0-linux-x64.tar.gz` or `HuemanBar-2.1.0-linux-arm64.tar.gz` | Extract the folder and run `./Hueman` |
+| macOS 26+ · Apple silicon | [DMG](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg) · [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.zip) | Open `HuemanBar.app` |
+| Windows · x64 | [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-windows-x64.zip) | Extract the folder and open `Hueman.cmd` |
+| Linux X11 · x64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-x64.tar.gz) | Extract the folder and run `./Hueman` |
+| Linux X11 · ARM64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-arm64.tar.gz) | Extract the folder and run `./Hueman` |
 
-The previews include their runtime and apply one of nine presets to all monitors together. Linux needs X11 with RandR. Wayland and XWayland are unsupported. See the [desktop guide](desktop/README.md) for system libraries, shortcuts and display checks.
+> **Preview builds for testing.** The Mac app is ad hoc signed and has no Apple notarization ticket. macOS may block it. The Windows package is unsigned and its color effect still needs testing on a physical display. Linux requires X11 with RandR. Wayland and XWayland are unsupported.
 
-The Mac edition adds independent monitor settings, Dark and Custom presets, time zone estimates, app-specific pauses, global shortcuts and login options. The `com.thoughtseed.huemanbar` bundle and `huemanbar://` links are unchanged. To build and install from source on a Mac, run `./build.sh --open`.
+### Which features are available?
 
-This is a **local release candidate**. Public distribution is on hold for Apple signing and notarization, and the Windows display effect still needs a native hardware check. See the [release notes](CHANGELOG.md).
+Windows and Linux include the runtime and apply one of nine presets to all monitors together. Keep the extracted folder intact. See the [desktop guide](desktop/README.md) for system libraries, shortcuts, the read-only display check and third-party licenses.
+
+Mac adds independent monitor settings, Dark and Custom presets, time zone estimates, app-specific pauses, global shortcuts and login options. Existing Mac users keep their settings.
 
 ## First run
 
 1. Choose when Day and Wind-down start. Include Sleep if you want a third phase. Sleep can start after midnight.
 2. Choose a preset and compare Max and Gentle in the preview. The preview leaves your display alone.
-3. Review your choices, opt into reminders and choose **Start Automatic**. **Start Paused** discards the draft and leaves filtering off.
+3. Review your choices, set reminders and choose **Start Automatic**. **Start Paused** discards the draft and leaves filtering off.
 
 **Back** keeps edits. To revisit the setup, choose **Replay Welcome** on Mac or **Schedule & Welcome** on Windows and Linux. Canceling a replay keeps your existing settings.
+
+<p align="center">
+  <img src="docs/screenshots/onboarding-dark.png" width="48%" alt="Choose local Day, Wind-down and Sleep hours">
+  <img src="docs/screenshots/onboarding-2-light.png" width="48%" alt="Preview a preset and choose Max or Gentle">
+</p>
 
 ## Screenshots
 
@@ -63,8 +65,12 @@ All three welcome steps, sidebar pages and Settings tabs are in [`docs/screensho
 
 ## Develop
 
+### macOS and the Swift engine
+
+Use Xcode and Swift 6.2 on macOS 26 or later. Run `./build.sh --open` to install and launch, or use the isolated build below. The Mac bundle ID is `com.thoughtseed.huemanbar` and the URL scheme is `huemanbar://`.
+
 ```bash
-# unit tests
+./build.sh --no-install
 swift test --scratch-path ~/Library/Developer/HuemanBar/test-build
 
 # self-test against a /tmp store (never the real Application Support DB)
@@ -76,7 +82,9 @@ tools/grid-lint.sh
 swift tools/check-layout.swift docs/screenshots/*-layout.json
 ```
 
-Build the Mac app with Xcode and Swift 6.2. Use `./build.sh --no-install` for a build confined to `dist/`. The Swift package also runs the engine tests and exports presets on Linux. After changing the preset data, regenerate it with `swift run HuemanCatalog > desktop/catalog.json`.
+The Swift package also runs the engine tests and exports presets on Linux. After changing the preset data, regenerate it with `swift run HuemanCatalog > desktop/catalog.json`.
+
+### Windows and Linux
 
 In a Python 3.12 virtual environment on Windows or Linux, run these commands from the project root.
 
@@ -87,7 +95,9 @@ python -m desktop --selftest
 python -m desktop
 ```
 
-For local packaging, use a Mac with Python 3.12+ and `uv`. The desktop builder checks wheel hashes. The Mac builder leaves the installed app in place. Signing requirements and the public release process are in [release-contract.json](release-contract.json).
+### Build the packages
+
+Use a Mac with Python 3.12+ and `uv`. The desktop builder checks wheel hashes. The Mac builder leaves the installed app in place. See [release-contract.json](release-contract.json) for signing and notarization requirements for stable distribution.
 
 ```sh
 python3 tools/package-desktop.py windows-x64
@@ -102,11 +112,11 @@ python3 tools/check-packages.py
 
 Desert Sand `#F87060` · Dark Blue `#102542` · day-arc mark.
 
-Full kit, guidelines, and Creator Studio loops: [`brand/`](brand/).
+See the [brand kit](brand/) for guidelines and Creator Studio loops.
 
 ## Privacy
 
-Filtering is local. No cloud accounts, no telemetry. Comfort language only — no medical or clinical claims.
+Filtering is local. Settings stay on your computer in a JSON file. Hueman has no cloud accounts or telemetry.
 
 ## License
 

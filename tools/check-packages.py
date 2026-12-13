@@ -26,7 +26,10 @@ def check_desktop(path):
     site = bundle + "/runtime/" + ("Lib" if windows else "lib/python3.12") + "/site-packages"
     sources = {f"{site}/VERSION": ROOT / "VERSION",
                f"{site}/Resources/AppIcon-preview.png": ROOT / "Resources/AppIcon-preview.png",
+               f"{bundle}/LICENSE": ROOT / "LICENSE",
                f"{bundle}/README.md": ROOT / "desktop/README.md"}
+    for license_name in ("LGPL-3.0-only.txt", "GPL-3.0-only.txt"):
+        sources[f"{bundle}/licenses/{license_name}"] = ROOT / "desktop/licenses" / license_name
     for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json"]:
         sources[f"{site}/desktop/{source.name}"] = source
 
@@ -45,6 +48,9 @@ def check_desktop(path):
             for member in archive:
                 if member.issym():
                     require(not member.linkname.startswith("/"), f"Absolute link {member.name}")
+                if "/_sysconfigdata_" in member.name and member.name.endswith(".py"):
+                    require(b"sys.base_prefix" in archive.extractfile(member).read(),
+                            f"Non-portable Python configuration in {member.name}")
             for name, source in sources.items():
                 require(archive.extractfile(name).read() == source.read_bytes(), f"Stale {name}")
 

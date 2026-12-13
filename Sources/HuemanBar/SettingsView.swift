@@ -39,7 +39,7 @@ private struct GeneralSettings: View {
     var body: some View {
         @Bindable var model = model
         Form {
-            Picker("Default Protection Profile", selection: Binding(
+            Picker("Curve", selection: Binding(
                 get: { model.tier },
                 set: { model.selectTier($0) }
             )) {
@@ -53,10 +53,10 @@ private struct GeneralSettings: View {
                 set: { model.setLaunchAtLogin($0) }
             ))
 
-            Toggle("Show Live Kelvin & Brightness in Menu Bar", isOn: $model.showMenuBarText)
+            Toggle("Show kelvin in the menu bar", isOn: $model.showMenuBarText)
                 .onChange(of: model.showMenuBarText) { _, _ in model.saveAndApply() }
 
-            Toggle("Enable 3rd Automatic Transition (Sleep Phase)", isOn: $model.useSleepPhase)
+            Toggle("Include sleep", isOn: $model.useSleepPhase)
                 .disabled(!model.useSleepPhase && !canIncludeSleep)
                 .onChange(of: model.useSleepPhase) { _, _ in model.saveAndApply() }
             if !model.useSleepPhase && !canIncludeSleep {
@@ -64,23 +64,18 @@ private struct GeneralSettings: View {
                     .foregroundStyle(.secondary)
             }
 
-            Toggle("20-20-20 Eye Rest Reminders", isOn: $model.restTimerEnabled)
+            Toggle("20-20-20 look-away reminder", isOn: $model.restTimerEnabled)
                 .onChange(of: model.restTimerEnabled) { _, _ in model.saveAndApply() }
 
-            Toggle("Quiet Sound Cues", isOn: $model.soundCuesEnabled)
+            Toggle("Quiet sounds", isOn: $model.soundCuesEnabled)
                 .onChange(of: model.soundCuesEnabled) { _, _ in model.saveAndApply() }
 
-            LabeledContent("Onboarding & Live Tour") {
-                Button("Open Welcome & Display Verification Tour…") {
+            LabeledContent("Welcome") {
+                Button("Replay welcome") {
                     dismiss()
                     openWindow(id: "main")
                     model.reopenOnboarding()
                 }
-            }
-
-            LabeledContent("Display Engine") {
-                Text("CoreGraphics LUT + Click-Through NSWindow Overlay")
-                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

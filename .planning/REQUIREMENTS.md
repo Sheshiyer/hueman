@@ -6,7 +6,7 @@
 - [x] Run the desktop previews on Windows x64 under Wine and Linux X11 on x64 and ARM64. Record the limitations of those checks.
 - [x] Compare the desktop schedule against Swift. Test restoration on pause, quit and partial failure.
 - [x] Validate five archives and generate `dist/SHA256SUMS`.
-- [ ] Before public distribution, verify physical monitors and complete signing and notarization.
+- [ ] Before stable distribution, verify physical monitors and complete signing and notarization.
 
 ## Previous milestone · 5 December 2026
 

@@ -43,7 +43,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | **S4 Site** | OG/poster concepts | [ ] Real landing / Astro; hero from lock |
 | **S5 Channels** | Email/social/ads/PH **copy drafts** | [ ] Replace `{{DOWNLOAD_URL}}` etc.; [ ] Publish only after binary + anchor |
 | **S6 Fan** | Reply templates in social doc | [ ] Live `fan-intake` after public comments |
-| **S7 Release** | 2.1.0 local archives, checksums and `CHANGELOG.md` | [ ] Developer ID and notarization. [ ] GitHub draft and issue review when authorized |
+| **S7 Release** | [2.1.0 prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0), checksums and `CHANGELOG.md` | [ ] Physical display checks, Developer ID and notarization for stable release |
 
 ### S3 film detail
 
