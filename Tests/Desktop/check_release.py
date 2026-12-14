@@ -73,7 +73,11 @@ def probe(target):
     from desktop.displays import native_driver
     from desktop.engine import PRESETS, Settings
 
-    assert Path(desktop.__file__).resolve().is_relative_to(Path.cwd() / "runtime")
+    # Windows temp paths may use an 8.3 alias. Compare file identity, not path spelling.
+    runtime = Path.cwd() / "runtime"
+    site = runtime / ("Lib" if WINDOWS else "lib/python3.12") / "site-packages"
+    assert Path(desktop.__file__).samefile(site / "desktop/__init__.py")
+    assert Path(sys.executable).samefile(runtime / ("python.exe" if WINDOWS else "bin/python3.12"))
     arch = {"aarch64": "arm64", "arm64": "arm64", "amd64": "x64", "x86_64": "x64"}[platform.machine().lower()]
     assert target == ("windows-" if WINDOWS else "linux-") + arch
     app = QApplication([])
