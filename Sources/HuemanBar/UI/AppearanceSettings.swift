@@ -56,7 +56,7 @@ private struct AccentPreview: View {
             }
             .padding(.leading, Space.xs)
             .padding(.bottom, Space.sm)
-            sidebarRow("Presets", symbol: "sparkles.tv.fill", selected: true)
+            sidebarRow("My light", symbol: "sun.max", selected: true)
             sidebarRow("Schedule", symbol: "sun.and.horizon.fill", selected: false)
             sidebarRow("Effects", symbol: "paintpalette.fill", selected: false)
             Spacer(minLength: 0)
@@ -78,17 +78,16 @@ private struct AccentPreview: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Health preset").font(.headline)
-                Spacer()
-                Text("3400K").font(.caption.monospacedDigit()).foregroundStyle(Palette.accentText)
-            }
-            HStack(spacing: Space.sm) {
-                RoundedRectangle(cornerRadius: 4, style: .continuous)
-                    .fill(HuemanSemantic.kelvinWarm.opacity(0.35))
-                    .frame(width: 48, height: 8)
-                Text("Wind-down").font(.caption).foregroundStyle(.secondary)
-            }
+            DayLandscape(phase: .night, showPath: false)
+                .overlay(alignment: .leading) {
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text("Wind-down").font(.headline)
+                        Text("3,400 K  ·  80%").font(.caption.monospacedDigit())
+                    }
+                    .environment(\.colorScheme, .dark)
+                    .padding(Space.md)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: HuemanRadius.sm))
             Spacer(minLength: 0)
             HStack {
                 Label("Pause", systemImage: "pause.fill")

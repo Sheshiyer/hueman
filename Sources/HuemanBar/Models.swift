@@ -41,6 +41,9 @@ struct SavedFilterState: Codable, Equatable {
     var useSolarSchedule: Bool = false
     /// Optional so stores written before these fields existed still decode.
     var soundCuesEnabled: Bool? = true
+    var forceOverlayOnAllModes: Bool?
+    var pausedModeRaw: String?
+    var timedPauseResumeAt: Date?
     /// Per-monitor choices, keyed by a stable display identity.
     var displayProfiles: [String: DisplayProfile]? = [:]
     var updatedAt: Date = .now
@@ -90,34 +93,23 @@ enum SidebarItem: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .presets: "Presets & Modes"
-        case .schedule: "Light & Schedule"
-        case .effects: "Overlay & Effects"
+        case .presets: "My light"
+        case .schedule: "Schedule"
+        case .effects: "Effects"
         case .displays: "Displays"
-        case .eyerest: "Eye Rest & Pausers"
-        case .diagnostics: "Display & Advanced"
-        }
-    }
-
-    var subtitle: String {
-        switch self {
-        case .presets: "Modes, presets, live status"
-        case .schedule: "Day, wind-down & sleep curve"
-        case .effects: "Overlays, vignette, LUT effects"
-        case .displays: "Per-monitor Kelvin and brightness"
-        case .eyerest: "Break timer & app pausers"
-        case .diagnostics: "LUT curve and engine ledger"
+        case .eyerest: "Eye rest"
+        case .diagnostics: "Diagnostics"
         }
     }
 
     var symbol: String {
         switch self {
-        case .presets: "sparkles.tv.fill"
-        case .schedule: "sun.and.horizon.fill"
-        case .effects: "paintpalette.fill"
+        case .presets: "sun.max"
+        case .schedule: "calendar"
+        case .effects: "circle.lefthalf.filled"
         case .displays: "display.2"
-        case .eyerest: "eye.circle.fill"
-        case .diagnostics: "waveform.path.ecg.rectangle.fill"
+        case .eyerest: "eye"
+        case .diagnostics: "waveform.path.ecg"
         }
     }
 }
@@ -256,10 +248,11 @@ final class AppModel {
     var activeVisualTest: VisualTestCase? = nil
     var lastTestFeedback: String = "Run a verification test to confirm hardware gamma and overlays on your display."
 
-    var presetsAdjustExpanded: Bool = true
     var presetsVerifyExpanded: Bool = false
     var useSolarSchedule: Bool = false
     var timedPauseResumeAt: Date? = nil
+    private var pausedMode = AutomationMode.automatic
+    private var clock = Date()
     var isShowingBreakOverlay: Bool = false
 
     // New App Pause Rule Sheet/Form
@@ -323,10 +316,9 @@ final class AppModel {
         if ProcessInfo.processInfo.environment["APP_SNAPSHOT"] != nil {
             return 21.5
         }
-        let now = Date()
         let cal = Calendar.current
-        let h = Double(cal.component(.hour, from: now))
-        let m = Double(cal.component(.minute, from: now)) / 60.0
+        let h = Double(cal.component(.hour, from: clock))
+        let m = Double(cal.component(.minute, from: clock)) / 60.0
         return h + m
     }
 
@@ -413,17 +405,19 @@ final class AppModel {
     }
 
     func scheduleTimedPause(minutes: Int) {
+        if mode != .paused { pausedMode = mode }
         timedPauseResumeAt = Date().addingTimeInterval(TimeInterval(minutes * 60))
         mode = .paused
         saveAndApply()
     }
 
     func scheduleTimedPauseUntilTomorrow() {
+        if mode != .paused { pausedMode = mode }
         let cal = Calendar.current
         var comps = cal.dateComponents([.year, .month, .day], from: Date())
         comps.day = (comps.day ?? 0) + 1
-        comps.hour = 7
-        comps.minute = 0
+        comps.hour = Int(dayStartHour)
+        comps.minute = Int(dayStartHour * 60) % 60
         timedPauseResumeAt = cal.date(from: comps) ?? Date().addingTimeInterval(8 * 3600)
         mode = .paused
         saveAndApply()
@@ -431,9 +425,7 @@ final class AppModel {
 
     func cancelTimedPause() {
         timedPauseResumeAt = nil
-        if mode == .paused {
-            mode = .automatic
-        }
+        if mode == .paused { mode = pausedMode }
         saveAndApply()
     }
 
@@ -461,20 +453,21 @@ final class AppModel {
     // MARK: - User Actions
 
     func selectMode(_ newMode: AutomationMode) {
+        if mode != .paused && newMode == .paused { pausedMode = mode }
         timedPauseResumeAt = nil
         mode = newMode
         saveAndApply()
     }
 
     func togglePause() {
-        selectMode(mode == .paused ? .automatic : .paused)
+        selectMode(mode == .paused ? pausedMode : .paused)
     }
 
     func selectPreset(_ newPreset: FilterPresetType) {
         preset = newPreset
         overrideInvertColors = false
         overrideGrayscale = false
-        let spec = newPreset.specification(for: tier)
+        let spec = activeSpecification
         manualKelvin = spec.night.kelvin
         manualBrightness = spec.night.brightnessPercent
         saveAndApply()
@@ -483,7 +476,7 @@ final class AppModel {
 
     func selectTier(_ newTier: ProtectionTier) {
         tier = newTier
-        let spec = preset.specification(for: newTier)
+        let spec = activeSpecification
         if mode == .manual {
             manualKelvin = spec.night.kelvin
             manualBrightness = spec.night.brightnessPercent
@@ -493,6 +486,8 @@ final class AppModel {
 
     /// Runs an immediate visual verification test on the physical display so the user can see the exact LUT/overlay change.
     func runVisualVerification(_ testCase: VisualTestCase) {
+        timedPauseResumeAt = nil
+        if mode != .paused { pausedMode = mode }
         activeVisualTest = testCase
         overrideInvertColors = false
         overrideGrayscale = false
@@ -644,22 +639,19 @@ final class AppModel {
     }
 
     func stepTemperature(by delta: Int) {
-        if mode != .manual {
-            manualKelvin = effectiveState.kelvin
-            manualBrightness = effectiveState.brightnessPercent
-            mode = .manual
-        }
-        manualKelvin = max(0, min(10000, manualKelvin + delta))
-        saveAndApply()
+        adjustLight(kelvin: effectiveState.kelvin + delta)
     }
 
     func stepBrightness(by delta: Int) {
-        if mode != .manual {
-            manualKelvin = effectiveState.kelvin
-            manualBrightness = effectiveState.brightnessPercent
-            mode = .manual
-        }
-        manualBrightness = max(10, min(120, manualBrightness + delta))
+        adjustLight(brightness: effectiveState.brightnessPercent + delta)
+    }
+
+    func adjustLight(kelvin: Int? = nil, brightness: Int? = nil) {
+        let shown = effectiveState
+        timedPauseResumeAt = nil
+        manualKelvin = max(0, min(10000, kelvin ?? shown.kelvin))
+        manualBrightness = max(10, min(120, brightness ?? shown.brightnessPercent))
+        mode = .manual
         saveAndApply()
     }
 
@@ -696,7 +688,11 @@ final class AppModel {
         let cleanName = appName.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanBundle = bundleID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanName.isEmpty, !cleanBundle.isEmpty else { return }
-        pauseRules.append(AppPauseRule(appName: cleanName, bundleID: cleanBundle, category: category, isEnabled: true))
+        if let index = pauseRules.firstIndex(where: { $0.bundleID.caseInsensitiveCompare(cleanBundle) == .orderedSame }) {
+            pauseRules[index].isEnabled = true
+        } else {
+            pauseRules.append(AppPauseRule(appName: cleanName, bundleID: cleanBundle, category: category, isEnabled: true))
+        }
         pauseRules.sort { $0.appName.localizedCaseInsensitiveCompare($1.appName) == .orderedAscending }
         newRuleAppName = ""
         newRuleBundleID = ""
@@ -718,6 +714,7 @@ final class AppModel {
     }
 
     func resetRestTimer() {
+        isShowingBreakOverlay = false
         isOnBreakReminder = false
         remainingWorkSeconds = max(1, restWorkMinutes) * 60
     }
@@ -792,6 +789,9 @@ final class AppModel {
             showMenuBarText: showMenuBarText,
             useSolarSchedule: useSolarSchedule,
             soundCuesEnabled: soundCuesEnabled,
+            forceOverlayOnAllModes: forceOverlayOnAllModes,
+            pausedModeRaw: mode == .paused ? pausedMode.rawValue : nil,
+            timedPauseResumeAt: mode == .paused ? timedPauseResumeAt : nil,
             displayProfiles: displayProfiles,
             updatedAt: .now
         )
@@ -832,6 +832,12 @@ final class AppModel {
 
     private func applySettings(_ saved: SavedFilterState) {
         mode = AutomationMode(rawValue: saved.modeRaw) ?? .automatic
+        pausedMode = saved.pausedModeRaw == AutomationMode.manual.rawValue ? .manual : .automatic
+        timedPauseResumeAt = mode == .paused ? saved.timedPauseResumeAt : nil
+        if let until = timedPauseResumeAt, until <= Date() {
+            mode = pausedMode
+            timedPauseResumeAt = nil
+        }
         preset = FilterPresetType(rawValue: saved.presetRaw) ?? .health
         tier = ProtectionTier(rawValue: saved.tierRaw) ?? .pro
         manualKelvin = saved.manualKelvin
@@ -863,6 +869,7 @@ final class AppModel {
         showMenuBarText = saved.showMenuBarText
         useSolarSchedule = saved.useSolarSchedule
         soundCuesEnabled = saved.soundCuesEnabled ?? true
+        forceOverlayOnAllModes = saved.forceOverlayOnAllModes ?? false
         displayProfiles = saved.displayProfiles ?? [:]
         Self.sharedSoundEnabled = soundCuesEnabled
     }
@@ -916,31 +923,25 @@ final class AppModel {
     }
 
     private func onSecondTick() {
-        if let resumeAt = timedPauseResumeAt, Date() >= resumeAt {
-            timedPauseResumeAt = nil
-            if mode == .paused {
-                mode = .automatic
-                saveAndApply()
-            }
+        let now = Date()
+        if !Calendar.current.isDate(now, equalTo: clock, toGranularity: .minute) {
+            clock = now
+        }
+        if let resumeAt = timedPauseResumeAt, now >= resumeAt {
+            cancelTimedPause()
         }
 
-        if !isShowingOnboarding && restTimerEnabled && !effectiveState.isEffectivelyPaused {
-            if remainingWorkSeconds > 0 {
-                remainingWorkSeconds -= 1
-            } else {
-                if isOnBreakReminder {
-                    dismissBreakOverlay()
-                } else {
-                    isOnBreakReminder = true
-                    isShowingBreakOverlay = true
-                    remainingWorkSeconds = max(5, restBreakSeconds)
-                    SoundCues.shared.play(.breakStart)
-                }
-            }
-        }
+        advanceRestTimer()
         if Int(Date().timeIntervalSince1970) % 30 == 0 {
             applyCurrentDisplayState()
         }
+    }
+
+    func advanceRestTimer() {
+        guard !isShowingOnboarding, isOnBreakReminder || (restTimerEnabled && !effectiveState.isEffectivelyPaused) else { return }
+        remainingWorkSeconds -= 1
+        guard remainingWorkSeconds <= 0 else { return }
+        if isOnBreakReminder { dismissBreakOverlay() } else { triggerRestBreakNow() }
     }
 
     func checkFrontmostAppPauser() {

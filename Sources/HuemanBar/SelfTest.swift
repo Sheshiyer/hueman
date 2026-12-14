@@ -121,6 +121,21 @@ enum SelfTest {
             check("Timed pause sets paused mode", model.mode == .paused && model.timedPauseResumeAt != nil)
             model.cancelTimedPause()
             check("Cancel timed pause restores automatic", model.mode == .automatic && model.timedPauseResumeAt == nil)
+            let currentBrightness = model.effectiveState.brightnessPercent
+            model.adjustLight(kelvin: 4120)
+            check("Temperature keeps the current brightness", model.mode == .manual && model.manualBrightness == currentBrightness)
+            model.adjustLight(brightness: 63)
+            check("Brightness keeps the current temperature", model.manualKelvin == 4120)
+            model.forceOverlayOnAllModes = true
+            model.scheduleTimedPause(minutes: 15)
+            let paused = AppModel(storeURL: model.storeURL)
+            check("Timed pause survives relaunch", paused.mode == .paused && paused.timedPauseResumeAt == model.timedPauseResumeAt)
+            paused.togglePause()
+            check("Overlay and manual light survive relaunch", paused.mode == .manual && paused.effectiveState.usesOverlayTint && paused.manualBrightness == 63)
+            model.forceOverlayOnAllModes = false
+            model.togglePause()
+            check("Resume restores the manual look", model.mode == .manual && model.effectiveState.brightnessPercent == 63 && model.timedPauseResumeAt == nil)
+            model.selectMode(.automatic)
 
             let solar = SolarScheduleEstimator.estimatedHours()
             check("Solar schedule returns ordered hours", solar.dayStartHour < solar.nightStartHour)
@@ -144,10 +159,14 @@ enum SelfTest {
             model.resetDisplay(display)
             check("Reset display follows the main look", model.profile(for: display).mode == .follow)
 
+            model.addPauseRule(appName: "Example", bundleID: "com.example.Test")
+            model.addPauseRule(appName: "Example", bundleID: "com.example.test")
+            check("Each app has one pause rule", model.pauseRules.filter { $0.appName == "Example" }.count == 1)
+            model.restTimerEnabled = false
             model.triggerRestBreakNow()
             check("Break overlay opens", model.isShowingBreakOverlay && model.isOnBreakReminder)
-            model.dismissBreakOverlay()
-            check("Break overlay dismisses", !model.isShowingBreakOverlay)
+            for _ in 0..<model.restBreakSeconds { model.advanceRestTimer() }
+            check("Manual break ends with reminders disabled", !model.isShowingBreakOverlay && model.remainingWorkSeconds == model.restWorkMinutes * 60)
 
             print(failures == 0 ? "SELFTEST PASS \(count) checks" : "SELFTEST FAIL \(failures) of \(count) checks")
             finish(code: failures == 0 ? 0 : 1)

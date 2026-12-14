@@ -82,129 +82,59 @@ struct HuemanBarApp: App {
     }
 }
 
-private struct MenuBarPopoverView: View {
+struct MenuBarPopoverView: View {
     @Environment(AppModel.self) private var model
     let openMainWindow: () -> Void
 
-    private var favoritePresets: [FilterPresetType] {
-        [.health, .sleep, .reading, .programming, .dark, .movie]
-    }
-
     var body: some View {
-        let st = model.effectiveState
-        VStack(alignment: .leading, spacing: Space.md) {
-            HStack {
-                PresetMarkView(preset: st.preset, emphasized: true)
-                    .frame(width: 28, height: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Hueman · \(st.preset.title)")
-                        .font(.headline)
-                    HuemanStatusRow(state: st, compact: true)
+        let state = model.effectiveState
+        VStack(alignment: .leading, spacing: Space.lg) {
+            ZStack(alignment: .leading) {
+                DayLandscape(phase: state.phase, showPath: false)
+                    .saturation(state.isEffectivelyPaused ? 0.1 : 1)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(model.phaseHeading).font(HuemanTypography.heroTitle)
+                    Text(state.isEffectivelyPaused ? "Original colors" : "\(state.kelvin) K  ·  \(state.brightnessPercent)%")
+                        .font(.callout.weight(.medium).monospacedDigit())
                 }
-                Spacer()
-                Button(st.isEffectivelyPaused ? "Resume" : "Pause") { model.togglePause() }
-                    .buttonStyle(.borderedProminent)
+                .environment(\.colorScheme, .dark)
+                .padding(Space.lg)
             }
-
-            Menu("Timed pause") {
-                Button("15 minutes") { model.scheduleTimedPause(minutes: 15) }
-                Button("1 hour") { model.scheduleTimedPause(minutes: 60) }
-                Button("Until tomorrow") { model.scheduleTimedPauseUntilTomorrow() }
-                if model.timedPauseResumeAt != nil {
-                    Button("Cancel timed pause") { model.cancelTimedPause() }
-                }
-            }
-
-            Picker("Mode", selection: Binding(get: { model.mode }, set: { model.selectMode($0) })) {
-                ForEach(AutomationMode.allCases) { m in
-                    Text(m.title).tag(m)
-                }
-            }
-            .pickerStyle(.segmented)
-
-            VStack(alignment: .leading, spacing: Space.xs) {
-                HStack {
-                    Text("Temperature")
+            .frame(height: 100)
+            .clipShape(RoundedRectangle(cornerRadius: HuemanRadius.md))
+            .gridProbe("menu-scene", area: "menu")
+            HStack(spacing: Space.sm) {
+                if model.mode != .paused {
+                    LightModePicker()
+                } else {
+                    Text(model.scheduleHint).font(.callout)
                     Spacer()
-                    Text("\(st.kelvin)K").monospacedDigit()
                 }
-                .font(.caption.weight(.semibold))
-                Slider(
-                    value: Binding(
-                        get: { Double(st.kelvin) },
-                        set: { val in
-                            model.manualKelvin = Int(val.rounded() / 50.0) * 50
-                            model.mode = .manual
-                            model.saveAndApply()
-                        }
-                    ),
-                    in: 0...10000,
-                    step: 100
-                )
+                PauseControl().fixedSize()
             }
-
-            VStack(alignment: .leading, spacing: Space.xs) {
-                HStack {
-                    Text("Brightness")
-                    Spacer()
-                    Text("\(st.brightnessPercent)%").monospacedDigit()
-                }
-                .font(.caption.weight(.semibold))
-                Slider(
-                    value: Binding(
-                        get: { Double(st.brightnessPercent) },
-                        set: { val in
-                            model.manualBrightness = Int(val.rounded())
-                            model.mode = .manual
-                            model.saveAndApply()
-                        }
-                    ),
-                    in: 10...120,
-                    step: 5
-                )
-            }
-
+            .gridProbe("menu-mode", area: "menu")
+            LightSliders(compact: true)
+                .gridProbe("menu-controls", area: "menu")
             Divider()
-
-            Text("Favorites")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Space.xs) {
-                ForEach(favoritePresets) { p in
-                    Button { model.selectPreset(p) } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: p.symbolName).font(.caption2)
-                            Text(p.title)
-                                .font(.caption2.weight(model.preset == p ? .bold : .regular))
-                                .lineLimit(1)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, Space.sm)
-                        .padding(.vertical, Space.xs)
-                        .background(
-                            model.preset == p ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
-                            in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous)
-                        )
-                    }
-                    .buttonStyle(.plain)
+            Picker("Preset", selection: Binding(get: { model.preset }, set: { model.selectPreset($0) })) {
+                ForEach(FilterPresetType.allCases) { preset in
+                    Label(preset.title, systemImage: preset.symbolName).tag(preset)
                 }
             }
-
-            Divider()
-
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .pickerStyle(.menu)
             HStack {
-                Button("Open Hueman…") { openMainWindow() }
+                Button("Open Hueman…", action: openMainWindow)
                 Spacer()
                 Button("Quit") {
                     DisplayGammaEngine.shared.restoreSystemCalibration()
                     NSApp.terminate(nil)
                 }
             }
-            .font(.caption)
         }
         .padding(Space.lg)
-        .frame(width: 340)
+        .frame(width: 348)
+        .gridArea("menu", inset: Space.lg)
     }
 }
 

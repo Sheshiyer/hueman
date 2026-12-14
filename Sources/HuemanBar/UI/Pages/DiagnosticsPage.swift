@@ -1,62 +1,61 @@
 import HuemanBarKit
 import SwiftUI
 
-struct READiagnosticsPage: View {
+struct DiagnosticsPage: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         let engine = DisplayGammaEngine.shared
         let tables = engine.lastTables
-        let st = model.effectiveState
-        let rgb = KelvinLUT.rgb(forKelvin: st.kelvin)
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
 
         VStack(alignment: .leading, spacing: Space.lg) {
             HuemanSurface {
-                VStack(alignment: .leading, spacing: Space.sm) {
-                    HuemanSectionHeader(title: "Live output", symbol: "display")
-                    HuemanStatusRow(state: st)
-                    Text(String(format: "RGB gains: %.0f%% · %.0f%% · %.0f%%", rgb.red * 100, rgb.green * 100, rgb.blue * 100))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            HuemanSurface {
-                VStack(alignment: .leading, spacing: Space.md) {
+                VStack(alignment: .leading, spacing: Space.lg) {
                     HStack {
-                        HuemanSectionHeader(title: "256-entry gamma LUT", symbol: "waveform.path.ecg")
+                        Text("Display output").font(HuemanTypography.heroTitle)
                         Spacer()
-                        Text(engine.lastAppliedStatus)
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                        HuemanStatusRow(state: model.effectiveState)
+                    }
+                    Divider()
+                    HStack {
+                        Text("Gamma curves").font(HuemanTypography.sectionTitle)
+                        Spacer()
+                        channel("Red", color: .red, values: tables.red)
+                        channel("Green", color: .green, values: tables.green)
+                        channel("Blue", color: .blue, values: tables.blue)
                     }
                     GammaCurveCanvas(tables: tables)
-                        .frame(height: 160)
+                        .frame(height: 156)
+                        .accessibilityHidden(true)
+                    HStack {
+                        Text("Shadows")
+                        Spacer()
+                        Text("Midtones")
+                        Spacer()
+                        Text("Highlights")
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
                 }
             }
             .gridProbe("lut-curve-card", area: SidebarItem.diagnostics.rawValue)
 
             HuemanSurface {
-                VStack(alignment: .leading, spacing: Space.md) {
-                    HuemanSectionHeader(title: "Connected displays", caption: "Choices live on the Displays page")
-
+                VStack(alignment: .leading, spacing: Space.lg) {
+                    HStack {
+                        Text("Connected displays").font(HuemanTypography.sectionTitle)
+                        Spacer()
+                        Button("Manage displays…") { model.sidebar = .displays }
+                    }
                     ForEach(engine.connectedDisplays) { display in
-                        let profile = model.profile(for: display)
                         HStack(spacing: Space.md) {
                             Image(systemName: display.isBuiltin ? "laptopcomputer" : "display")
-                                .font(.title3)
-                                .foregroundStyle(HuemanSemantic.statusActive)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(display.name)
-                                    .font(.subheadline.weight(.semibold))
-                                Text("\(display.resolution) · LUT \(display.gammaCapacity) · \(profile.mode.title)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
+                                .font(.title2).frame(width: 32).foregroundStyle(Palette.accentText)
+                            Text(display.name).font(.body.weight(.medium))
                             Spacer()
+                            Text(display.resolution).monospacedDigit().foregroundStyle(.secondary)
+                            Text(model.profile(for: display).mode.shortTitle).frame(width: 80, alignment: .trailing)
                         }
-                        .padding(Space.sm)
-                        .background(HuemanSemantic.selectionMutedFill, in: RoundedRectangle(cornerRadius: HuemanRadius.sm, style: .continuous))
                     }
                 }
             }
@@ -64,26 +63,25 @@ struct READiagnosticsPage: View {
 
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    HuemanSectionHeader(title: "REA provenance ledger", symbol: "cpu.fill")
-
-                    Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.xs) {
-                        ledgerRow("MacGamma::set_temperature_for_display", "0x10011ab50", "256-entry ramp + CGSetDisplayTransferByTable")
-                        ledgerRow("ColorRamp::color_ramp_fill_float", "0x10011bde0", "101-step Kelvin LUT + pow gamma")
-                        ledgerRow("OverlayScreen::get_color_values", "0x10005a880", "12 therapy pigments")
-                        ledgerRow("set_always_on_top", "0x10000b540", "Click-through overlay windows")
-                    }
+                    Text("System").font(HuemanTypography.sectionTitle)
+                    LabeledContent("Hueman", value: version)
+                    LabeledContent("Gamma table", value: "\(tables.capacity) values per channel")
+                    LabeledContent("Last update", value: engine.isSimulationMode ? "Simulated display" : engine.lastAppliedStatus)
                 }
+                .textSelection(.enabled)
             }
-            .gridProbe("rea-provenance-card", area: SidebarItem.diagnostics.rawValue)
+            .gridProbe("system-card", area: SidebarItem.diagnostics.rawValue)
         }
     }
 
-    private func ledgerRow(_ name: String, _ address: String, _ detail: String) -> some View {
-        GridRow {
-            Text(name).font(.caption.monospaced())
-            Text(address).font(.caption.monospaced()).foregroundStyle(HuemanSemantic.kelvinMetric)
-            Text(detail).font(.caption).foregroundStyle(.secondary)
+    private func channel(_ name: String, color: Color, values: [Float]) -> some View {
+        HStack(spacing: Space.xs) {
+            Circle().fill(color).frame(width: 8, height: 8)
+            Text(name)
+            Text(String(format: "%.2f", values.last ?? 0)).monospacedDigit().foregroundStyle(.secondary)
         }
+        .font(.callout)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -92,18 +90,18 @@ struct GammaCurveCanvas: View {
 
     var body: some View {
         Canvas { context, size in
+            for index in 0...4 {
+                let p = CGFloat(index) / 4
+                var grid = Path()
+                grid.move(to: CGPoint(x: size.width * p, y: 0))
+                grid.addLine(to: CGPoint(x: size.width * p, y: size.height))
+                grid.move(to: CGPoint(x: 0, y: size.height * p))
+                grid.addLine(to: CGPoint(x: size.width, y: size.height * p))
+                context.stroke(grid, with: .color(.secondary.opacity(0.18)), lineWidth: 1)
+            }
             context.stroke(path(for: tables.red, size: size), with: .color(.red), lineWidth: 2)
             context.stroke(path(for: tables.green, size: size), with: .color(.green), lineWidth: 2)
             context.stroke(path(for: tables.blue, size: size), with: .color(.blue), lineWidth: 2)
-        }
-        .overlay(alignment: .bottomTrailing) {
-            HStack(spacing: Space.md) {
-                Text(String(format: "R: %.2f", tables.red.last ?? 0)).foregroundStyle(.red)
-                Text(String(format: "G: %.2f", tables.green.last ?? 0)).foregroundStyle(.green)
-                Text(String(format: "B: %.2f", tables.blue.last ?? 0)).foregroundStyle(.blue)
-            }
-            .font(.caption2.monospacedDigit().weight(.semibold))
-            .padding(Space.sm)
         }
     }
 

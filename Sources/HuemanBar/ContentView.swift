@@ -11,7 +11,7 @@ struct ContentView: View {
         ZStack {
             NavigationSplitView {
                 SidebarView()
-                    .navigationSplitViewColumnWidth(min: 220, ideal: 244, max: 280)
+                    .navigationSplitViewColumnWidth(min: 184, ideal: 208, max: 248)
             } detail: {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Space.lg) {
@@ -27,36 +27,23 @@ struct ContentView: View {
                         case .eyerest:
                             EyeRestAndPausersPage()
                         case .diagnostics:
-                            READiagnosticsPage()
+                            DiagnosticsPage()
                         }
                     }
                     .padding(Space.margin)
                     .gridArea(model.sidebar.rawValue, inset: Space.margin)
                 }
+                .background(HuemanSemantic.canvas)
                 .navigationTitle(model.sidebar.title)
                 .toolbar {
-                    ToolbarItemGroup(placement: .primaryAction) {
-                        Picker("Protection Profile", selection: Binding(
-                            get: { model.tier },
-                            set: { model.selectTier($0) }
-                        )) {
-                            ForEach(ProtectionTier.allCases) { tier in
-                                Text(tier.title).tag(tier)
-                            }
+                    ToolbarItem(placement: .primaryAction) {
+                        if model.mode != .paused {
+                            LightModePicker()
+                                .frame(width: 184)
                         }
-                        .pickerStyle(.segmented)
-                        .frame(width: 240)
-
-                        Button { model.reopenOnboarding() } label: {
-                            Label("Setup & Tour", systemImage: "sparkles.rectangle.stack")
-                        }
-
-                        Button { model.togglePause() } label: {
-                            Label(
-                                model.mode == .paused ? "Resume" : "Pause",
-                                systemImage: model.mode == .paused ? "play.fill" : "pause.fill"
-                            )
-                        }
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        PauseControl().fixedSize()
                     }
                 }
             }
@@ -82,34 +69,75 @@ struct ContentView: View {
 
 private struct SidebarView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         @Bindable var model = model
         List(selection: $model.sidebar) {
-            Section("Circadian") {
-                ForEach(SidebarItem.allCases) { item in
-                    NavigationLink(value: item) {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.title)
-                                    .font(.body.weight(.medium))
-                                Text(item.subtitle)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        } icon: {
-                            Image(systemName: item.symbol)
-                                .foregroundStyle(Palette.accentText)
-                        }
-                    }
-                }
+            Section("Light") {
+                rows([.presets, .schedule, .effects])
             }
-
-            Section("Status") {
-                HuemanStatusRow(state: model.effectiveState, compact: true)
-                    .padding(.vertical, Space.xs)
+            Section("Workspace") {
+                rows([.displays, .eyerest, .diagnostics])
             }
         }
         .listStyle(.sidebar)
+        .environment(\.defaultMinListRowHeight, 36)
+        .safeAreaInset(edge: .top) {
+            HStack(spacing: Space.sm) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable().frame(width: 40, height: 40)
+                    .accessibilityHidden(true)
+                Text("Hueman").font(HuemanTypography.heroTitle)
+                Spacer()
+            }
+            .padding(.horizontal, Space.lg)
+            .padding(.top, Space.md)
+            .padding(.bottom, Space.sm)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(alignment: .leading, spacing: Space.lg) {
+                if model.restTimerEnabled {
+                    Button { model.sidebar = .eyerest } label: {
+                        HStack(spacing: Space.md) {
+                            BreakRing(diameter: 36)
+                            VStack(alignment: .leading, spacing: Space.xs) {
+                                Text(model.isOnBreakReminder ? "Break ends in" : (model.effectiveState.isEffectivelyPaused ? "Timer paused" : "Next break"))
+                                    .font(.callout).foregroundStyle(.secondary)
+                                Text(model.breakTimeLabel).font(.headline.monospacedDigit())
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("Open eye rest")
+                }
+                Divider()
+                HStack {
+                    Button { openSettings() } label: {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+                    .buttonStyle(.plain)
+                    Spacer()
+                    Button { model.reopenOnboarding() } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                    .help("Replay welcome")
+                    .accessibilityLabel("Replay welcome")
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(Space.xl)
+        }
+    }
+
+    private func rows(_ items: [SidebarItem]) -> some View {
+        ForEach(items) { item in
+            NavigationLink(value: item) {
+                Label(item.title, systemImage: item.symbol)
+                    .font(.system(size: 14, weight: item == model.sidebar ? .semibold : .regular))
+            }
+        }
     }
 }

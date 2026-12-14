@@ -13,11 +13,11 @@ struct DisplaysPage: View {
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HuemanSectionHeader(
-                        title: "Your desk",
+                        title: "Display layout",
                         symbol: "rectangle.3.group",
                         caption: "\(displays.count) connected"
                     )
-                    Text("Each monitor can follow the main look, stay calibrated, or keep its own temperature and brightness. Plugging a monitor back in restores its choice.")
+                    Text("Each display remembers its settings when you reconnect it.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -141,7 +141,7 @@ private struct DisplayCard: View {
                                     .foregroundStyle(HuemanSemantic.statusActive)
                             }
                         }
-                        Text("\(display.resolution) · showing \(look.kelvin)K · \(look.brightnessPercent)%")
+                        Text(look.isFiltered ? "\(display.resolution)  ·  \(look.kelvin) K  ·  \(look.brightnessPercent)%" : "\(display.resolution)  ·  Original colors")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
@@ -175,6 +175,8 @@ private struct DisplayCard: View {
                             in: 0...10000,
                             step: 100
                         )
+                        .tint(HuemanSemantic.kelvinWarm)
+                        .accessibilityLabel("\(display.name) temperature")
 
                         HStack {
                             Text("Brightness")
@@ -190,11 +192,13 @@ private struct DisplayCard: View {
                             in: 10...120,
                             step: 5
                         )
+                        .tint(HuemanSemantic.kelvinCool)
+                        .accessibilityLabel("\(display.name) brightness")
                     }
                 } else {
                     Text(profile.mode == .off
-                         ? "This monitor stays at the calibrated 6500K look, including overlays."
-                         : "This monitor follows the main look, including presets, schedule, and pause.")
+                         ? "Hueman leaves this display at its original colors and skips overlays."
+                         : "This display follows the preset, schedule and pauses in My light.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

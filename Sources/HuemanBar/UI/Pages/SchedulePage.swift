@@ -10,47 +10,39 @@ struct LightAndSchedulePage: View {
         VStack(alignment: .leading, spacing: Space.lg) {
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    Toggle(isOn: Binding(
-                        get: { model.useSolarSchedule },
-                        set: {
-                            pending = nil
-                            model.useSolarSchedule = $0
-                            model.applySolarScheduleIfNeeded()
-                            model.saveAndApply()
+                    HStack(alignment: .center, spacing: Space.lg) {
+                        VStack(alignment: .leading, spacing: Space.xs) {
+                            Text("Your day in light").font(HuemanTypography.heroTitle)
+                            Text("\(model.preset.title)  ·  \(model.tier.title)  ·  \(model.circadianEvaluation.phase.title) at \(timeOfDay(model.currentHourOfDay))")
+                                .font(.callout.monospacedDigit()).foregroundStyle(.secondary)
                         }
-                    )) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Use approximate solar schedule")
-                                .font(.subheadline.weight(.semibold))
-                            Text("Sets day, wind-down, and sleep start times from your time zone. No location permission required.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    HStack {
-                        HuemanSectionHeader(title: "24-Hour Circadian Curve", symbol: "chart.xyaxis.line")
                         Spacer()
-                        Toggle("Scrub preview", isOn: $model.isPreviewingHour)
+                        Toggle(model.mode == .automatic ? "Preview on display" : "Preview curve",
+                               isOn: $model.isPreviewingHour)
                             .toggleStyle(.switch)
-                            .onChange(of: model.isPreviewingHour) { _, _ in
-                                model.applyCurrentDisplayState()
-                            }
+                            .onChange(of: model.isPreviewingHour) { _, _ in model.applyCurrentDisplayState() }
                     }
+                    HStack(spacing: Space.xl) {
+                        Label("\(model.circadianEvaluation.kelvin) K", systemImage: "thermometer.medium")
+                            .foregroundStyle(HuemanSemantic.chartKelvin)
+                        Label("\(model.circadianEvaluation.brightnessPercent)%", systemImage: "sun.max")
+                            .foregroundStyle(HuemanSemantic.kelvinCool)
+                    }
+                    .font(.headline.monospacedDigit())
 
                     CircadianCurveChart(
                         spec: model.activeSpecification,
                         schedule: model.scheduleConfig,
                         activeHour: model.currentHourOfDay
                     )
-                    .frame(height: 168)
+                    .frame(height: 148)
 
                     if model.isPreviewingHour {
                         HStack(spacing: Space.md) {
-                            Text(String(format: "Preview: %02d:%02d", Int(model.previewHourOfDay), Int((model.previewHourOfDay.truncatingRemainder(dividingBy: 1)) * 60)))
+                            Text("Preview at \(timeOfDay(model.previewHourOfDay))")
                                 .font(.subheadline.weight(.semibold).monospacedDigit())
                                 .frame(width: 148, alignment: .leading)
-                            Slider(value: $model.previewHourOfDay, in: 0...23.9, step: 0.25)
+                            Slider(value: $model.previewHourOfDay, in: 0...23.75, step: 0.25)
                                 .onChange(of: model.previewHourOfDay) { _, _ in
                                     model.applyCurrentDisplayState()
                                 }
@@ -58,16 +50,38 @@ struct LightAndSchedulePage: View {
                     }
                 }
             }
+            .onDisappear {
+                if model.isPreviewingHour {
+                    model.isPreviewingHour = false
+                    model.applyCurrentDisplayState()
+                }
+            }
             .gridProbe("circadian-chart", area: SidebarItem.schedule.rawValue)
 
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
-                    HuemanSectionHeader(title: "Phase schedule & transitions")
+                    HStack {
+                        HuemanSectionHeader(title: "Your hours")
+                        Toggle("Estimate from time zone", isOn: Binding(
+                            get: { model.useSolarSchedule },
+                            set: {
+                                pending = nil
+                                model.useSolarSchedule = $0
+                                model.applySolarScheduleIfNeeded()
+                                model.saveAndApply()
+                            }
+                        ))
+                        .toggleStyle(.switch)
+                        .fixedSize()
+                        .help("Estimate sunrise and sunset without asking for your location")
+                    }
 
                     Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.md) {
                         scheduleRow("Day starts", symbol: "sun.max.fill", key: \.dayStartHour)
                         scheduleRow("Wind-down", symbol: "moon.stars.fill", key: \.nightStartHour)
-                        scheduleRow("Sleep starts", symbol: "bed.double.fill", key: \.sleepStartHour)
+                        if (pending ?? model.scheduleConfig).useSleepPhase {
+                            scheduleRow("Sleep starts", symbol: "bed.double.fill", key: \.sleepStartHour)
+                        }
                         GridRow {
                             Label("Transition", systemImage: "timelapse")
                                 .frame(width: 160, alignment: .leading)
@@ -79,7 +93,7 @@ struct LightAndSchedulePage: View {
                         }
                     }
 
-                    Toggle("Enable sleep phase transition", isOn: scheduleField(\.useSleepPhase))
+                    Toggle("Include sleep", isOn: scheduleField(\.useSleepPhase)).toggleStyle(.switch)
                     if pending != nil || !model.scheduleConfig.hasOrderedPhases {
                         Label("Choose distinct hours in the order Day, Wind-down, Sleep to save.", systemImage: "exclamationmark.triangle")
                     }
@@ -90,7 +104,7 @@ struct LightAndSchedulePage: View {
             HuemanSurface {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack {
-                        HuemanSectionHeader(title: "Custom phase targets")
+                        HuemanSectionHeader(title: "Custom preset", caption: "Temperature and brightness by phase")
                         Spacer()
                         if model.preset != .custom {
                             Button("Activate Custom") { model.selectPreset(.custom) }
@@ -133,15 +147,11 @@ struct LightAndSchedulePage: View {
                 .frame(width: 160, alignment: .leading)
             Slider(value: value, in: 0...23.5, step: 0.5)
             .accessibilityLabel(title)
-            .accessibilityValue(formatHour(value.wrappedValue))
-            Text(formatHour(value.wrappedValue))
+            .accessibilityValue(timeOfDay(value.wrappedValue))
+            Text(timeOfDay(value.wrappedValue))
                 .font(.subheadline.monospacedDigit())
                 .frame(width: 64, alignment: .trailing)
         }
-    }
-
-    private func formatHour(_ hour: Double) -> String {
-        String(format: "%02d:%02d", Int(hour), Int((hour.truncatingRemainder(dividingBy: 1)) * 60))
     }
 
     private func customRow(_ label: String, kelvin: Binding<Int>, brightness: Binding<Int>) -> some View {
@@ -163,50 +173,64 @@ struct CircadianCurveChart: View {
     let activeHour: Double
 
     var body: some View {
-        Canvas { context, size in
-            let stepCount = 96
-            var kelvinPath = Path()
-            var brightnessPath = Path()
-
-            for i in 0...stepCount {
-                let hr = (Double(i) / Double(stepCount)) * 24.0
-                let eval = CircadianScheduler.evaluate(hourOfDay: hr, spec: spec, schedule: schedule)
-                let x = (hr / 24.0) * size.width
-                let kNorm = Double(eval.kelvin) / 10000.0
-                let bNorm = Double(eval.brightnessPercent) / 120.0
-                let yK = size.height - (kNorm * (size.height - 24.0)) - 12.0
-                let yB = size.height - (bNorm * (size.height - 24.0)) - 12.0
-
-                if i == 0 {
-                    kelvinPath.move(to: CGPoint(x: x, y: yK))
-                    brightnessPath.move(to: CGPoint(x: x, y: yB))
-                } else {
-                    kelvinPath.addLine(to: CGPoint(x: x, y: yK))
-                    brightnessPath.addLine(to: CGPoint(x: x, y: yB))
+        VStack(spacing: Space.sm) {
+            Canvas { context, size in
+                let height = size.height - 12
+                let width = size.width
+                for tick in 0...4 {
+                    let x = CGFloat(tick) * width / 4
+                    var grid = Path()
+                    grid.move(to: CGPoint(x: x, y: 0))
+                    grid.addLine(to: CGPoint(x: x, y: size.height))
+                    context.stroke(grid, with: .color(.secondary.opacity(0.2)), style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+                }
+                func sample(_ hour: Double) -> (CGPoint, CGPoint) {
+                    let result = CircadianScheduler.evaluate(hourOfDay: hour, spec: spec, schedule: schedule)
+                    let x = hour * width / 24
+                    return (CGPoint(x: x, y: 6 + height * (1 - Double(result.kelvin) / 10000)),
+                            CGPoint(x: x, y: 6 + height * (1 - Double(result.brightnessPercent) / 120)))
+                }
+                var warmth = Path()
+                var light = Path()
+                let initial = sample(0)
+                warmth.move(to: initial.0)
+                light.move(to: initial.1)
+                for i in 1...288 {
+                    let point = sample(Double(i) / 12)
+                    warmth.addLine(to: point.0)
+                    light.addLine(to: point.1)
+                }
+                let warm = HuemanSemantic.chartKelvin
+                let cool = HuemanSemantic.chartBrightness
+                var fill = warmth
+                fill.addLine(to: CGPoint(x: width, y: size.height))
+                fill.addLine(to: CGPoint(x: 0, y: size.height))
+                fill.closeSubpath()
+                context.fill(fill, with: .linearGradient(Gradient(colors: [warm.opacity(0.24), warm.opacity(0.015)]),
+                                                        startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
+                context.stroke(warmth, with: .color(warm), style: StrokeStyle(lineWidth: 2, lineJoin: .round))
+                context.stroke(light, with: .color(cool), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+                let now = sample(activeHour)
+                var marker = Path()
+                marker.move(to: CGPoint(x: now.0.x, y: 0))
+                marker.addLine(to: CGPoint(x: now.0.x, y: size.height))
+                context.stroke(marker, with: .color(.secondary.opacity(0.55)), lineWidth: 1)
+                for (point, color) in [(now.0, warm), (now.1, cool)] {
+                    let dot = Path(ellipseIn: CGRect(x: point.x - 6, y: point.y - 6, width: 12, height: 12))
+                    context.fill(dot, with: .color(color))
+                    context.stroke(dot, with: .color(HuemanSemantic.panel), lineWidth: 2)
                 }
             }
-
-            context.stroke(kelvinPath, with: .color(HuemanSemantic.chartKelvin), lineWidth: 2)
-            context.stroke(brightnessPath, with: .color(HuemanSemantic.chartBrightness), style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
-
-            let markerX = (activeHour / 24.0) * size.width
-            var marker = Path()
-            marker.move(to: CGPoint(x: markerX, y: 0))
-            marker.addLine(to: CGPoint(x: markerX, y: size.height))
-            context.stroke(marker, with: .color(.primary.opacity(0.45)), lineWidth: 2)
-        }
-        .overlay(alignment: .bottomLeading) {
-            HStack(spacing: Space.md) {
-                Label("Kelvin", systemImage: "circle.fill")
-                    .foregroundStyle(HuemanSemantic.chartKelvin)
-                Label("Brightness", systemImage: "circle.fill")
-                    .foregroundStyle(HuemanSemantic.chartBrightness)
-                Spacer()
-                Text("00:00 → 12:00 → 24:00")
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 0) {
+                ForEach(0...4, id: \.self) { index in
+                    if index > 0 { Spacer() }
+                    Text(String(format: "%02d:00", index * 6))
+                }
             }
-            .font(.caption2)
-            .padding(Space.sm)
+            .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Scheduled temperature and brightness over 24 hours")
+        .accessibilityValue("Current time on curve \(timeOfDay(activeHour))")
     }
 }

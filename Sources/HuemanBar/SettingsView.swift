@@ -11,7 +11,7 @@ struct SettingsView: View {
                 GeneralSettings()
                     .environment(model)
             }
-            Tab("Shortcuts & CLI", systemImage: "command", value: .shortcuts) {
+            Tab("Shortcuts", systemImage: "command", value: .shortcuts) {
                 ShortcutsSettings()
                     .environment(model)
             }
@@ -39,7 +39,7 @@ private struct GeneralSettings: View {
     var body: some View {
         @Bindable var model = model
         Form {
-            Picker("Curve", selection: Binding(
+            Picker("Warmth", selection: Binding(
                 get: { model.tier },
                 set: { model.selectTier($0) }
             )) {
@@ -48,23 +48,23 @@ private struct GeneralSettings: View {
                 }
             }
 
-            Toggle("Launch Hueman at Login", isOn: Binding(
+            Toggle("Launch Hueman at login", isOn: Binding(
                 get: { model.launchAtLoginEnabled },
                 set: { model.setLaunchAtLogin($0) }
             ))
 
-            Toggle("Show kelvin in the menu bar", isOn: $model.showMenuBarText)
+            Toggle("Show temperature and brightness in the menu bar", isOn: $model.showMenuBarText)
                 .onChange(of: model.showMenuBarText) { _, _ in model.saveAndApply() }
 
             Toggle("Include sleep", isOn: $model.useSleepPhase)
                 .disabled(!model.useSleepPhase && !canIncludeSleep)
                 .onChange(of: model.useSleepPhase) { _, _ in model.saveAndApply() }
             if !model.useSleepPhase && !canIncludeSleep {
-                Text("Set Sleep after Wind-down in Light & Schedule to include it.")
+                Text("Set Sleep after Wind-down in Schedule to include it.")
                     .foregroundStyle(.secondary)
             }
 
-            Toggle("20-20-20 look-away reminder", isOn: $model.restTimerEnabled)
+            Toggle("Break reminders", isOn: $model.restTimerEnabled)
                 .onChange(of: model.restTimerEnabled) { _, _ in model.saveAndApply() }
 
             Toggle("Quiet sounds", isOn: $model.soundCuesEnabled)
@@ -87,21 +87,21 @@ private struct GeneralSettings: View {
 private struct ShortcutsSettings: View {
     var body: some View {
         Form {
-            LabeledContent("Pause / Resume Filter") {
+            LabeledContent("Pause or resume") {
                 Text("⌃⌥⌘P").font(.body.monospaced())
             }
-            LabeledContent("Cycle Next Circadian Preset") {
+            LabeledContent("Next preset") {
                 Text("⌃⌥⌘M").font(.body.monospaced())
             }
-            LabeledContent("Color Temperature Warmer / Cooler") {
+            LabeledContent("Warmer / cooler") {
                 Text("⌃⌥⌘← / ⌃⌥⌘→").font(.body.monospaced())
             }
-            LabeledContent("PWM-Free Brightness Up / Down") {
+            LabeledContent("Brighter / dimmer") {
                 Text("⌃⌥⌘↑ / ⌃⌥⌘↓").font(.body.monospaced())
             }
-            LabeledContent("URL Automation") {
-                Text("huemanbar://preset/biohacker").font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+            LabeledContent("URL example") {
+                Text("huemanbar://preset/reading").font(.caption.monospaced())
+                    .foregroundStyle(.secondary).textSelection(.enabled)
             }
         }
         .formStyle(.grouped)

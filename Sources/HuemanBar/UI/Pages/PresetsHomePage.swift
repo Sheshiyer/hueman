@@ -3,119 +3,44 @@ import SwiftUI
 
 struct PresetsHomePage: View {
     @Environment(AppModel.self) private var model
-
-    private let columns = [
-        GridItem(.adaptive(minimum: 240, maximum: 320), spacing: Space.md)
-    ]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         @Bindable var model = model
-        let st = model.effectiveState
-        let rgb = KelvinLUT.rgb(forKelvin: st.kelvin)
-        let recommended = model.recommendedPreset(for: st.phase)
-
-        VStack(alignment: .leading, spacing: Space.lg) {
-            HuemanSurface {
-                VStack(alignment: .leading, spacing: Space.md) {
-                    HStack(alignment: .center, spacing: Space.lg) {
-                        HuemanMonitorPreview(state: st, rgb: rgb)
-                            .frame(width: 240, height: 136)
-
-                        VStack(alignment: .leading, spacing: Space.md) {
-                            Text("Your light, on every display")
-                                .font(HuemanTypography.heroTitle)
-                            HuemanStatusRow(state: st)
-
-                            if !st.isEffectivelyPaused {
-                                HStack(spacing: Space.sm) {
-                                    if st.invertsColors {
-                                        HuemanBadge(title: "Inverted", symbol: "circle.lefthalf.filled")
-                                    }
-                                    if st.usesGrayscale {
-                                        HuemanBadge(title: "E-Ink", symbol: "book.fill")
-                                    }
-                                    if st.usesDarkVignette {
-                                        HuemanBadge(title: "Vignette", symbol: "circle.dashed")
-                                    }
-                                }
-                            }
-
-                            HStack(spacing: Space.md) {
-                                Button {
-                                    model.togglePause()
-                                } label: {
-                                    Label(
-                                        st.isEffectivelyPaused ? "Resume Filter" : "Pause Filter",
-                                        systemImage: st.isEffectivelyPaused ? "play.fill" : "pause.fill"
-                                    )
-                                }
-                                .buttonStyle(.borderedProminent)
-
-                                Menu("Timed Pause") {
-                                    Button("15 minutes") { model.scheduleTimedPause(minutes: 15) }
-                                    Button("1 hour") { model.scheduleTimedPause(minutes: 60) }
-                                    Button("Until tomorrow morning") { model.scheduleTimedPauseUntilTomorrow() }
-                                    if model.timedPauseResumeAt != nil {
-                                        Divider()
-                                        Button("Cancel timed pause") { model.cancelTimedPause() }
-                                    }
-                                }
-                                .menuStyle(.borderlessButton)
-                            }
-
-                            HuemanModePicker(mode: $model.mode) { model.selectMode($0) }
-                        }
-                    }
-                }
+        let state = model.effectiveState
+        VStack(alignment: .leading, spacing: Space.xxl) {
+            VStack(spacing: 0) {
+                LightScene()
+                    .frame(height: 196)
+                    .animation(reduceMotion ? nil : .default, value: state.phase)
+                LightSliders()
+                    .padding(.horizontal, Space.xxl)
+                    .padding(.vertical, Space.xl)
             }
-            .gridProbe("hero-banner", area: SidebarItem.presets.rawValue)
+            .background(HuemanSemantic.panel)
+            .clipShape(RoundedRectangle(cornerRadius: HuemanRadius.scene))
+            .overlay(RoundedRectangle(cornerRadius: HuemanRadius.scene).strokeBorder(HuemanSemantic.cardStroke))
+            .shadow(color: HuemanSemantic.shade, radius: Space.sm, y: Space.xs)
+            .gridProbe("current-light", area: SidebarItem.presets.rawValue)
 
-            HuemanSurface {
-                VStack(alignment: .leading, spacing: Space.sm) {
-                    HuemanSectionHeader(
-                        title: "Recommended now",
-                        symbol: "sparkles",
-                        caption: "Based on your \(st.phase.title.lowercased()) phase"
-                    )
-                    HStack(spacing: Space.md) {
-                        HuemanPresetTile(
-                            preset: recommended,
-                            spec: recommended.specification(for: model.tier),
-                            isSelected: model.preset == recommended
-                        ) {
-                            model.selectPreset(recommended)
-                        }
-                        .frame(maxWidth: 360)
-
-                        VStack(alignment: .leading, spacing: Space.xs) {
-                            Text(recommended.summary)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                            if model.preset != recommended {
-                                Button("Switch to \(recommended.title)") {
-                                    model.selectPreset(recommended)
-                                }
-                                .buttonStyle(.bordered)
-                            }
-                        }
+            VStack(alignment: .leading, spacing: Space.lg) {
+                HStack(spacing: Space.md) {
+                    Text("Presets").font(HuemanTypography.heroTitle)
+                    Spacer()
+                    Text("Warmth").font(.callout).foregroundStyle(.secondary)
+                    Picker("Warmth", selection: Binding(get: { model.tier }, set: { model.selectTier($0) })) {
+                        ForEach(ProtectionTier.allCases) { tier in Text(tier.title).tag(tier) }
                     }
+                    .labelsHidden().pickerStyle(.segmented)
+                    .frame(width: 152)
+                    .help("Max adds deeper warmth. Gentle keeps the change smaller.")
                 }
-            }
-            .gridProbe("recommended-preset", area: SidebarItem.presets.rawValue)
 
-            VStack(alignment: .leading, spacing: Space.md) {
-                HuemanSectionHeader(
-                    title: "Preset gallery",
-                    caption: "\(model.tier.title) profile · tap to activate"
-                )
-
-                LazyVGrid(columns: columns, spacing: Space.md) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 224), spacing: Space.md)], spacing: Space.md) {
                     ForEach(FilterPresetType.allCases) { preset in
-                        HuemanPresetTile(
-                            preset: preset,
-                            spec: preset == .custom ? model.activeSpecification : preset.specification(for: model.tier),
-                            isSelected: model.preset == preset
-                        ) {
+                        PresetChoice(preset: preset, spec: model.specification(for: preset, tier: model.tier),
+                                     selected: model.preset == preset, phase: state.phase,
+                                     recommended: model.recommendedPreset(for: state.phase) == preset) {
                             model.selectPreset(preset)
                         }
                     }
@@ -123,84 +48,135 @@ struct PresetsHomePage: View {
             }
             .gridProbe("presets-grid", area: SidebarItem.presets.rawValue)
 
-            DisclosureGroup("Adjust temperature & brightness", isExpanded: $model.presetsAdjustExpanded) {
-                PresetsAdjustSliders()
-                    .padding(.top, Space.sm)
+            DisclosureGroup("Check the effect on your display", isExpanded: $model.presetsVerifyExpanded) {
+                PresetsVerifyStrip().padding(.top, Space.sm)
             }
-            .font(HuemanTypography.sectionTitle)
-            .gridProbe("quick-sliders", area: SidebarItem.presets.rawValue)
-
-            DisclosureGroup("Verify on your display", isExpanded: $model.presetsVerifyExpanded) {
-                PresetsVerifyStrip()
-                    .padding(.top, Space.sm)
-            }
-            .font(HuemanTypography.sectionTitle)
+            .font(.headline)
             .gridProbe("verify-strip", area: SidebarItem.presets.rawValue)
         }
     }
 }
 
-private struct PresetsAdjustSliders: View {
+private struct LightScene: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HuemanSurface {
-            VStack(alignment: .leading, spacing: Space.md) {
-                if model.mode == .automatic {
-                    Text("Adjusting a slider switches to Manual mode")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+        let state = model.effectiveState
+        ZStack(alignment: .leading) {
+            DayLandscape(phase: state.phase)
+                .saturation(state.isEffectivelyPaused ? 0.1 : 1)
+            VStack(alignment: .leading, spacing: Space.sm) {
+                HStack(spacing: Space.sm) {
+                    Image(systemName: state.isEffectivelyPaused ? "pause.fill" : state.phase.symbolName)
+                    Text((model.mode == .manual ? "Manual" : state.preset.title).uppercased())
+                        .tracking(1.4)
+                    if model.isPreviewingHour {
+                        Text("PREVIEW").tracking(1.4)
+                    }
                 }
-
-                HStack(spacing: Space.xl) {
-                    VStack(alignment: .leading, spacing: Space.xs) {
-                        HStack {
-                            Text("Color Temperature")
-                                .font(.subheadline.weight(.medium))
-                            Spacer()
-                            Text("\(model.effectiveState.kelvin) K")
-                                .font(HuemanTypography.metricCaption)
-                                .foregroundStyle(HuemanSemantic.kelvinMetric)
-                        }
-                        Slider(
-                            value: Binding(
-                                get: { Double(model.effectiveState.kelvin) },
-                                set: { newVal in
-                                    model.manualKelvin = Int(newVal.rounded() / 50.0) * 50
-                                    if model.mode != .manual { model.mode = .manual }
-                                    model.saveAndApply()
-                                }
-                            ),
-                            in: 0...10000,
-                            step: 100
-                        )
+                .font(HuemanTypography.eyebrow)
+                .foregroundStyle(.primary.opacity(0.88))
+                Text(model.phaseHeading)
+                    .font(HuemanTypography.phaseTitle)
+                if !state.isEffectivelyPaused {
+                    HStack(spacing: Space.md) {
+                        Label("\(state.kelvin) K", systemImage: "thermometer.medium")
+                        Label("\(state.brightnessPercent)%", systemImage: "sun.max")
                     }
-
-                    VStack(alignment: .leading, spacing: Space.xs) {
-                        HStack {
-                            Text("PWM-Free Brightness")
-                                .font(.subheadline.weight(.medium))
-                            Spacer()
-                            Text("\(model.effectiveState.brightnessPercent)%")
-                                .font(HuemanTypography.metricCaption)
-                                .foregroundStyle(HuemanSemantic.kelvinMetric)
-                        }
-                        Slider(
-                            value: Binding(
-                                get: { Double(model.effectiveState.brightnessPercent) },
-                                set: { newVal in
-                                    model.manualBrightness = Int(newVal.rounded())
-                                    if model.mode != .manual { model.mode = .manual }
-                                    model.saveAndApply()
-                                }
-                            ),
-                            in: 10...120,
-                            step: 5
-                        )
+                    .font(.body.weight(.medium).monospacedDigit())
+                }
+                Spacer(minLength: 0)
+                Button { model.sidebar = .schedule } label: {
+                    HStack(spacing: Space.sm) {
+                        Text(model.scheduleHint)
+                        Image(systemName: "chevron.right").font(.caption.bold())
                     }
+                    .font(.callout.weight(.medium))
+                    .foregroundStyle(.primary.opacity(0.90))
+                }
+                .buttonStyle(.plain)
+                .help("Open Schedule")
+            }
+            .padding(.horizontal, Space.section)
+            .padding(.vertical, Space.xxl)
+            .environment(\.colorScheme, .dark)
+        }
+    }
+}
+
+private struct PresetChoice: View {
+    let preset: FilterPresetType
+    let spec: PresetSpecification
+    let selected: Bool
+    let phase: CircadianPhase
+    let recommended: Bool
+    let action: () -> Void
+    @State private var hovering = false
+
+    private var detail: String {
+        switch preset {
+        case .health: "Everyday warmth"
+        case .sleep: "Red light only"
+        case .reading: "Soft paper tone"
+        case .programming: "Inverted colors"
+        case .biohacker: "Inverted red"
+        case .sunglasses: "Neutral dimming"
+        case .dark: "Soft vignette"
+        case .movie: "Brighter shadows"
+        case .overlay: "Amber tint"
+        case .gaming: "Warm contrast"
+        case .custom: "Your own curve"
+        }
+    }
+
+    var body: some View {
+        let target = spec.target(for: phase)
+        Button(action: action) {
+            HStack(spacing: Space.md) {
+                Image(systemName: preset.symbolName)
+                    .font(.system(size: 19, weight: .medium))
+                    .foregroundStyle(selected ? Palette.accentText : Color.primary.opacity(0.8))
+                    .frame(width: 40, height: 40)
+                    .background(selected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
+                                in: RoundedRectangle(cornerRadius: HuemanRadius.md))
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(preset.title).font(HuemanTypography.presetName)
+                    Text(detail).font(.callout).foregroundStyle(.secondary)
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.9)
+                Spacer(minLength: 0)
+                if selected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title3).foregroundStyle(Palette.accentText)
+                } else if recommended {
+                    Image(systemName: "sparkles").foregroundStyle(Palette.accentText)
+                        .accessibilityLabel("Recommended now")
                 }
             }
+            .padding(.horizontal, Space.lg)
+            .frame(height: 76)
+            .background(HuemanSemantic.panel)
+            .overlay {
+                if selected || hovering {
+                    RoundedRectangle(cornerRadius: HuemanRadius.md)
+                        .fill(Palette.accent.opacity(selected ? 0.075 : 0.04))
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: HuemanRadius.md))
+            .overlay {
+                RoundedRectangle(cornerRadius: HuemanRadius.md)
+                    .strokeBorder(selected ? Palette.accent : (hovering ? Palette.accent.opacity(0.5) : HuemanSemantic.cardStroke),
+                                  lineWidth: selected ? 2 : 1)
+            }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .help("\(preset.summary)\n\(phase.title) · \(target.kelvin) K · \(target.brightnessPercent)%")
+        .accessibilityLabel("\(preset.title), \(detail)")
+        .accessibilityValue("\(target.kelvin) kelvin, \(target.brightnessPercent) percent")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -242,6 +218,6 @@ private struct PresetsVerifyStrip: View {
             }
         }
         .padding(Space.md)
-        .background(.thickMaterial, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
+        .background(HuemanSemantic.panel, in: RoundedRectangle(cornerRadius: HuemanRadius.md, style: .continuous))
     }
 }

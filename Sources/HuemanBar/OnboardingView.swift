@@ -7,7 +7,7 @@ struct OnboardingSheetView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var preview = CircadianPhase.night
 
-    static let steps = ["Your hours", "Your light", "Review"]
+    static let steps = ["Your daily rhythm", "Choose your light", "Review your choices"]
 
     private var finishLabel: String {
         model.hasCompletedOnboarding ? "Save Changes" : "Start Automatic"
@@ -19,24 +19,30 @@ struct OnboardingSheetView: View {
         let draft = model.welcome
         let spec = model.specification(for: draft.preset, tier: draft.tier)
         VStack(alignment: .leading, spacing: Space.lg) {
-            HStack(spacing: Space.md) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable().frame(width: 48, height: 48)
+            ZStack(alignment: .leading) {
+                DayLandscape(phase: preview)
+                VStack(alignment: .leading, spacing: Space.sm) {
+                    Text("HUEMAN    /    \(step + 1) OF \(Self.steps.count)")
+                        .font(HuemanTypography.eyebrow).tracking(1.2)
+                    Text(Self.steps[step])
+                        .font(HuemanTypography.heroTitle)
+                    HStack(spacing: Space.xs) {
+                        ForEach(Self.steps.indices, id: \.self) { i in
+                            Capsule().fill(.primary.opacity(i <= step ? 1 : 0.32))
+                                .frame(width: 32, height: 4)
+                        }
+                    }
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Space.xs) {
-                    Text("Hueman").font(HuemanTypography.heroTitle)
-                    Text("Screens run long. Eyes shouldn’t have to.").foregroundStyle(.secondary)
                 }
-                Spacer()
-                Text("\(Self.steps[step])  ·  \(step + 1) of \(Self.steps.count)")
-                    .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                .padding(Space.xl)
+                .environment(\.colorScheme, .dark)
             }
+            .frame(height: 120)
+            .clipShape(RoundedRectangle(cornerRadius: HuemanRadius.lg))
             .gridProbe("welcome-header", area: "onboarding")
 
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.lg) {
-                    Text(["The desk stays on. The light should change.", "How warm should your evening get?", "Your day with Hueman"][step])
-                        .font(.title3.bold())
                     DayArcPreview(schedule: draft.hours, spec: spec, phase: $preview)
                     switch step {
                     case 0:
@@ -65,24 +71,25 @@ struct OnboardingSheetView: View {
                         Label("Select a phase to preview it here. Your display stays as it is until you save.", systemImage: "display")
                             .font(.callout)
                     default:
-                        Text("\(draft.preset.title) · \(draft.tier.title) · \(model.hasCompletedOnboarding ? model.mode.title : "Automatic")")
+                        Text("\(draft.preset.title)  ·  \(draft.tier.title)  ·  \(model.hasCompletedOnboarding ? model.mode.title : "Automatic")")
                             .font(.headline)
-                        Toggle("Launch Hueman at login", isOn: $model.welcome.launchAtLogin)
-                        Toggle("Show warmth and brightness in the menu bar", isOn: $model.welcome.menuText)
-                        Toggle("Remind me to look away for \(model.restBreakSeconds) seconds every \(model.restWorkMinutes) minutes", isOn: $model.welcome.reminders)
-                        Toggle("Play quiet sound cues", isOn: $model.welcome.sounds)
-                        Label("Pause or resume with ⌃⌥⌘P. Replay this welcome in Settings.", systemImage: "command")
+                        option("Launch Hueman at login", $model.welcome.launchAtLogin)
+                        option("Show temperature and brightness in the menu bar", $model.welcome.menuText)
+                        option("Remind me to look away for \(model.restBreakSeconds) seconds every \(model.restWorkMinutes) minutes", $model.welcome.reminders)
+                        option("Play quiet sound cues", $model.welcome.sounds)
+                        Label("Use ⌃⌥⌘P to pause. Revisit these choices in Settings.", systemImage: "command")
                             .font(.callout).foregroundStyle(.secondary)
                     }
                     if let error = model.welcomeError {
                         Label(error, systemImage: "exclamationmark.triangle")
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 340, alignment: .topLeading)
+                .toggleStyle(.switch)
+                .frame(maxWidth: .infinity, minHeight: 284, alignment: .topLeading)
                 .padding(.horizontal, Space.xs)
                 .id(step)
             }
-            .fitsContent(max: 420)
+            .fitsContent(max: 348)
             .gridProbe("welcome-step", area: "onboarding")
 
             HStack {
@@ -106,15 +113,24 @@ struct OnboardingSheetView: View {
                 .keyboardShortcut(.defaultAction)
                 .disabled(!draft.hours.hasOrderedPhases)
             }
+            .controlSize(.large)
             .gridProbe("welcome-actions", area: "onboarding")
         }
         .animation(reduceMotion ? nil : .default, value: preview)
         .padding(Space.margin)
-        .frame(width: 640)
+        .frame(width: 648)
         .tint(Palette.accent)
         .gridArea("onboarding")
         .interactiveDismissDisabled()
         .noInitialFocus()
+    }
+
+    private func option(_ label: String, _ enabled: Binding<Bool>) -> some View {
+        HStack {
+            Text(label).accessibilityHidden(true)
+            Spacer()
+            Toggle(label, isOn: enabled).labelsHidden()
+        }
     }
 }
 
@@ -144,7 +160,7 @@ private struct WelcomeHours: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            Text("Set when each change starts. Hueman eases into the new light over \(Int(draft.hours.transitionDurationMinutes)) minutes.")
+            Text("Set your hours. Each transition takes \(Int(draft.hours.transitionDurationMinutes)) minutes.")
                 .foregroundStyle(.secondary)
             Grid(alignment: .leading, horizontalSpacing: Space.lg, verticalSpacing: Space.md) {
                 row(.day, value: $draft.hours.dayStartHour)
@@ -176,17 +192,12 @@ private struct WelcomeHours: View {
                 set: { draft.solar = false; value.wrappedValue = $0 }
             ), in: 0...23.5, step: 0.5)
             .accessibilityLabel(phase.title)
-            .accessibilityValue(hourLabel(value.wrappedValue))
-            Text(hourLabel(value.wrappedValue)).monospacedDigit()
+            .accessibilityValue(timeOfDay(value.wrappedValue))
+            Text(timeOfDay(value.wrappedValue)).monospacedDigit()
         }
     }
 }
 
-private func hourLabel(_ hour: Double) -> String {
-    String(format: "%02d:%02d", Int(hour), Int(hour * 60) % 60)
-}
-
-/// One continuous path keeps the highlighted segment and dots on the same arc.
 private struct DayArcPreview: View {
     let schedule: CircadianScheduleConfig
     let spec: PresetSpecification
@@ -197,28 +208,6 @@ private struct DayArcPreview: View {
         let selected = phases.firstIndex(of: phase) ?? 1
         let hours = [schedule.dayStartHour, schedule.nightStartHour, schedule.sleepStartHour]
         VStack(spacing: Space.sm) {
-            Canvas { context, size in
-                let w = size.width
-                let h = size.height
-                let count = CGFloat(phases.count)
-                var arc = Path()
-                arc.move(to: CGPoint(x: 0, y: h - 4))
-                arc.addQuadCurve(to: CGPoint(x: w, y: h - 4), control: CGPoint(x: w / 2, y: 20 - h))
-                let stroke = StrokeStyle(lineWidth: 4, lineCap: .round)
-                context.stroke(arc, with: .color(.secondary.opacity(0.35)), style: stroke)
-                let start = CGFloat(selected) / count
-                let segment = arc.trimmedPath(from: start, to: start + 1 / count)
-                context.stroke(segment, with: .color(Palette.accent), style: stroke)
-                for index in phases.indices {
-                    let t = (CGFloat(index) + 0.5) / count
-                    let y = h - 4 + 2 * t * (1 - t) * (24 - 2 * h)
-                    let radius: CGFloat = selected == index ? 6 : 4
-                    let dot = CGRect(x: w * t - radius, y: y - radius, width: 2 * radius, height: 2 * radius)
-                    context.fill(Path(ellipseIn: dot), with: .color(selected == index ? Palette.accent : .secondary))
-                }
-            }
-            .frame(height: 48)
-            .accessibilityHidden(true)
             HStack(spacing: Space.sm) {
                 ForEach(Array(phases.enumerated()), id: \.element) { index, item in
                     let target = spec.target(for: item)
@@ -226,15 +215,22 @@ private struct DayArcPreview: View {
                         phase = item
                     } label: {
                         VStack(spacing: Space.xs) {
-                            Label("\(item.title) · \(hourLabel(hours[index]))", systemImage: item.symbolName)
+                            Label("\(item.title) · \(timeOfDay(hours[index]))", systemImage: item.symbolName)
                                 .font(.headline)
                             Text("\(target.kelvin) K · \(target.brightnessPercent)%")
                                 .monospacedDigit().foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, Space.sm)
+                        .padding(.vertical, Space.md)
                         .background(index == selected ? HuemanSemantic.selectionFill : HuemanSemantic.selectionMutedFill,
-                                    in: RoundedRectangle(cornerRadius: HuemanRadius.sm))
+                                    in: RoundedRectangle(cornerRadius: HuemanRadius.md))
+                        .overlay {
+                            if index == selected {
+                                RoundedRectangle(cornerRadius: HuemanRadius.md)
+                                    .strokeBorder(Palette.accent, lineWidth: 1)
+                            }
+                        }
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(index == selected ? .isSelected : [])
