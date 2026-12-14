@@ -26,20 +26,20 @@ Choose your hours once. Hueman warms and dims your displays as the day winds dow
 
 ## Download Hueman 2.1.0
 
-**Mac stable release** · Apple silicon · macOS 26 or later
-
-[**Download the Mac disk image**](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg). Open it, drag **HuemanBar** to Applications and launch it. Thoughtseed signed the app and disk image with Developer ID. Apple notarized both.
+**Stable on macOS, Windows x64 and Linux X11.** Choose your platform below. The Windows and Linux archives include their runtime.
 
 [**Release notes**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) · [What changed](CHANGELOG.md) · [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS)
 
 | System | Download | Launch |
 |---|---|---|
-| macOS 26+ · Apple silicon | [DMG](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg) · [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.zip) | Open `HuemanBar.app` |
-| Windows · x64 · preview | [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-windows-x64.zip) | Extract the folder and open `Hueman.cmd` |
-| Linux X11 · x64 · preview | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-x64.tar.gz) | Extract the folder and run `./Hueman` |
-| Linux X11 · ARM64 · preview | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-arm64.tar.gz) | Extract the folder and run `./Hueman` |
+| macOS 26+ · Apple silicon | [DMG](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg) · [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.zip) | Drag HuemanBar to Applications and open it |
+| Windows · x64 | [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-windows-x64.zip) | Extract the folder and open `Hueman.cmd` |
+| Linux X11 · x64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-x64.tar.gz) | Extract the folder and run `./Hueman` |
+| Linux X11 · ARM64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-arm64.tar.gz) | Extract the folder and run `./Hueman` |
 
-> **Windows and Linux previews** passed [virtual display tests](https://github.com/Sheshiyer/hueman/actions/runs/49206460665). Color changes and restoration still need testing on physical monitors. Windows is unsigned. Linux requires X11 with RandR. Wayland and XWayland are unsupported.
+The Mac app and disk image are Developer ID signed and Apple notarized. The Windows package is unsigned. Linux requires X11 with RandR. Wayland and XWayland are unsupported.
+
+> **Display testing** · [All three Windows and Linux downloads](https://github.com/Sheshiyer/hueman/actions/runs/49224846078) restored their original colors exactly after pause and quit on virtual displays. Physical monitors remain unverified on Windows and Linux.
 
 If you downloaded the December 13 preview, download 2.1.0 again to get the redesign. The [original build and checksums](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) remain available.
 
@@ -79,7 +79,7 @@ Mac adds independent monitor settings, Dark and Custom presets, time zone estima
 
 ### On Windows and Linux X11
 
-Select a phase in Welcome to compare the time, color and brightness. The desktop previews below use a simulated display.
+Select a phase in Welcome to compare the time, color and brightness. The screenshots below use a simulated display.
 
 <p align="center">
   <img src="docs/screenshots/desktop-welcome.png" width="48%" alt="Welcome with a preview of wind-down hours">
@@ -130,6 +130,8 @@ tools/package.sh
 python3 tools/check-packages.py
 (cd dist && shasum -a 256 -c SHA256SUMS)
 ```
+
+After uploading a release, pin its verified `SHA256SUMS` digest in [Test desktop downloads](.github/workflows/desktop-downloads.yml) and run the workflow manually. It checks the public archives with the bundled runtimes on Windows x64 and Linux x64 and ARM64. The color tests run only on disposable GitHub-hosted desktops.
 
 ### Developer ID distribution on Mac
 

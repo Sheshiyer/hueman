@@ -1,15 +1,15 @@
 {
   "schema": "temperance.handoff.v2",
   "status": "complete",
-  "updated": "2026-12-14T11:30:51+05:30",
-  "written_at": "2026-12-14T11:30:51+05:30",
+  "updated": "2026-12-14T11:42:17+05:30",
+  "written_at": "2026-12-14T11:42:17+05:30",
   "isa": "ISA.md",
   "isc_open": [],
   "isc_done_count": 5,
   "wave": "hueman-2-1-stable",
   "tier": "E4",
   "session_budget": null,
-  "next_action": "Test the Windows and Linux previews on physical displays before considering stable releases for those platforms.",
+  "next_action": "Follow up on physical Windows and Linux X11 displays, including multiple monitors.",
   "next_command": null,
   "workflow_context": {
     "workflow": "gsd-goal",
@@ -17,8 +17,8 @@
     "surface": "macOS, Windows x64 and Linux X11",
     "work": "hueman-2-1-stable",
     "revision": "2.1.0",
-    "request": "Redesign Hueman, notarize the Mac app and promote 2.1.0 on GitHub. Preserve LumenBar.",
-    "scope": "Mac stable release with Windows and Linux previews, a download guide and SHA256SUMS.",
+    "request": "Test the Windows and Linux downloads and promote passing builds to stable alongside the notarized Mac app. Preserve LumenBar.",
+    "scope": "Stable on macOS, Windows x64 and Linux X11 x64 and ARM64. Keep the tested files and checksums.",
     "references": {
       "isa": {"locator": "ISA.md", "basis": "observed"},
       "governor": {"locator": ".planning/GOVERNOR-CHECKLIST.md", "basis": "observed"},
@@ -36,8 +36,8 @@
       "revision": "2.1.0",
       "stage": "complete",
       "status": "complete",
-      "result": "Hueman 2.1.0 is Latest on GitHub. The Mac app and DMG are signed and notarized. The original preview is preserved as v2.1.0-rc.1.",
-      "check": "All six release files match the verified manifest. The downloaded Mac app and disk image passed Gatekeeper. 52 signed app checks, 11 Swift tests and 26 layouts passed.",
+      "result": "Hueman 2.1.0 is Latest for macOS, Windows x64 and Linux X11 x64 and ARM64. The original preview remains at v2.1.0-rc.1.",
+      "check": "Run 49224846078 verified all three public desktop archives, both curves and exact restoration on virtual displays. Physical monitors unverified. Mac notarization and Gatekeeper passed.",
       "evidence": ["isa", "stories", "snaps", "release", "desktop", "governor"],
       "next": "Check color changes and restoration on physical Windows and Linux X11 displays."
     }

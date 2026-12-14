@@ -7,7 +7,9 @@
 - [x] Compare the desktop schedule against Swift. Test restoration on pause, quit and partial failure.
 - [x] Validate five archives and generate `dist/SHA256SUMS`.
 - [x] Sign the Mac app and DMG with Developer ID, notarize both and verify the published downloads.
-- [ ] Verify color changes and restoration on physical monitors before promoting Windows and Linux beyond preview.
+- [x] Test the published Windows x64 and Linux X11 x64 and ARM64 packages on native runners. Verify the original colors return after pause and quit.
+- [x] Promote passing packages without changing them. Disclose that tests used virtual displays.
+- [ ] Follow up on physical monitors, including multiple displays and mixed calibration.
 
 ## Previous milestone · 5 December 2026
 

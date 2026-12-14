@@ -1,8 +1,8 @@
 # Roadmap
 
-## Hueman 2.1.0 · Stable for Mac
+## Hueman 2.1.0 · Stable on macOS, Windows and Linux X11
 
-The [2.1.0 release](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) ships the redesigned Mac app and three portable desktop previews. Both Mac packages passed Gatekeeper. Physical monitor checks remain for Windows and Linux X11.
+The [2.1.0 release](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) ships the Mac app and three portable desktop builds. Both Mac packages passed Gatekeeper. All portable downloads passed native tests on virtual displays. Physical monitor testing remains open.
 
 ## Previous milestone · BAMA rework
 

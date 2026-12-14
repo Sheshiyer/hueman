@@ -38,12 +38,12 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | Stream | Done | Remaining |
 |---|---|---|
 | **S1 Identity** | SVG mark, identity HTML, r1–r3 boards; [x] hand composites OG/PH | [ ] Owner final paper vs ink |
-| **S2 App** | Three-step welcome, Mac self-test 46 checks, 24 layouts, Windows and Linux previews | [ ] Verify physical monitors |
+| **S2 App** | Three-step welcome, 52 Mac checks, 26 layouts and three portable builds | [x] Native runner checks passed. Physical monitors unverified. |
 | **S3 Film** | **M2 + M1 closed** | [ ] M3 phase-strip loop (candidate); [ ] M4 PH product loop |
 | **S4 Site** | OG/poster concepts | [ ] Real landing / Astro; hero from lock |
 | **S5 Channels** | Email/social/ads/PH **copy drafts** | [ ] Replace `{{DOWNLOAD_URL}}` etc.; [ ] Publish only after binary + anchor |
 | **S6 Fan** | Reply templates in social doc | [ ] Live `fan-intake` after public comments |
-| **S7 Release** | [2.1.0 for Mac](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0), checksums and `CHANGELOG.md` | [x] Developer ID and notarization verified. Windows and Linux remain previews. |
+| **S7 Release** | [2.1.0 for macOS, Windows and Linux X11](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0), checksums and `CHANGELOG.md` | [x] Mac notarization and all three desktop downloads verified. |
 
 ### S3 film detail
 
@@ -88,7 +88,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | 2 Onboarding + cycle | [x] verified selftest; GH #2 closed |
 | 3 Theme + snaps | [x] full snap + grid-lint + layout PASS (2026-12-05) |
 | 4 Site + films | [~] films M1+M2 closed; site optional |
-| 5 Release | [x] Mac 2.1.0 stable on GitHub, with Windows and Linux previews |
+| 5 Release | [x] 2.1.0 stable on GitHub for all three platforms |
 
 ---
 
@@ -96,8 +96,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 
 1. Final anchor (paper vs ink vs composite) — provisional OK for this goal  
 2. URL tokens for channels  
-3. Confirm physical display behavior on Windows and Linux X11.
-4. Authorize any marketing channel publication.
+3. Authorize any marketing channel publication.
 
 ---
 

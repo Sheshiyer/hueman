@@ -30,7 +30,7 @@
     "HuemanBar-2.1.0.dmg"
   ],
   "desktop": {
-    "distribution": "portable-preview",
+    "distribution": "portable-stable",
     "packageCommands": [
       "python3 tools/package-desktop.py windows-x64",
       "python3 tools/package-desktop.py linux-x64",

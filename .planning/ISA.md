@@ -1,6 +1,10 @@
 # Ideal State · Hueman Bar
 
-## Hueman 2.1.0 stable Mac release · 14 December 2026
+## Hueman 2.1.0 stable desktop downloads · 14 December 2026
+
+Verify each published archive against the pinned checksums. Test the bundled launcher, manual controls, presets and color restoration on native Windows x64 and Linux x64 and ARM64 runners. Promote each passing build using the existing assets and tag. Disclose virtual display coverage and leave physical testing as follow-up.
+
+## Earlier Hueman 2.1.0 stable Mac release · 14 December 2026
 
 1. Give the Mac window, menu bar and welcome flow consistent controls and phase artwork. Share the artwork and draft previews with Windows and Linux X11. Preserve settings and LumenBar.
 2. Verify the Mac UI in both appearances, exercise pause and break behavior, and rebuild the portable previews with pinned dependencies.
