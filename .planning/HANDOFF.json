@@ -1,24 +1,24 @@
 {
   "schema": "temperance.handoff.v2",
-  "status": "closed",
-  "updated": "2026-12-13T21:55:00+05:30",
-  "written_at": "2026-12-13T21:55:00+05:30",
+  "status": "blocked",
+  "updated": "2026-12-14T09:05:00+05:30",
+  "written_at": "2026-12-14T09:05:00+05:30",
   "isa": "ISA.md",
-  "isc_open": [],
-  "isc_done_count": 4,
-  "wave": "hueman-2-1",
+  "isc_open": ["Developer ID signing and notarization", "Verify and promote the redesigned release"],
+  "isc_done_count": 3,
+  "wave": "hueman-2-1-stable",
   "tier": "E4",
   "session_budget": null,
-  "next_action": "Before stable release, verify physical displays on Windows and Linux and complete Mac signing and notarization.",
-  "next_command": "python3 tools/check-packages.py",
+  "next_action": "Use an Xcode team member authorized for cloud-managed Developer ID signing. Submit and export from the same clean checkout.",
+  "next_command": "python3 tools/package-xcode.py submit",
   "workflow_context": {
     "workflow": "gsd-goal",
     "project": "hueman-bar",
     "surface": "macOS, Windows x64 and Linux X11",
-    "work": "hueman-2-1",
+    "work": "hueman-2-1-stable",
     "revision": "2.1.0",
-    "request": "Review the current work and upgrade Hueman with desktop previews and a new welcome. Preserve LumenBar.",
-    "scope": "GitHub prerelease v2.1.0 with a download README, platform archives and SHA256SUMS.",
+    "request": "Redesign Hueman, notarize the Mac app and promote 2.1.0 on GitHub. Preserve LumenBar.",
+    "scope": "Mac stable release with Windows and Linux previews, a download guide and SHA256SUMS.",
     "references": {
       "isa": {"locator": "ISA.md", "basis": "observed"},
       "governor": {"locator": ".planning/GOVERNOR-CHECKLIST.md", "basis": "observed"},
@@ -32,14 +32,14 @@
     "handoff": {
       "project": "hueman-bar",
       "surface": "macOS, Windows x64 and Linux X11",
-      "work": "hueman-2-1",
+      "work": "hueman-2-1-stable",
       "revision": "2.1.0",
       "stage": "verify",
-      "status": "complete",
-      "result": "GitHub prerelease v2.1.0. Three-step welcome with previews and validated hours. Windows package tested under Wine with a simulated display. Linux tested on Xvfb.",
-      "check": "11 Swift tests per host, 46 Mac checks, 24 layouts, 16 desktop tests across hosts and 1,728 parity samples.",
+      "status": "blocked",
+      "result": "UI and onboarding refreshed. Original binaries archived at v2.1.0-rc.1. Stable promotion awaits Apple signing and notarization.",
+      "check": "11 Swift tests on Mac, 52 Mac app checks, 26 layout checks, 16 desktop tests on Mac with one X11 skip and 1,728 parity samples.",
       "evidence": ["isa", "stories", "snaps", "release", "desktop", "governor"],
-      "next": null
+      "next": "Check Apple access and verify the exported app before publishing."
     }
   }
 }

@@ -2,7 +2,7 @@
   "probes" : [
     {
       "area" : "presets",
-      "height" : 1327.079833984375,
+      "height" : 771,
       "inset" : 20,
       "kind" : "area",
       "name" : "presets",
@@ -12,7 +12,7 @@
     },
     {
       "area" : "schedule",
-      "height" : 674.61474609375,
+      "height" : 700.15966796875,
       "inset" : 20,
       "kind" : "area",
       "name" : "schedule",
@@ -23,7 +23,7 @@
     {
       "area" : "schedule",
       "edge" : "lead",
-      "height" : 280.375244140625,
+      "height" : 274,
       "inset" : 0,
       "kind" : "probe",
       "name" : "circadian-chart",
@@ -34,24 +34,24 @@
     {
       "area" : "schedule",
       "edge" : "lead",
-      "height" : 190.239501953125,
+      "height" : 214.15966796875,
       "inset" : 0,
       "kind" : "probe",
       "name" : "schedule-sliders",
       "width" : 796,
       "x" : 264,
-      "y" : 368.375244140625
+      "y" : 362
     },
     {
       "area" : "schedule",
       "edge" : "lead",
-      "height" : 132,
+      "height" : 140,
       "inset" : 0,
       "kind" : "probe",
       "name" : "custom-phase-sliders",
       "width" : 796,
       "x" : 264,
-      "y" : 574.61474609375
+      "y" : 592.15966796875
     }
   ],
   "window" : {

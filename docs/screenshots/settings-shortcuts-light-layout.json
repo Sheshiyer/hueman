@@ -2,97 +2,75 @@
   "probes" : [
     {
       "area" : "diagnostics",
-      "height" : 687.84033203125,
+      "height" : 700,
       "inset" : 20,
       "kind" : "area",
       "name" : "diagnostics",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },
     {
       "area" : "displays",
-      "height" : 589,
+      "height" : 747.13671875,
       "inset" : 20,
       "kind" : "area",
       "name" : "displays",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },
     {
       "area" : "effects",
-      "height" : 410.84033203125,
+      "height" : 616,
       "inset" : 20,
       "kind" : "area",
       "name" : "effects",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },
     {
       "area" : "eyerest",
-      "height" : 578.420166015625,
+      "height" : 690,
       "inset" : 20,
       "kind" : "area",
       "name" : "eyerest",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },
     {
       "area" : "presets",
-      "height" : 1326.5,
+      "height" : 771,
       "inset" : 20,
       "kind" : "area",
       "name" : "presets",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },
     {
       "area" : "presets",
       "edge" : "lead",
-      "height" : 172.5,
+      "height" : 277,
       "inset" : 0,
       "kind" : "probe",
-      "name" : "hero-banner",
-      "width" : 856,
+      "name" : "current-light",
+      "width" : 796,
       "x" : 264,
       "y" : 72
     },
     {
       "area" : "presets",
       "edge" : "lead",
-      "height" : 203,
-      "inset" : 0,
-      "kind" : "probe",
-      "name" : "recommended-preset",
-      "width" : 856,
-      "x" : 264,
-      "y" : 260.5
-    },
-    {
-      "area" : "presets",
-      "edge" : "lead",
-      "height" : 700,
+      "height" : 382,
       "inset" : 0,
       "kind" : "probe",
       "name" : "presets-grid",
-      "width" : 856,
+      "width" : 796,
       "x" : 264,
-      "y" : 479.5
-    },
-    {
-      "area" : "presets",
-      "edge" : "lead",
-      "height" : 123,
-      "inset" : 0,
-      "kind" : "probe",
-      "name" : "quick-sliders",
-      "width" : 856,
-      "x" : 264,
-      "y" : 1195.5
+      "y" : 373
     },
     {
       "area" : "presets",
@@ -101,17 +79,17 @@
       "inset" : 0,
       "kind" : "probe",
       "name" : "verify-strip",
-      "width" : 856,
+      "width" : 796,
       "x" : 264,
-      "y" : 1334.5
+      "y" : 779
     },
     {
       "area" : "schedule",
-      "height" : 673.29541015625,
+      "height" : 700.15966796875,
       "inset" : 20,
       "kind" : "area",
       "name" : "schedule",
-      "width" : 896,
+      "width" : 836,
       "x" : 244,
       "y" : 52
     },

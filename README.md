@@ -15,9 +15,18 @@
   </p>
 </div>
 
-**The desk stays on. The light should change.** Set your hours and let Hueman gradually adjust screen warmth and brightness. Switch to manual controls, pause for a meeting or set a reminder to look away. Filtering works offline, without an account or location access.
+Choose your hours once. Hueman warms and dims your displays as the day winds down. Move either slider for manual control, pause until tomorrow, or take a timed break. It works offline without an account or location access.
 
-## Download Hueman 2.1.0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/presets-dark.png">
+    <img src="docs/screenshots/presets-light.png" width="900" alt="Hueman for Mac during wind-down, with live warmth, brightness, eleven presets and a break timer">
+  </picture>
+</p>
+
+**The screenshots show the redesign on `main`.** The current GitHub download contains the original interface, also archived as [2.1.0-rc.1](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1).
+
+## Download the 2.1.0 preview
 
 [**GitHub prerelease**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) · [What changed](CHANGELOG.md) · [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS)
 
@@ -51,16 +60,26 @@ Mac adds independent monitor settings, Dark and Custom presets, time zone estima
 
 ## Screenshots
 
-All three welcome steps, sidebar pages and Settings tabs are in [`docs/screenshots/`](docs/screenshots/).
+### On Mac
+
+- **My light** shows the active preset, current phase and next change. Adjusting either slider switches to Manual and keeps the other value.
+- **Schedule** plots the day’s temperature and brightness. Use **Preview on display** in Automatic to try another time. Leaving Schedule ends the preview.
+- **Eye rest** lets you time a break or choose apps that need original colors. The menu bar gives you the same light controls and timed pauses as the main window.
+
+[View all screens in light and dark mode](docs/screenshots/).
 
 <p align="center">
-  <img src="docs/screenshots/presets-light.png" width="48%" alt="Presets (light)">
-  <img src="docs/screenshots/schedule-dark.png" width="48%" alt="Schedule (dark)">
+  <img src="docs/screenshots/schedule-dark.png" width="65%" alt="24-hour schedule with separate temperature and brightness curves">
+  <img src="docs/screenshots/menu-light.png" width="29%" alt="Mac menu bar controls">
 </p>
 
+### On Windows and Linux X11
+
+Select a phase in Welcome to compare the time, color and brightness. The desktop previews below use a simulated display.
+
 <p align="center">
-  <img src="docs/screenshots/desktop-welcome.png" width="48%" alt="Set local hours on Linux X11">
-  <img src="docs/screenshots/desktop-window.png" width="48%" alt="Desktop controls with no system tray">
+  <img src="docs/screenshots/desktop-welcome.png" width="48%" alt="Welcome with a preview of wind-down hours">
+  <img src="docs/screenshots/desktop-window.png" width="48%" alt="Desktop temperature and brightness controls with the current phase highlighted">
 </p>
 
 ## Develop
@@ -107,6 +126,24 @@ tools/package.sh
 python3 tools/check-packages.py
 (cd dist && shasum -a 256 -c SHA256SUMS)
 ```
+
+### Developer ID distribution on Mac
+
+Run the release steps in a clean checkout. A local Developer ID Application certificate and Apple API credentials support the signed ZIP and disk image through `tools/package.sh --notarize`.
+
+For [Apple-managed Developer ID signing](https://developer.apple.com/help/account/certificates/cloud-managed-certificates/), sign into Xcode with an authorized team. Set `DEVELOPMENT_TEAM` in your shell to the team ID. Xcode handles credentials and submits the app for [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). This path distributes the Mac ZIP only.
+
+```sh
+python3 tools/package-xcode.py prepare
+python3 tools/package-xcode.py submit
+
+# After Apple accepts the submission
+python3 tools/package-xcode.py export
+# With the three desktop archives also in dist/
+tools/release-manifest.sh --xcode
+```
+
+Export checks the signature, timestamp, hardened runtime, stapled ticket and Gatekeeper assessment again after extracting the ZIP. Keep the same checkout and archive through all three steps.
 
 ## Brand
 

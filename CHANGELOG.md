@@ -1,3 +1,13 @@
+## 2.1.0 redesign · pending distribution
+
+The [original preview](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) preserves the 13 December downloads and checksums.
+
+- The Mac window and menu bar show the current phase over a lakeside scene. Both offer brightness, temperature, preset selection and timed pauses.
+- A 24-hour chart separates warmth and brightness. Leaving Schedule restores the current time after a preview.
+- Timed pauses remember Manual settings across restarts. The overlay switch stays saved. A break you start yourself finishes even when reminders are off.
+- Pick an installed Mac app to pause filtering while it’s in front. Diagnostics shows gamma curves, connected displays and the latest update.
+- Welcome on Mac, Windows and Linux previews Day, Wind-down and Sleep without changing the display. The Windows and Linux previews use the same landscapes and retain the portable runtime.
+
 ## Hueman 2.1.0 · 13 December 2026
 
 **[GitHub prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0)** for Mac, Windows x64 and Linux X11. Existing Mac users keep their settings. The app does not import LumenBar preferences.

@@ -2,7 +2,7 @@
   "probes" : [
     {
       "area" : "presets",
-      "height" : 1327.079833984375,
+      "height" : 771,
       "inset" : 20,
       "kind" : "area",
       "name" : "presets",
@@ -13,10 +13,10 @@
     {
       "area" : "presets",
       "edge" : "lead",
-      "height" : 173,
+      "height" : 277,
       "inset" : 0,
       "kind" : "probe",
-      "name" : "hero-banner",
+      "name" : "current-light",
       "width" : 796,
       "x" : 264,
       "y" : 72
@@ -24,35 +24,13 @@
     {
       "area" : "presets",
       "edge" : "lead",
-      "height" : 203.079833984375,
-      "inset" : 0,
-      "kind" : "probe",
-      "name" : "recommended-preset",
-      "width" : 796,
-      "x" : 264,
-      "y" : 261
-    },
-    {
-      "area" : "presets",
-      "edge" : "lead",
-      "height" : 700,
+      "height" : 382,
       "inset" : 0,
       "kind" : "probe",
       "name" : "presets-grid",
       "width" : 796,
       "x" : 264,
-      "y" : 480.079833984375
-    },
-    {
-      "area" : "presets",
-      "edge" : "lead",
-      "height" : 123,
-      "inset" : 0,
-      "kind" : "probe",
-      "name" : "quick-sliders",
-      "width" : 796,
-      "x" : 264,
-      "y" : 1196.079833984375
+      "y" : 373
     },
     {
       "area" : "presets",
@@ -63,7 +41,7 @@
       "name" : "verify-strip",
       "width" : 796,
       "x" : 264,
-      "y" : 1335.079833984375
+      "y" : 779
     }
   ],
   "window" : {

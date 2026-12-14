@@ -1,0 +1,144 @@
+{
+  "probes" : [
+    {
+      "area" : "diagnostics",
+      "height" : 700,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "diagnostics",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "diagnostics",
+      "edge" : "lead",
+      "height" : 319,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "lut-curve-card",
+      "width" : 796,
+      "x" : 264,
+      "y" : 72
+    },
+    {
+      "area" : "diagnostics",
+      "edge" : "lead",
+      "height" : 166,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "displays-card",
+      "width" : 796,
+      "x" : 264,
+      "y" : 407
+    },
+    {
+      "area" : "diagnostics",
+      "edge" : "lead",
+      "height" : 143,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "system-card",
+      "width" : 796,
+      "x" : 264,
+      "y" : 589
+    },
+    {
+      "area" : "displays",
+      "height" : 747.13671875,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "displays",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "effects",
+      "height" : 616,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "effects",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "eyerest",
+      "height" : 690,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "eyerest",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "menu",
+      "height" : 378,
+      "inset" : 16,
+      "kind" : "area",
+      "name" : "menu",
+      "width" : 348,
+      "x" : 0,
+      "y" : 0
+    },
+    {
+      "area" : "menu",
+      "edge" : "lead",
+      "height" : 100,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "menu-scene",
+      "width" : 316,
+      "x" : 16,
+      "y" : 16
+    },
+    {
+      "area" : "menu",
+      "edge" : "lead",
+      "height" : 24,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "menu-mode",
+      "width" : 279,
+      "x" : 16,
+      "y" : 132
+    },
+    {
+      "area" : "menu",
+      "edge" : "lead",
+      "height" : 93,
+      "inset" : 0,
+      "kind" : "probe",
+      "name" : "menu-controls",
+      "width" : 316,
+      "x" : 16,
+      "y" : 172
+    },
+    {
+      "area" : "presets",
+      "height" : 771,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "presets",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    },
+    {
+      "area" : "schedule",
+      "height" : 700.15966796875,
+      "inset" : 20,
+      "kind" : "area",
+      "name" : "schedule",
+      "width" : 836,
+      "x" : 244,
+      "y" : 52
+    }
+  ],
+  "window" : {
+    "height" : 378,
+    "width" : 348
+  }
+}

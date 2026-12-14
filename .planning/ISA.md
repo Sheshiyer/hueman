@@ -1,5 +1,13 @@
 # Ideal State · Hueman Bar
 
+## Hueman 2.1.0 stable Mac release · 14 December 2026
+
+1. Give the Mac window, menu bar and welcome flow consistent controls and phase artwork. Share the artwork and draft previews with Windows and Linux X11. Preserve settings and LumenBar.
+2. Verify the Mac UI in both appearances, exercise pause and break behavior, and rebuild the portable previews with pinned dependencies.
+3. Keep the 13 December preview at `v2.1.0-rc.1` with its original six files. Check each digest before replacing any download.
+4. Submit the release archive for Developer ID signing and Apple notarization. Verify the exported app and the app extracted from its ZIP.
+5. Move `v2.1.0` to the verified redesign and mark the GitHub release Latest. Keep Windows and Linux labeled as previews pending hardware checks.
+
 ## Hueman 2.1.0 · 13 December 2026
 
 Review Hueman 2.0, keep LumenBar 1.2 intact and deliver local Mac, Linux X11 and Windows release candidates.

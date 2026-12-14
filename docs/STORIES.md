@@ -4,13 +4,12 @@ Built from `docs/BRIEF.md` and `docs/research/blue-light-filter-research.md` fol
 
 ## Milestone 1: Core Gamma LUT & Preset Engine (`M1`)
 
-### S-UI-001 Presets homepage (circadian command center)
-As the user, I open HuemanBar and immediately see live display status, a phase-based recommended preset, the full preset gallery with kelvin strips, and collapsible adjust/verify sections.
-Screens: `presets-light.png`, `presets-dark.png`
-Acceptance:
-- [snap] Probes `hero-banner`, `recommended-preset`, `presets-grid`, `quick-sliders`, and `verify-strip` on the presets page.
-- [self] Timed pause, break overlay, and solar schedule toggles integrate without breaking preset selection.
-Status: done
+### S-UI-001 My light and menu bar
+
+I can read my current light, adjust it or pause without opening another page. The temperature and brightness controls keep the other value intact. A timed pause survives relaunch and resumes the previous mode.
+
+- [snap] `presets-light.png` and `presets-dark.png` cover the scene, preset grid and display check. `menu-light.png` and `menu-dark.png` cover the compact controls.
+- [self] Check independent sliders, preserving Manual across a pause and relaunch, overlay persistence, duplicate app rules and a manual break with reminders off.
 
 ### S-001 Apply exact 101-step Kelvin LUT and PWM-free brightness
 As the user, I select a color temperature (`0K–10000K`) and brightness (`10%–120%`) so my display's blue/green light and luminance update smoothly via CoreGraphics gamma tables.
@@ -39,17 +38,17 @@ Depends: S-001, S-002
 Acceptance:
 - [unit] Every `FilterPresetType` provides exact Day, Night, and Sleep Kelvin/Brightness targets for both `.pro` and `.standard` tiers matching `iristech.co/type-dropdown-help/`.
 - [unit] `Programming` and `Biohacker` enable gamma LUT inversion; `Reading` enables E-Ink Grayscale; `Dark` enables the radial vignette spotlight; `Movie` sets `6500K / 120%`; `Overlay` enables the Color Therapy overlay.
-- [snap] All 11 preset cards render with icon, specialty badge, Day/Night/Sleep specs, and active selection ring.
+- [snap] All 11 presets show an icon and a short description. The selected preset has a checkmark and border. Tooltips include the current phase and target.
 Status: done
 
 ## Milestone 2: Schedule, Overlay & Eye Health (`M2`)
 
 ### S-004 Configure Day, Night, and Sleep curves & 24-hour circadian preview
-As the user, I customize Day, Night, and Sleep temperatures, brightness levels, and transition times on the `Light & Schedule` page and preview the 24-hour solar curve.
+As the user, I customize Day, Night, and Sleep temperatures, brightness levels, and transition times on the `Schedule` page and preview the 24-hour solar curve.
 Screens: `schedule-light.png`, `schedule-dark.png`
 Depends: S-002
 Acceptance:
-- [snap] The `Light & Schedule` page renders sliders for Day, Night, and Sleep Kelvin (`0K–10000K`) and Brightness (`10%–120%`), plus an interactive 24-hour circadian curve chart and transition preview slider.
+- [snap] The `Schedule` page renders sliders for Day, Night, and Sleep Kelvin (`0K–10000K`) and Brightness (`10%–120%`), plus an interactive 24-hour circadian curve chart and transition preview slider.
 - [self] Dragging the transition preview or changing schedule hours updates the interpolated Kelvin/Brightness readout.
 Status: done
 
@@ -72,12 +71,12 @@ Acceptance:
 - [snap] The `Eye Rest & Pausers` page displays the timer ring, quick start/reset controls, and the app pauser list.
 Status: done
 
-### S-007 Inspect live LUT curves, multi-display status, and REA provenance
-As the user, I open **Display & Advanced** to inspect live gamma curves, connected displays, and REA ledger entries.
+### S-007 Inspect live gamma curves and display status
+As the user, I open **Diagnostics** to inspect the current gamma curves, connected displays and output status.
 Screens: `diagnostics-light.png`, `diagnostics-dark.png`
 Depends: S-001
 Acceptance:
-- [snap] The page renders R/G/B transfer curves, per-display toggles, and REA provenance grid.
+- [snap] The page shows three labeled channel curves, a link to Displays, the app version and the last output status.
 Status: done
 
 ## Dropped
@@ -109,7 +108,7 @@ Status: done
 ### S-UI-011 Onboarding visual polish
 As a first-time user, onboarding shows the day-arc / phase strip so the schedule metaphor is obvious before I finish.
 Acceptance:
-- [x] Onboarding includes day-arc preview (partial warm segment on Wind-down).
+- [x] Selecting a phase updates its landscape and light preview.
 - [x] [snap] `onboarding-light.png` / `onboarding-dark.png` exist.
 - [x] [self] Day-cycle selftests still PASS (39).
 Depends: S-ONB-001, S-UI-010
