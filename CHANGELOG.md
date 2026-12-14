@@ -1,4 +1,12 @@
-## 2.1.0 redesign · pending distribution
+## Hueman 2.1.0 · 14 December 2026
+
+[**Stable for Mac**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) on Apple silicon and macOS 26 or later. Windows x64 and Linux X11 x64 and ARM64 are previews.
+
+The Mac app and disk image passed Apple notarization. Both carry Developer ID signatures and stapled tickets. Gatekeeper accepted the app from the ZIP and the mounted disk image. The two copies matched file for file. [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS) cover all five packages.
+
+The signed app passed 52 self-checks. The Swift engine passed 11 tests and all 26 layout checks passed. [Windows and Linux checks](https://github.com/Sheshiyer/hueman/actions/runs/49206460665) covered virtual displays. Physical monitor testing remains open.
+
+### Interface and onboarding
 
 The [original preview](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) preserves the 13 December downloads and checksums.
 
@@ -8,9 +16,9 @@ The [original preview](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-r
 - Pick an installed Mac app to pause filtering while it’s in front. Diagnostics shows gamma curves, connected displays and the latest update.
 - Welcome on Mac, Windows and Linux previews Day, Wind-down and Sleep without changing the display. The Windows and Linux previews use the same landscapes and retain the portable runtime.
 
-## Hueman 2.1.0 · 13 December 2026
+## Hueman 2.1.0-rc.1 · 13 December 2026
 
-**[GitHub prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0)** for Mac, Windows x64 and Linux X11. Existing Mac users keep their settings. The app does not import LumenBar preferences.
+**[Archived preview](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1)** for Mac, Windows x64 and Linux X11. Existing Mac users keep their settings. The app does not import LumenBar preferences.
 
 ### Welcome
 
@@ -35,4 +43,4 @@ The Swift engine passed 11 tests on macOS and Linux. Mac self-test passed 46 che
 
 Both Linux archives passed virtual X11 display checks. The Windows archive passed setup and pause checks under Wine with a simulated display. Before a stable release, verify color changes and restoration on physical Windows and Linux monitors, including multi-monitor setups.
 
-The Windows archive is unsigned. The Mac app is ad hoc signed and macOS may block it. Developer ID signing and notarization remain pending for stable distribution. Compare your download with the [published SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS).
+The original Windows archive was unsigned. The Mac preview used an ad hoc signature. [Original checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0-rc.1/SHA256SUMS) apply only to these archived downloads.

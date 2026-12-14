@@ -32,7 +32,8 @@ for line in checksums:
         target = root / "dist" / "HuemanBar.app" if name.endswith(".zip") else path
         valid = subprocess.run(["codesign", "--verify", "--strict", str(target)], capture_output=True)
         if not valid.returncode:
-            signature = subprocess.run(["codesign", "-dv", str(target)], capture_output=True, text=True)
+            # A single -v omits the certificate authority on current macOS.
+            signature = subprocess.run(["codesign", "-dvvv", str(target)], capture_output=True, text=True, check=True)
             if "Authority=Developer ID Application:" in signature.stderr:
                 ticket = subprocess.run(["xcrun", "stapler", "validate", str(target)], capture_output=True)
                 trust = "stapled" if not ticket.returncode else "developer-id"

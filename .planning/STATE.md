@@ -1,10 +1,12 @@
 # State
 
-## 14 December 2026 · Mac distribution
+## 14 December 2026 · Mac 2.1.0 released
 
-The redesigned interfaces are in source. The first preview is preserved at [v2.1.0-rc.1](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) with all six original SHA-256 digests. The existing `v2.1.0` prerelease still serves the original build.
+[Hueman 2.1.0](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) is the latest stable release for Apple silicon on macOS 26 or later. The tag points to the redesigned app at abe1acf4da63. [2.1.0-rc.1](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) preserves the original six assets and their digests.
 
-Developer ID signing via Xcode requires the team’s cloud-managed Developer ID permission. After notarization, check the extracted ZIP and the release manifest before moving the stable tag. The Xcode path distributes only the verified ZIP on Mac. Keep the other desktop packages labeled as previews until physical displays are checked.
+The existing Developer ID identity signed the app and disk image. Apple accepted both submissions with zero issues. Both carry stapled tickets. Gatekeeper accepted the downloaded DMG and both copies of the app. The app in the ZIP matched the one on the disk image. All five public packages matched SHA256SUMS.
+
+Windows and Linux remain previews pending physical display checks. The Windows package is unsigned. No changes were made to LumenBar.
 
 ## 13 December 2026 · Hueman 2.1.0
 

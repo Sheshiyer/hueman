@@ -6,7 +6,8 @@
 - [x] Run the desktop previews on Windows x64 under Wine and Linux X11 on x64 and ARM64. Record the limitations of those checks.
 - [x] Compare the desktop schedule against Swift. Test restoration on pause, quit and partial failure.
 - [x] Validate five archives and generate `dist/SHA256SUMS`.
-- [ ] Before stable distribution, verify physical monitors and complete signing and notarization.
+- [x] Sign the Mac app and DMG with Developer ID, notarize both and verify the published downloads.
+- [ ] Verify color changes and restoration on physical monitors before promoting Windows and Linux beyond preview.
 
 ## Previous milestone · 5 December 2026
 

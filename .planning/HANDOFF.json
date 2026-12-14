@@ -1,16 +1,16 @@
 {
   "schema": "temperance.handoff.v2",
-  "status": "blocked",
-  "updated": "2026-12-14T09:05:00+05:30",
-  "written_at": "2026-12-14T09:05:00+05:30",
+  "status": "complete",
+  "updated": "2026-12-14T11:30:51+05:30",
+  "written_at": "2026-12-14T11:30:51+05:30",
   "isa": "ISA.md",
-  "isc_open": ["Developer ID signing and notarization", "Verify and promote the redesigned release"],
-  "isc_done_count": 3,
+  "isc_open": [],
+  "isc_done_count": 5,
   "wave": "hueman-2-1-stable",
   "tier": "E4",
   "session_budget": null,
-  "next_action": "Use an Xcode team member authorized for cloud-managed Developer ID signing. Submit and export from the same clean checkout.",
-  "next_command": "python3 tools/package-xcode.py submit",
+  "next_action": "Test the Windows and Linux previews on physical displays before considering stable releases for those platforms.",
+  "next_command": null,
   "workflow_context": {
     "workflow": "gsd-goal",
     "project": "hueman-bar",
@@ -34,12 +34,12 @@
       "surface": "macOS, Windows x64 and Linux X11",
       "work": "hueman-2-1-stable",
       "revision": "2.1.0",
-      "stage": "verify",
-      "status": "blocked",
-      "result": "UI and onboarding refreshed. Original binaries archived at v2.1.0-rc.1. Stable promotion awaits Apple signing and notarization.",
-      "check": "11 Swift tests on Mac, 52 Mac app checks, 26 layout checks, 16 desktop tests on Mac with one X11 skip and 1,728 parity samples.",
+      "stage": "complete",
+      "status": "complete",
+      "result": "Hueman 2.1.0 is Latest on GitHub. The Mac app and DMG are signed and notarized. The original preview is preserved as v2.1.0-rc.1.",
+      "check": "All six release files match the verified manifest. The downloaded Mac app and disk image passed Gatekeeper. 52 signed app checks, 11 Swift tests and 26 layouts passed.",
       "evidence": ["isa", "stories", "snaps", "release", "desktop", "governor"],
-      "next": "Check Apple access and verify the exported app before publishing."
+      "next": "Check color changes and restoration on physical Windows and Linux X11 displays."
     }
   }
 }

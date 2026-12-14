@@ -4,7 +4,7 @@
   <p><strong>Screens run long. Eyes shouldn’t have to.</strong></p>
   <p>Hueman eases screen light across day, wind-down, and sleep.</p>
   <p>
-    <a href="https://github.com/Sheshiyer/hueman/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Sheshiyer/hueman?include_prereleases&label=release&color=F87060"></a>
+    <a href="https://github.com/Sheshiyer/hueman/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Sheshiyer/hueman?label=release&color=F87060"></a>
     <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-102542?logo=apple&logoColor=white">
     <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-102542">
     <img alt="Linux X11" src="https://img.shields.io/badge/Linux-X11-102542">
@@ -24,20 +24,24 @@ Choose your hours once. Hueman warms and dims your displays as the day winds dow
   </picture>
 </p>
 
-**The screenshots show the redesign on `main`.** The current GitHub download contains the original interface, also archived as [2.1.0-rc.1](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1).
+## Download Hueman 2.1.0
 
-## Download the 2.1.0 preview
+**Mac stable release** · Apple silicon · macOS 26 or later
 
-[**GitHub prerelease**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) · [What changed](CHANGELOG.md) · [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS)
+[**Download the Mac disk image**](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg). Open it, drag **HuemanBar** to Applications and launch it. Thoughtseed signed the app and disk image with Developer ID. Apple notarized both.
+
+[**Release notes**](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) · [What changed](CHANGELOG.md) · [SHA-256 checksums](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/SHA256SUMS)
 
 | System | Download | Launch |
 |---|---|---|
 | macOS 26+ · Apple silicon | [DMG](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.dmg) · [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0.zip) | Open `HuemanBar.app` |
-| Windows · x64 | [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-windows-x64.zip) | Extract the folder and open `Hueman.cmd` |
-| Linux X11 · x64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-x64.tar.gz) | Extract the folder and run `./Hueman` |
-| Linux X11 · ARM64 | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-arm64.tar.gz) | Extract the folder and run `./Hueman` |
+| Windows · x64 · preview | [ZIP](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-windows-x64.zip) | Extract the folder and open `Hueman.cmd` |
+| Linux X11 · x64 · preview | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-x64.tar.gz) | Extract the folder and run `./Hueman` |
+| Linux X11 · ARM64 · preview | [tar.gz](https://github.com/Sheshiyer/hueman/releases/download/v2.1.0/HuemanBar-2.1.0-linux-arm64.tar.gz) | Extract the folder and run `./Hueman` |
 
-> **Preview builds for testing.** The Mac app is ad hoc signed and has no Apple notarization ticket. macOS may block it. The Windows package is unsigned and its color effect still needs testing on a physical display. Linux requires X11 with RandR. Wayland and XWayland are unsupported.
+> **Windows and Linux previews** passed [virtual display tests](https://github.com/Sheshiyer/hueman/actions/runs/49206460665). Color changes and restoration still need testing on physical monitors. Windows is unsigned. Linux requires X11 with RandR. Wayland and XWayland are unsupported.
+
+If you downloaded the December 13 preview, download 2.1.0 again to get the redesign. The [original build and checksums](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0-rc.1) remain available.
 
 ### Which features are available?
 

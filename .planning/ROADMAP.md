@@ -1,8 +1,8 @@
 # Roadmap
 
-## Hueman 2.1.0 · GitHub prerelease
+## Hueman 2.1.0 · Stable for Mac
 
-The three-step welcome, schedule checks, desktop drivers and standalone archives are built. Release verification is recorded in `CHANGELOG.md`. Physical display checks and signing remain ahead of stable distribution.
+The [2.1.0 release](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0) ships the redesigned Mac app and three portable desktop previews. Both Mac packages passed Gatekeeper. Physical monitor checks remain for Windows and Linux X11.
 
 ## Previous milestone · BAMA rework
 

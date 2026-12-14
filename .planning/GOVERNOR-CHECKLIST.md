@@ -1,6 +1,6 @@
 # Hueman Bar — Governor checklist (streams × channels)
 
-Product and release updated 13 December 2026. Brand and GitHub status remain as recorded on 5 December.
+Product and release updated 14 December 2026. Brand status remains as recorded on 5 December.
 **Pickup:** `.planning/STATE.md` · `brand/creator-studio/last-verified-handoff.json` · this file  
 **Pattern:** nested side chats from Cursor hook (do **not** resume `codex://threads/01a24080-…`)
 
@@ -43,7 +43,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | **S4 Site** | OG/poster concepts | [ ] Real landing / Astro; hero from lock |
 | **S5 Channels** | Email/social/ads/PH **copy drafts** | [ ] Replace `{{DOWNLOAD_URL}}` etc.; [ ] Publish only after binary + anchor |
 | **S6 Fan** | Reply templates in social doc | [ ] Live `fan-intake` after public comments |
-| **S7 Release** | [2.1.0 prerelease](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0), checksums and `CHANGELOG.md` | [ ] Physical display checks, Developer ID and notarization for stable release |
+| **S7 Release** | [2.1.0 for Mac](https://github.com/Sheshiyer/hueman/releases/tag/v2.1.0), checksums and `CHANGELOG.md` | [x] Developer ID and notarization verified. Windows and Linux remain previews. |
 
 ### S3 film detail
 
@@ -75,7 +75,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 |---|---|---|---|
 | #1 | Brand: confirm provisional anchor | [~] open · project **In Progress** | Provisional working authority; ink alternate. Close on final pick. |
 | #2 | Onboarding: day-cycle first run | [x] **closed** · project **Done** | Selftest PASS 39 checks (2026-12-04) |
-| #3 | Release: notarize 2.0.0 draft | [~] open · project **In Progress** (held) | Credentials — `.local/RELEASE-HELD.md` |
+| #3 | Notarize 2.0.0 draft | [~] Open for the older draft | 2.1.0 shipped separately with notarization. |
 
 ---
 
@@ -88,7 +88,7 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 | 2 Onboarding + cycle | [x] verified selftest; GH #2 closed |
 | 3 Theme + snaps | [x] full snap + grid-lint + layout PASS (2026-12-05) |
 | 4 Site + films | [~] films M1+M2 closed; site optional |
-| 5 Release | [~] held on credentials only |
+| 5 Release | [x] Mac 2.1.0 stable on GitHub, with Windows and Linux previews |
 
 ---
 
@@ -96,14 +96,14 @@ Use this as the wave board for governor / project pickup. Checkboxes are ground 
 
 1. Final anchor (paper vs ink vs composite) — provisional OK for this goal  
 2. URL tokens for channels  
-3. Notarization / Apple credentials  
-4. Authorize publish (nothing public until then)  
+3. Confirm physical display behavior on Windows and Linux X11.
+4. Authorize any marketing channel publication.
 
 ---
 
 ## G · Next wave (after this goal)
 
 1. Owner finalizes GH #1 anchor when ready  
-2. Notarize when credentials (GH #3)  
+2. Test color changes and restoration on Windows and Linux monitors.
 3. Optional site / channel publish with URLs  
 4. Optional M3 phase-strip film if authorized  
