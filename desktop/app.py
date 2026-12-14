@@ -14,7 +14,8 @@ from PySide6.QtWidgets import (
 
 from .displays import DisplaySession, native_driver
 from .engine import LABELS, Settings
-from .welcome import DayArc, Welcome, copy, curve_picker, preset_picker
+from .scene import DayArc, style_window
+from .welcome import Welcome, copy, curve_picker, preset_picker
 
 
 class Hueman(QMainWindow):
@@ -29,8 +30,10 @@ class Hueman(QMainWindow):
         self.next_break = time.monotonic() + 1200
         self.reminder = None
         self.setWindowTitle("Hueman")
-        self.setMinimumWidth(600)
+        self.setMinimumWidth(660)
+        style_window(self)
         container = QWidget()
+        container.setObjectName("canvas")
         self.setCentralWidget(container)
         layout = QVBoxLayout(container)
         layout.setContentsMargins(24, 20, 24, 20)
@@ -40,9 +43,9 @@ class Hueman(QMainWindow):
         icon = QLabel()
         icon.setPixmap(self.windowIcon().pixmap(44, 44))
         top.addWidget(icon)
-        self.status = copy("Hueman", heading=True)
-        top.addWidget(self.status, 1)
+        top.addWidget(copy("Hueman", heading=True), 1)
         self.pause = QPushButton("Pause")
+        self.pause.setObjectName("primary")
         self.pause.clicked.connect(self.toggle_pause)
         top.addWidget(self.pause)
         self.timed = QPushButton("Pause for")
@@ -53,24 +56,45 @@ class Hueman(QMainWindow):
         top.addWidget(self.timed)
         layout.addLayout(top)
         self.arc = DayArc()
+        self.status = self.arc.sky.heading
         layout.addWidget(self.arc)
 
+        controls = QWidget()
+        controls.setObjectName("panel")
+        stack = QVBoxLayout(controls)
+        stack.setContentsMargins(18, 16, 18, 16)
+        stack.setSpacing(14)
+        pickers = QHBoxLayout()
+        pickers.setSpacing(16)
+        stack.addLayout(pickers)
         form = QFormLayout()
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        form.setHorizontalSpacing(20)
+        form.setVerticalSpacing(10)
         self.mode = QComboBox()
         self.mode.addItem("Automatic", "automatic")
         self.mode.addItem("Manual", "manual")
-        form.addRow("Mode", self.mode)
         self.curve = curve_picker()
-        form.addRow("Warmth", self.curve)
         self.preset = preset_picker()
-        form.addRow("Preset", self.preset)
+        for name, field in [("Mode", self.mode), ("Preset", self.preset), ("Warmth", self.curve)]:
+            column = QVBoxLayout()
+            column.setSpacing(6)
+            label = QLabel(name)
+            label.setObjectName("hint")
+            label.setBuddy(field)
+            field.setAccessibleName(name)
+            column.addWidget(label)
+            column.addWidget(field)
+            pickers.addLayout(column, 1)
         self.temperature = self.add_slider(form, "Temperature", 0, 10000, 100, " K")
         self.brightness = self.add_slider(form, "Brightness", 10, 120, 1, "%")
-        layout.addLayout(form)
+        stack.addLayout(form)
+        layout.addWidget(controls)
         self.mode.activated.connect(self.change_mode)
         self.curve.activated.connect(self.change_preset)
         self.preset.activated.connect(self.change_preset)
         self.message = copy("")
+        self.message.setObjectName("hint")
         layout.addWidget(self.message)
 
         buttons = QHBoxLayout()
@@ -109,11 +133,14 @@ class Hueman(QMainWindow):
     def add_slider(self, form, name, low, high, step, unit):
         row = QHBoxLayout()
         slider = QSlider(Qt.Orientation.Horizontal)
+        slider.setObjectName(name.lower())
+        slider.setMinimumHeight(22)
         slider.setAccessibleName(name)
         slider.setRange(low, high)
         slider.setSingleStep(step)
         slider.setPageStep(step * 10)
         value = QLabel()
+        value.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         value.setMinimumWidth(76)
         slider.valueChanged.connect(lambda n: value.setText(f"{n:,}{unit}"))
         value.setText(f"{slider.value():,}{unit}")
@@ -162,6 +189,8 @@ class Hueman(QMainWindow):
         self.backend = f"Filter unavailable. {error}"
         self.message.setText(self.backend)
         self.status.setText("Check display")
+        self.arc.sky.caption.setText("FILTER OFF")
+        self.arc.sky.detail.setText("Retry when your display is ready.")
         self.retry.show()
         if self.tray:
             self.tray.setToolTip(self.backend)
@@ -236,7 +265,9 @@ class Hueman(QMainWindow):
         self.temperature.setValue(look.kelvin if look else s.kelvin)
         self.brightness.setValue(look.brightness if look else s.brightness)
         self.pause.setText("Resume" if s.paused else "Pause")
-        self.arc.show_day(s, look.phase if look else 1)
+        self.arc.show_day(s, look.phase if look else replace(s, paused=False).look(now.hour * 60 + now.minute).phase)
+        self.temperature.setEnabled(not s.paused)
+        self.brightness.setEnabled(not s.paused)
         if self.tray:
             self.pause_action.setText(self.pause.text())
         if self.failed:
@@ -254,7 +285,10 @@ class Hueman(QMainWindow):
             title = "Paused until " + datetime.fromtimestamp(s.resume_at).strftime("%H:%M")
         else:
             title = "Paused"
-        self.status.setText(title)
+        self.arc.sky.caption.setText(f"{s.preset.upper()}    /    {s.mode.upper()}")
+        self.status.setText(phase if look else "Paused")
+        self.arc.sky.detail.setText(f"{look.kelvin:,} K  ·  {look.brightness}%" if look else
+                                    (title if s.resume_at else "Original display colors"))
         if self.tray:
             self.tray.setToolTip(f"Hueman · {title}")
 

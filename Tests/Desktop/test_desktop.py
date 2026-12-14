@@ -215,6 +215,18 @@ class WelcomeTests(unittest.TestCase):
         replay.reject()
         self.assertEqual(Settings.load(self.path), updated)
 
+    def test_phase_preview_follows_the_draft_and_resets_when_sleep_is_hidden(self):
+        dialog = Welcome(None, None, "test", lambda s: s.save(self.path))
+        self.assertTrue(all(not image.isNull() for image in dialog.arc.sky.images))
+        dialog.arc.phases[2].click()
+        self.assertEqual(dialog.arc.sky.phase, 2)
+        self.assertIn("Sleep", dialog.arc.sky.detail.text())
+        dialog.use_sleep.click()
+        self.assertTrue(dialog.arc.phases[2].isHidden())
+        self.assertTrue(dialog.arc.phases[1].isChecked())
+        self.assertEqual(dialog.arc.sky.phase, 1)
+        self.assertFalse(self.path.exists())
+
     def test_first_skip_pauses_and_drops_changes(self):
         dialog = Welcome(None, None, "test", lambda s: s.save(self.path))
         dialog.curve.setCurrentIndex(1)

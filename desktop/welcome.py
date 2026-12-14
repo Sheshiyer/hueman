@@ -2,14 +2,14 @@
 
 from dataclasses import replace
 
-from PySide6.QtCore import Qt, QTime, QRectF, QPointF
-from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QPalette
+from PySide6.QtCore import Qt, QTime
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QPushButton,
     QSpinBox, QStackedWidget, QTimeEdit, QVBoxLayout, QWidget,
 )
 
-from .engine import LABELS, PHASES, PRESETS, Look, Settings
+from .engine import LABELS, PRESETS, Settings
+from .scene import DayArc, style_window
 
 
 def copy(text, *, heading=False):
@@ -22,10 +22,6 @@ def copy(text, *, heading=False):
         font.setBold(True)
         label.setFont(font)
     return label
-
-
-def clock(minutes):
-    return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
 def preset_picker():
@@ -42,74 +38,14 @@ def curve_picker():
     return curves
 
 
-class DayArc(QWidget):
-    """Draw a single colored segment. Times and targets are also available as text."""
-
-    def __init__(self):
-        super().__init__()
-        self.setMinimumHeight(max(128, 80 + 2 * self.fontMetrics().height()))
-        self.setMinimumWidth(440)
-        self.settings = Settings()
-        self.active = 1
-
-    def show_day(self, settings, phase):
-        self.settings = settings
-        self.active = phase
-        self.setAccessibleName(". ".join(self.columns()))
-        self.update()
-
-    def columns(self):
-        for i, minute in enumerate(self.settings.times):
-            target = self.settings.curve[PHASES[i]]
-            yield (f"{LABELS[i]}  ·  {clock(minute)}\n"
-                   f"{target['kelvin']:,} K  ·  {target['brightnessPercent']}%")
-
-    def paintEvent(self, event):
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        accent = QColor("#F87060")
-        muted = self.palette().color(QPalette.ColorRole.Mid)
-        text = self.palette().color(QPalette.ColorRole.WindowText)
-        w = self.width()
-        n = len(self.settings.times)
-        def point(t):
-            return QPointF(4 + (w - 8) * t, 10 + 132 * (t - 0.5) ** 2)
-
-        for i in range(n):
-            start, end = point(i / n), point((i + 1) / n)
-            middle = point((i + 0.5) / n)
-            path = QPainterPath(start)
-            path.quadTo(middle * 2 - (start + end) * 0.5, end)
-            color = accent if i == self.active else muted
-            painter.setPen(QPen(color, 4))
-            painter.setBrush(Qt.BrushStyle.NoBrush)
-            painter.drawPath(path)
-            painter.setBrush(color)
-            painter.drawEllipse(middle, 3, 3)
-        for i, line in enumerate(self.columns()):
-            font = self.font()
-            font.setBold(i == self.active)
-            painter.setFont(font)
-            painter.setPen(text)
-            painter.drawText(QRectF(i * w / n, 46, w / n, self.height() - 68), Qt.AlignmentFlag.AlignCenter, line)
-            target = self.settings.curve[PHASES[i]]
-            sample = Look(i, target["kelvin"], target["brightnessPercent"],
-                          self.settings.preset, self.settings.tier)
-            ramps = sample.ramps(6)
-            for j in range(6):
-                shade = QColor(*(ramp[j] // 257 for ramp in ramps))
-                painter.fillRect(QRectF((i + 0.5) * w / n - 48 + j * 16, self.height() - 16, 16, 8), shade)
-        painter.end()
-
-
 class Welcome(QDialog):
-    titles = ("The desk stays on. The light should change.",
-              "How warm should your evening get?", "Your day with Hueman")
+    titles = ("Your daily rhythm", "Choose your light", "Review your choices")
 
     def __init__(self, parent, settings, backend, save, available=True):
         super().__init__(parent)
         self.setWindowTitle("Welcome to Hueman")
-        self.setMinimumWidth(600)
+        self.setMinimumWidth(640)
+        style_window(self)
         self.base = settings or Settings()
         self.first = settings is None
         self.available = available
@@ -118,23 +54,18 @@ class Welcome(QDialog):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 20, 24, 20)
         layout.setSpacing(12)
-        row = QHBoxLayout()
-        icon = QLabel()
-        icon.setPixmap(self.windowIcon().pixmap(40, 40))
-        row.addWidget(icon)
-        row.addWidget(copy("Hueman", heading=True), 1)
-        self.progress = QLabel()
-        row.addWidget(self.progress)
-        layout.addLayout(row)
-        self.title = copy("", heading=True)
-        layout.addWidget(self.title)
-        self.arc = DayArc()
+        self.arc = DayArc(preview=True)
+        self.title, self.progress = self.arc.sky.heading, self.arc.sky.caption
         layout.addWidget(self.arc)
         self.pages = QStackedWidget()
+        self.pages.setObjectName("panel")
         layout.addWidget(self.pages)
 
         hours = QWidget()
         form = QFormLayout(hours)
+        form.setContentsMargins(20, 16, 20, 16)
+        form.setHorizontalSpacing(28)
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         self.times = []
         for label, value in zip(LABELS, (self.base.day, self.base.night, self.base.sleep)):
             field = QTimeEdit(QTime(value // 60, value % 60))
@@ -149,24 +80,34 @@ class Welcome(QDialog):
         self.transition.setSingleStep(10)
         self.transition.setSuffix(" min")
         self.transition.setValue(self.base.transition)
-        form.addRow("Ease into each phase over", self.transition)
+        form.addRow("Transition", self.transition)
         self.pages.addWidget(hours)
 
         light = QWidget()
         form = QFormLayout(light)
+        form.setContentsMargins(20, 16, 20, 16)
+        form.setHorizontalSpacing(28)
+        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         self.curve = curve_picker()
         self.curve.setCurrentIndex(self.curve.findData(self.base.tier))
         self.preset = preset_picker()
         self.preset.setCurrentIndex(self.preset.findData(self.base.preset))
         form.addRow("Warmth", self.curve)
         form.addRow("Starting preset", self.preset)
+        self.ramp = QLabel()
+        self.ramp.setAccessibleName("Preview of the selected light")
+        form.addRow("Preview", self.ramp)
+        for button in self.arc.phases:
+            button.clicked.connect(lambda: self.ramp.setPixmap(self.arc.sample()))
         self.explanation = copy("")
+        self.explanation.setObjectName("hint")
         form.addRow(self.explanation)
-        form.addRow(copy("Only the preview changes until you save."))
+        form.addRow(copy("Select a phase to preview it. Your display stays as it is until you save."))
         self.pages.addWidget(light)
 
         review = QWidget()
         review_layout = QVBoxLayout(review)
+        review_layout.setContentsMargins(20, 16, 20, 16)
         self.summary = copy("")
         review_layout.addWidget(self.summary)
         self.reminders = QCheckBox("Remind me to look away for 20 seconds every 20 minutes")
@@ -178,6 +119,7 @@ class Welcome(QDialog):
         self.pages.addWidget(review)
 
         self.error = copy("")
+        self.error.setObjectName("issue")
         self.error.hide()
         layout.addWidget(self.error)
         buttons = QHBoxLayout()
@@ -189,6 +131,7 @@ class Welcome(QDialog):
         self.back.clicked.connect(lambda: self.go(-1))
         buttons.addWidget(self.back)
         self.forward = QPushButton()
+        self.forward.setObjectName("primary")
         self.forward.setDefault(True)
         self.forward.clicked.connect(lambda: self.go(1))
         buttons.addWidget(self.forward)
@@ -208,11 +151,12 @@ class Welcome(QDialog):
 
     def refresh(self):
         draft = self.draft()
-        self.arc.show_day(draft, 1)
+        self.arc.show_day(draft, self.arc.active)
+        self.ramp.setPixmap(self.arc.sample())
         self.times[2].setEnabled(draft.use_sleep)
         step = self.pages.currentIndex()
         self.title.setText(self.titles[step])
-        self.progress.setText(f"{step + 1} of {len(self.titles)}")
+        self.progress.setText(f"HUEMAN    /    {step + 1} OF {len(self.titles)}")
         self.back.setVisible(step > 0)
         last = "Start Automatic" if self.first else "Save Changes"
         if not self.available:

@@ -43,7 +43,8 @@ def build(target, cache, stage, wheels):
             shutil.rmtree(site / scripts)
     app = site / "desktop"
     app.mkdir()
-    for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json"]:
+    for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json",
+                   *(ROOT / f"desktop/sky-{phase}.png" for phase in ("day", "night", "sleep"))]:
         shutil.copyfile(source, app / source.name)
     shutil.copyfile(ROOT / "VERSION", site / "VERSION")
     (site / "Resources").mkdir()

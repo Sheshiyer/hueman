@@ -30,7 +30,8 @@ def check_desktop(path):
                f"{bundle}/README.md": ROOT / "desktop/README.md"}
     for license_name in ("LGPL-3.0-only.txt", "GPL-3.0-only.txt"):
         sources[f"{bundle}/licenses/{license_name}"] = ROOT / "desktop/licenses" / license_name
-    for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json"]:
+    for source in [*(ROOT / "desktop").glob("*.py"), ROOT / "desktop/catalog.json",
+                   *(ROOT / f"desktop/sky-{phase}.png" for phase in ("day", "night", "sleep"))]:
         sources[f"{site}/desktop/{source.name}"] = source
 
     if windows:
