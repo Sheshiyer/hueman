@@ -10,7 +10,7 @@ version=$(tr -d '[:space:]' < VERSION)
 commit=$(git rev-parse HEAD)
 packaged=$(/usr/libexec/PlistBuddy -c 'Print :HBGitCommit' dist/HuemanBar.app/Contents/Info.plist)
 [[ "$packaged" == "$(git rev-parse --short=12 HEAD)" ]] || { echo "rebuild the app from the current clean commit"; exit 1; }
-python3 tools/check-packages.py
+python3 tools/check-packages.py "$@"
 mkdir -p .local
 
 python3 - "$version" "$commit" <<'PY'

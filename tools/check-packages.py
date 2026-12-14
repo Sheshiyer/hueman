@@ -1,11 +1,13 @@
 """Validate local archives against VERSION and their sources before writing SHA256SUMS."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import plistlib
 import subprocess
 import tarfile
+import tempfile
 import zipfile
 
 
@@ -56,13 +58,16 @@ def check_desktop(path):
                 require(archive.extractfile(name).read() == source.read_bytes(), f"Stale {name}")
 
 
-def check_macos(path):
+def check_macos(path, xcode=False):
     if path.suffix == ".dmg":
         subprocess.run(["hdiutil", "verify", "-quiet", str(path)], check=True)
         return
     app = DIST / "HuemanBar.app"
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
     with zipfile.ZipFile(path) as archive:
+        files = {str(f.relative_to(DIST)) for f in app.rglob("*") if f.is_file()}
+        entries = [e.filename for e in archive.infolist() if not e.is_dir()]
+        require(sorted(entries) == sorted(files), "Unexpected or duplicate files in macOS ZIP")
         for file in app.rglob("*"):
             if file.is_file():
                 name = str(file.relative_to(DIST))
@@ -70,11 +75,25 @@ def check_macos(path):
         info = plistlib.loads(archive.read("HuemanBar.app/Contents/Info.plist"))
         require(info["CFBundleShortVersionString"] == VERSION, "macOS build version mismatch")
         require(info["CFBundleIdentifier"] == CONTRACT["bundleId"], "Wrong macOS bundle ID")
+    if xcode:
+        with tempfile.TemporaryDirectory() as scratch:
+            subprocess.run(["ditto", "-x", "-k", str(path), scratch], check=True)
+            extracted = Path(scratch) / app.name
+            subprocess.run(["codesign", "--verify", "--deep", "--strict", extracted], check=True)
+            signature = subprocess.check_output(["codesign", "-dvvv", extracted], text=True, stderr=subprocess.STDOUT)
+            require("Authority=Developer ID Application:" in signature and "runtime" in signature
+                    and "Timestamp=" in signature, "Expected timestamped Developer ID signature and hardened runtime")
+            subprocess.run(["xcrun", "stapler", "validate", extracted], check=True)
+            subprocess.run(["spctl", "--assess", "--type", "execute", "-vv", extracted], check=True)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--xcode", action="store_true", help="Require the notarized Mac ZIP and exclude disk images")
+    args = parser.parse_args()
     lines = []
-    for section in (CONTRACT, CONTRACT["desktop"]):
+    mac = CONTRACT["xcodeDistribution"] if args.xcode else CONTRACT
+    for section in (mac, CONTRACT["desktop"]):
         for name in section["artifacts"]:
             require(Path(name).name == name and name.startswith(f"HuemanBar-{VERSION}"),
                     f"Check the version in release-contract.json for {name}")
@@ -85,8 +104,8 @@ def main():
                 for part in iter(lambda: stream.read(1024 * 1024), b""):
                     digest.update(part)
             line = f"{digest.hexdigest()}  {name}\n"
-            if section is CONTRACT:
-                check_macos(path)
+            if section is mac:
+                check_macos(path, args.xcode)
             else:
                 require(path.with_name(name + ".sha256").read_text() == line, f"Checksum mismatch for {name}")
                 check_desktop(path)

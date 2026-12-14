@@ -12,6 +12,13 @@
   "notarization": "required",
   "minimumSystem": "26.0",
   "packageCommand": "tools/package.sh --notarize",
+  "xcodeDistribution": {
+    "prepare": "python3 tools/package-xcode.py prepare",
+    "submit": "python3 tools/package-xcode.py submit",
+    "export": "python3 tools/package-xcode.py export",
+    "verify": "tools/release-manifest.sh --xcode",
+    "artifacts": ["HuemanBar-2.1.0.zip"]
+  },
   "verifyCommands": [
     "swift test --scratch-path ~/Library/Developer/HuemanBar/test-build",
     "tools/selftest.sh",
