@@ -45,17 +45,19 @@ def verify_download(target, destination):
     plugin = "windows" if WINDOWS else "xcb"
 
     def run(command, **extra):
-        return subprocess.run(command, cwd=root, timeout=90, capture_output=True,
+        # The embedded Windows console uses the system code page when piped.
+        return subprocess.run(command, cwd=root, timeout=90, capture_output=True, text=True,
+                              errors="backslashreplace",
                               env={**os.environ, "QT_QPA_PLATFORM": plugin, **extra})
 
     for flag, expected in [("--selftest", f"Hueman {version} self-test passed"), ("--check-display", "readable color table")]:
         result = run([*launcher, flag])
-        print((result.stdout + result.stderr).decode(errors="replace"), flush=True)
-        if result.returncode or expected.encode() not in result.stdout:
+        print((result.stdout + result.stderr).strip(), flush=True)
+        if result.returncode or expected not in result.stdout:
             raise RuntimeError(f"Launcher failed {flag}")
     if not WINDOWS:
         result = run([*launcher, "--check-display"], XDG_SESSION_TYPE="wayland")
-        if result.returncode != 1 or b"Wayland" not in result.stderr:
+        if result.returncode != 1 or "Wayland" not in result.stderr:
             raise RuntimeError("Expected a clean refusal in a Wayland session")
         print("Wayland guard passed")
 
@@ -131,6 +133,7 @@ def probe(target):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted" or not __debug__:
         sys.exit("This check changes display colors and requires a disposable GitHub-hosted runner.")
     if sys.argv[2:] == ["--probe"]:
